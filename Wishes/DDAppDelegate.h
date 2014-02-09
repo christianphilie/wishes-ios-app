@@ -19,4 +19,6 @@
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
+extern DDAppDelegate* appDelegate;
+
 @end

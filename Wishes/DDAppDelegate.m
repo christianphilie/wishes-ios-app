@@ -14,9 +14,13 @@
 @synthesize managedObjectModel = _managedObjectModel;
 @synthesize persistentStoreCoordinator = _persistentStoreCoordinator;
 
+DDAppDelegate* appDelegate = nil;
+
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
     // Cleared some default statements since we are using a storyboard
+	
+	appDelegate = self; // Enable access to this DDAppDelegate from everywhere by just calling "appDelegate" instead of "(DDAppDelegate *)[[UIApplication ..."
 	
 	[self setGlobalColor:COLOR_ICON];
 	((UITabBarController *)self.window.rootViewController).selectedIndex = 1; // Redirect to Add scene
@@ -52,6 +56,18 @@
 	[self saveContext];
 }
 
+
+#pragma mark - Helper function
+
+// Sets the color of most of the UI elements to the specified color value
+- (void)setGlobalColor:(UIColor *)color
+{
+	[[UITabBar appearance] setTintColor:color];
+}
+
+
+#pragma mark - Core Data stack
+
 - (void)saveContext
 {
     NSError *error = nil;
@@ -65,8 +81,6 @@
         }
     }
 }
-
-#pragma mark - Core Data stack
 
 // Returns the managed object context for the application.
 // If the context doesn't already exist, it is created and bound to the persistent store coordinator for the application.
@@ -110,7 +124,7 @@
     _persistentStoreCoordinator = [[NSPersistentStoreCoordinator alloc] initWithManagedObjectModel:[self managedObjectModel]];
     if (![_persistentStoreCoordinator addPersistentStoreWithType:NSSQLiteStoreType configuration:nil URL:storeURL options:nil error:&error]) {
         /*
-         Replace this implementation with code to handle the error appropriately.
+         TODO: Replace this implementation with code to handle the error appropriately.
          
          abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
          
@@ -147,13 +161,5 @@
     return [[[NSFileManager defaultManager] URLsForDirectory:NSDocumentDirectory inDomains:NSUserDomainMask] lastObject];
 }
 
-
-#pragma mark - Helper function
-
-// Sets the color of most of the UI elements to the specified color value
-- (void)setGlobalColor:(UIColor *)color
-{
-	[[UITabBar appearance] setTintColor:color];
-}
 
 @end

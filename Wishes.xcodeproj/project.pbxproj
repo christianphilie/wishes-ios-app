@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA235B5D18A83E5F0056F8D3 /* DDAddWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235B5C18A83E5F0056F8D3 /* DDAddWishViewController.m */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
 		AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860A18A7C33200F788D1 /* CoreGraphics.framework */; };
 		AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860C18A7C33200F788D1 /* UIKit.framework */; };
@@ -38,6 +39,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		AA235B5B18A83E5F0056F8D3 /* DDAddWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDAddWishViewController.h; sourceTree = "<group>"; };
+		AA235B5C18A83E5F0056F8D3 /* DDAddWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDAddWishViewController.m; sourceTree = "<group>"; };
 		AA89860518A7C33200F788D1 /* Wishes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wishes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA89860818A7C33200F788D1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		AA89860A18A7C33200F788D1 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -90,6 +93,19 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		AA235B3818A831970056F8D3 /* View Controllers */ = {
+			isa = PBXGroup;
+			children = (
+				AA89863E18A7C34E00F788D1 /* DDEditWishViewController.h */,
+				AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */,
+				AA89864218A7C34E00F788D1 /* DDWishlistViewController.h */,
+				AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */,
+				AA235B5B18A83E5F0056F8D3 /* DDAddWishViewController.h */,
+				AA235B5C18A83E5F0056F8D3 /* DDAddWishViewController.m */,
+			);
+			name = "View Controllers";
+			sourceTree = "<group>";
+		};
 		AA8985FC18A7C33100F788D1 = {
 			isa = PBXGroup;
 			children = (
@@ -126,14 +142,11 @@
 			children = (
 				AA89861918A7C33200F788D1 /* DDAppDelegate.h */,
 				AA89861A18A7C33200F788D1 /* DDAppDelegate.m */,
-				AA89863E18A7C34E00F788D1 /* DDEditWishViewController.h */,
-				AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */,
-				AA89864218A7C34E00F788D1 /* DDWishlistViewController.h */,
-				AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */,
 				AA89861F18A7C33200F788D1 /* Images.xcassets */,
 				AA89864718A7C36400F788D1 /* MainStoryboard.storyboard */,
-				AA89861118A7C33200F788D1 /* Supporting Files */,
+				AA235B3818A831970056F8D3 /* View Controllers */,
 				AA89861C18A7C33200F788D1 /* Wishes.xcdatamodeld */,
+				AA89861118A7C33200F788D1 /* Supporting Files */,
 			);
 			path = Wishes;
 			sourceTree = "<group>";
@@ -273,6 +286,7 @@
 				AA89864418A7C34E00F788D1 /* DDEditWishViewController.m in Sources */,
 				AA89861718A7C33200F788D1 /* main.m in Sources */,
 				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,
+				AA235B5D18A83E5F0056F8D3 /* DDAddWishViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -471,6 +485,7 @@
 				AA89863918A7C33200F788D1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		AA89863A18A7C33200F788D1 /* Build configuration list for PBXNativeTarget "WishesTests" */ = {
 			isa = XCConfigurationList;
@@ -479,6 +494,7 @@
 				AA89863C18A7C33200F788D1 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 

@@ -104,7 +104,7 @@
             </objects>
             <point key="canvasLocation" x="918" y="-873"/>
         </scene>
-        <!--View Controller - Wish to …-->
+        <!--View Controller - Add Wish-->
         <scene sceneID="ic2-i4-oi1">
             <objects>
                 <viewController id="hdo-XW-uPi" sceneMemberID="viewController">
@@ -225,7 +225,7 @@
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Wish to …" id="z9q-XA-ppg">
+                    <navigationItem key="navigationItem" title="Add Wish" id="z9q-XA-ppg">
                         <barButtonItem key="leftBarButtonItem" title="Archive" id="6oM-MV-KKY"/>
                         <barButtonItem key="rightBarButtonItem" title="Settings" id="yFY-JZ-66M"/>
                     </navigationItem>
@@ -234,10 +234,10 @@
             </objects>
             <point key="canvasLocation" x="517" y="-221"/>
         </scene>
-        <!--View Controller-->
+        <!--Add Wish View Controller-->
         <scene sceneID="00S-ne-T4r">
             <objects>
-                <viewController id="J7m-gv-iWt" sceneMemberID="viewController">
+                <viewController id="J7m-gv-iWt" customClass="DDAddWishViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="cYQ-b4-990"/>
                         <viewControllerLayoutGuide type="bottom" id="pVd-Uj-L4t"/>
