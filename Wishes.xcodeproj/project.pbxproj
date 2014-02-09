@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
+		AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860A18A7C33200F788D1 /* CoreGraphics.framework */; };
+		AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860C18A7C33200F788D1 /* UIKit.framework */; };
+		AA89860F18A7C33200F788D1 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860E18A7C33200F788D1 /* CoreData.framework */; };
+		AA89861518A7C33200F788D1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA89861318A7C33200F788D1 /* InfoPlist.strings */; };
+		AA89861718A7C33200F788D1 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89861618A7C33200F788D1 /* main.m */; };
+		AA89861B18A7C33200F788D1 /* DDAppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89861A18A7C33200F788D1 /* DDAppDelegate.m */; };
+		AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = AA89861C18A7C33200F788D1 /* Wishes.xcdatamodeld */; };
+		AA89862018A7C33200F788D1 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AA89861F18A7C33200F788D1 /* Images.xcassets */; };
+		AA89862718A7C33200F788D1 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89862618A7C33200F788D1 /* XCTest.framework */; };
+		AA89862818A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
+		AA89862918A7C33200F788D1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860C18A7C33200F788D1 /* UIKit.framework */; };
+		AA89862A18A7C33200F788D1 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860E18A7C33200F788D1 /* CoreData.framework */; };
+		AA89863218A7C33200F788D1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA89863018A7C33200F788D1 /* InfoPlist.strings */; };
+		AA89863418A7C33200F788D1 /* WishesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89863318A7C33200F788D1 /* WishesTests.m */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		AA89862B18A7C33200F788D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA8985FD18A7C33100F788D1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AA89860418A7C33100F788D1;
+			remoteInfo = Wishes;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		AA89860518A7C33200F788D1 /* Wishes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wishes.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA89860818A7C33200F788D1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		AA89860A18A7C33200F788D1 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
+		AA89860C18A7C33200F788D1 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		AA89860E18A7C33200F788D1 /* CoreData.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreData.framework; path = System/Library/Frameworks/CoreData.framework; sourceTree = SDKROOT; };
+		AA89861218A7C33200F788D1 /* Wishes-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Wishes-Info.plist"; sourceTree = "<group>"; };
+		AA89861418A7C33200F788D1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AA89861618A7C33200F788D1 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
+		AA89861818A7C33200F788D1 /* Wishes-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "Wishes-Prefix.pch"; sourceTree = "<group>"; };
+		AA89861918A7C33200F788D1 /* DDAppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DDAppDelegate.h; sourceTree = "<group>"; };
+		AA89861A18A7C33200F788D1 /* DDAppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DDAppDelegate.m; sourceTree = "<group>"; };
+		AA89861D18A7C33200F788D1 /* Wishes.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Wishes.xcdatamodel; sourceTree = "<group>"; };
+		AA89861F18A7C33200F788D1 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		AA89862518A7C33200F788D1 /* WishesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WishesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA89862618A7C33200F788D1 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
+		AA89862F18A7C33200F788D1 /* WishesTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "WishesTests-Info.plist"; sourceTree = "<group>"; };
+		AA89863118A7C33200F788D1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		AA89863318A7C33200F788D1 /* WishesTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WishesTests.m; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AA89860218A7C33100F788D1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */,
+				AA89860F18A7C33200F788D1 /* CoreData.framework in Frameworks */,
+				AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */,
+				AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA89862218A7C33200F788D1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA89862718A7C33200F788D1 /* XCTest.framework in Frameworks */,
+				AA89862A18A7C33200F788D1 /* CoreData.framework in Frameworks */,
+				AA89862918A7C33200F788D1 /* UIKit.framework in Frameworks */,
+				AA89862818A7C33200F788D1 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AA8985FC18A7C33100F788D1 = {
+			isa = PBXGroup;
+			children = (
+				AA89861018A7C33200F788D1 /* Wishes */,
+				AA89862D18A7C33200F788D1 /* WishesTests */,
+				AA89860718A7C33200F788D1 /* Frameworks */,
+				AA89860618A7C33200F788D1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AA89860618A7C33200F788D1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA89860518A7C33200F788D1 /* Wishes.app */,
+				AA89862518A7C33200F788D1 /* WishesTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		AA89860718A7C33200F788D1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				AA89860818A7C33200F788D1 /* Foundation.framework */,
+				AA89860A18A7C33200F788D1 /* CoreGraphics.framework */,
+				AA89860C18A7C33200F788D1 /* UIKit.framework */,
+				AA89860E18A7C33200F788D1 /* CoreData.framework */,
+				AA89862618A7C33200F788D1 /* XCTest.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		AA89861018A7C33200F788D1 /* Wishes */ = {
+			isa = PBXGroup;
+			children = (
+				AA89861918A7C33200F788D1 /* DDAppDelegate.h */,
+				AA89861A18A7C33200F788D1 /* DDAppDelegate.m */,
+				AA89861F18A7C33200F788D1 /* Images.xcassets */,
+				AA89861C18A7C33200F788D1 /* Wishes.xcdatamodeld */,
+				AA89861118A7C33200F788D1 /* Supporting Files */,
+			);
+			path = Wishes;
+			sourceTree = "<group>";
+		};
+		AA89861118A7C33200F788D1 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				AA89861218A7C33200F788D1 /* Wishes-Info.plist */,
+				AA89861318A7C33200F788D1 /* InfoPlist.strings */,
+				AA89861618A7C33200F788D1 /* main.m */,
+				AA89861818A7C33200F788D1 /* Wishes-Prefix.pch */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		AA89862D18A7C33200F788D1 /* WishesTests */ = {
+			isa = PBXGroup;
+			children = (
+				AA89863318A7C33200F788D1 /* WishesTests.m */,
+				AA89862E18A7C33200F788D1 /* Supporting Files */,
+			);
+			path = WishesTests;
+			sourceTree = "<group>";
+		};
+		AA89862E18A7C33200F788D1 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				AA89862F18A7C33200F788D1 /* WishesTests-Info.plist */,
+				AA89863018A7C33200F788D1 /* InfoPlist.strings */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AA89860418A7C33100F788D1 /* Wishes */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA89863718A7C33200F788D1 /* Build configuration list for PBXNativeTarget "Wishes" */;
+			buildPhases = (
+				AA89860118A7C33100F788D1 /* Sources */,
+				AA89860218A7C33100F788D1 /* Frameworks */,
+				AA89860318A7C33100F788D1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Wishes;
+			productName = Wishes;
+			productReference = AA89860518A7C33200F788D1 /* Wishes.app */;
+			productType = "com.apple.product-type.application";
+		};
+		AA89862418A7C33200F788D1 /* WishesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA89863A18A7C33200F788D1 /* Build configuration list for PBXNativeTarget "WishesTests" */;
+			buildPhases = (
+				AA89862118A7C33200F788D1 /* Sources */,
+				AA89862218A7C33200F788D1 /* Frameworks */,
+				AA89862318A7C33200F788D1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				AA89862C18A7C33200F788D1 /* PBXTargetDependency */,
+			);
+			name = WishesTests;
+			productName = WishesTests;
+			productReference = AA89862518A7C33200F788D1 /* WishesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AA8985FD18A7C33100F788D1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				CLASSPREFIX = DD;
+				LastUpgradeCheck = 0510;
+				ORGANIZATIONNAME = "Christian Hoffmann";
+				TargetAttributes = {
+					AA89862418A7C33200F788D1 = {
+						TestTargetID = AA89860418A7C33100F788D1;
+					};
+				};
+			};
+			buildConfigurationList = AA89860018A7C33100F788D1 /* Build configuration list for PBXProject "Wishes" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+			);
+			mainGroup = AA8985FC18A7C33100F788D1;
+			productRefGroup = AA89860618A7C33200F788D1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA89860418A7C33100F788D1 /* Wishes */,
+				AA89862418A7C33200F788D1 /* WishesTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AA89860318A7C33100F788D1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA89861518A7C33200F788D1 /* InfoPlist.strings in Resources */,
+				AA89862018A7C33200F788D1 /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA89862318A7C33200F788D1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA89863218A7C33200F788D1 /* InfoPlist.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AA89860118A7C33100F788D1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA89861B18A7C33200F788D1 /* DDAppDelegate.m in Sources */,
+				AA89861718A7C33200F788D1 /* main.m in Sources */,
+				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA89862118A7C33200F788D1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA89863418A7C33200F788D1 /* WishesTests.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA89862C18A7C33200F788D1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA89860418A7C33100F788D1 /* Wishes */;
+			targetProxy = AA89862B18A7C33200F788D1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		AA89861318A7C33200F788D1 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AA89861418A7C33200F788D1 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+		AA89863018A7C33200F788D1 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				AA89863118A7C33200F788D1 /* en */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		AA89863518A7C33200F788D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		AA89863618A7C33200F788D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 7.1;
+				SDKROOT = iphoneos;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AA89863818A7C33200F788D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
+				INFOPLIST_FILE = "Wishes/Wishes-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		AA89863918A7C33200F788D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
+				INFOPLIST_FILE = "Wishes/Wishes-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		AA89863B18A7C33200F788D1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Wishes.app/Wishes";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SDKROOT)/Developer/Library/Frameworks",
+					"$(inherited)",
+					"$(DEVELOPER_FRAMEWORKS_DIR)",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				INFOPLIST_FILE = "WishesTests/WishesTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = xctest;
+			};
+			name = Debug;
+		};
+		AA89863C18A7C33200F788D1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(BUILT_PRODUCTS_DIR)/Wishes.app/Wishes";
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(SDKROOT)/Developer/Library/Frameworks",
+					"$(inherited)",
+					"$(DEVELOPER_FRAMEWORKS_DIR)",
+				);
+				GCC_PRECOMPILE_PREFIX_HEADER = YES;
+				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
+				INFOPLIST_FILE = "WishesTests/WishesTests-Info.plist";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUNDLE_LOADER)";
+				WRAPPER_EXTENSION = xctest;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA89860018A7C33100F788D1 /* Build configuration list for PBXProject "Wishes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA89863518A7C33200F788D1 /* Debug */,
+				AA89863618A7C33200F788D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA89863718A7C33200F788D1 /* Build configuration list for PBXNativeTarget "Wishes" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA89863818A7C33200F788D1 /* Debug */,
+				AA89863918A7C33200F788D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+		AA89863A18A7C33200F788D1 /* Build configuration list for PBXNativeTarget "WishesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA89863B18A7C33200F788D1 /* Debug */,
+				AA89863C18A7C33200F788D1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		AA89861C18A7C33200F788D1 /* Wishes.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				AA89861D18A7C33200F788D1 /* Wishes.xcdatamodel */,
+			);
+			currentVersion = AA89861D18A7C33200F788D1 /* Wishes.xcdatamodel */;
+			path = Wishes.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = AA8985FD18A7C33100F788D1 /* Project object */;
+}
