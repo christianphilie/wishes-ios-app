@@ -22,6 +22,9 @@
 		AA89862A18A7C33200F788D1 /* CoreData.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860E18A7C33200F788D1 /* CoreData.framework */; };
 		AA89863218A7C33200F788D1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AA89863018A7C33200F788D1 /* InfoPlist.strings */; };
 		AA89863418A7C33200F788D1 /* WishesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89863318A7C33200F788D1 /* WishesTests.m */; };
+		AA89864418A7C34E00F788D1 /* DDEditWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */; };
+		AA89864618A7C34E00F788D1 /* DDWishlistViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */; };
+		AA89864818A7C36400F788D1 /* MainStoryboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA89864718A7C36400F788D1 /* MainStoryboard.storyboard */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -53,6 +56,12 @@
 		AA89862F18A7C33200F788D1 /* WishesTests-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "WishesTests-Info.plist"; sourceTree = "<group>"; };
 		AA89863118A7C33200F788D1 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AA89863318A7C33200F788D1 /* WishesTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WishesTests.m; sourceTree = "<group>"; };
+		AA89863D18A7C34200F788D1 /* Constants.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Constants.h; sourceTree = "<group>"; };
+		AA89863E18A7C34E00F788D1 /* DDEditWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDEditWishViewController.h; sourceTree = "<group>"; };
+		AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDEditWishViewController.m; sourceTree = "<group>"; };
+		AA89864218A7C34E00F788D1 /* DDWishlistViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDWishlistViewController.h; sourceTree = "<group>"; };
+		AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDWishlistViewController.m; sourceTree = "<group>"; };
+		AA89864718A7C36400F788D1 /* MainStoryboard.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = MainStoryboard.storyboard; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -117,9 +126,14 @@
 			children = (
 				AA89861918A7C33200F788D1 /* DDAppDelegate.h */,
 				AA89861A18A7C33200F788D1 /* DDAppDelegate.m */,
+				AA89863E18A7C34E00F788D1 /* DDEditWishViewController.h */,
+				AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */,
+				AA89864218A7C34E00F788D1 /* DDWishlistViewController.h */,
+				AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */,
 				AA89861F18A7C33200F788D1 /* Images.xcassets */,
-				AA89861C18A7C33200F788D1 /* Wishes.xcdatamodeld */,
+				AA89864718A7C36400F788D1 /* MainStoryboard.storyboard */,
 				AA89861118A7C33200F788D1 /* Supporting Files */,
+				AA89861C18A7C33200F788D1 /* Wishes.xcdatamodeld */,
 			);
 			path = Wishes;
 			sourceTree = "<group>";
@@ -127,6 +141,7 @@
 		AA89861118A7C33200F788D1 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
+				AA89863D18A7C34200F788D1 /* Constants.h */,
 				AA89861218A7C33200F788D1 /* Wishes-Info.plist */,
 				AA89861318A7C33200F788D1 /* InfoPlist.strings */,
 				AA89861618A7C33200F788D1 /* main.m */,
@@ -201,6 +216,9 @@
 				LastUpgradeCheck = 0510;
 				ORGANIZATIONNAME = "Christian Hoffmann";
 				TargetAttributes = {
+					AA89860418A7C33100F788D1 = {
+						DevelopmentTeam = FTJ63MP87K;
+					};
 					AA89862418A7C33200F788D1 = {
 						TestTargetID = AA89860418A7C33100F788D1;
 					};
@@ -229,6 +247,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA89864818A7C36400F788D1 /* MainStoryboard.storyboard in Resources */,
 				AA89861518A7C33200F788D1 /* InfoPlist.strings in Resources */,
 				AA89862018A7C33200F788D1 /* Images.xcassets in Resources */,
 			);
@@ -250,6 +269,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				AA89861B18A7C33200F788D1 /* DDAppDelegate.m in Sources */,
+				AA89864618A7C34E00F788D1 /* DDWishlistViewController.m in Sources */,
+				AA89864418A7C34E00F788D1 /* DDEditWishViewController.m in Sources */,
 				AA89861718A7C33200F788D1 /* main.m in Sources */,
 				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,
 			);
@@ -368,6 +389,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
 				INFOPLIST_FILE = "Wishes/Wishes-Info.plist";
@@ -381,6 +403,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME = LaunchImage;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
 				INFOPLIST_FILE = "Wishes/Wishes-Info.plist";
