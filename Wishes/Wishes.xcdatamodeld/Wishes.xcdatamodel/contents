@@ -26,15 +26,15 @@
     </entity>
     <fetchRequest name="BiggestWishes" entity="Wish" predicateString="rating == 6"/>
     <elements>
-        <element name="Wish" positionX="79" positionY="-190" width="128" height="118"/>
+        <element name="AchieveWish" positionX="-63" positionY="72" width="128" height="45"/>
+        <element name="DoWish" positionX="79" positionY="72" width="128" height="45"/>
+        <element name="EatWish" positionX="223" positionY="144" width="128" height="45"/>
+        <element name="LearnWish" positionX="223" positionY="72" width="128" height="45"/>
         <element name="ListenWish" positionX="-63" positionY="-0" width="128" height="88"/>
-        <element name="WatchWish" positionX="81" positionY="-0" width="128" height="43"/>
+        <element name="PurchaseWish" positionX="79" positionY="146" width="128" height="45"/>
         <element name="ReadWish" positionX="225" positionY="-0" width="128" height="88"/>
-        <element name="LearnWish" positionX="223" positionY="72" width="128" height="43"/>
-        <element name="AchieveWish" positionX="-63" positionY="72" width="128" height="43"/>
-        <element name="PurchaseWish" positionX="79" positionY="146" width="128" height="43"/>
-        <element name="TravelWish" positionX="-63" positionY="144" width="128" height="43"/>
-        <element name="DoWish" positionX="79" positionY="72" width="128" height="43"/>
-        <element name="EatWish" positionX="223" positionY="144" width="128" height="43"/>
+        <element name="TravelWish" positionX="-63" positionY="144" width="128" height="45"/>
+        <element name="WatchWish" positionX="81" positionY="-0" width="128" height="45"/>
+        <element name="Wish" positionX="79" positionY="-190" width="128" height="120"/>
     </elements>
 </model>

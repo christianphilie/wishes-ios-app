@@ -11,16 +11,15 @@
 
 @implementation Wish
 
-@dynamic title;
-@dynamic rating;
 @dynamic dateAdded;
 @dynamic dateModified;
+@dynamic rating;
 @dynamic recommendedBy;
+@dynamic title;
 
-- (void) awakeFromInsert
-{
-    [super awakeFromInsert];
-    self.dateAdded = [NSDate date];
+- (void) awakeFromInsert {
+
+	self.dateAdded = [NSDate date];
 	self.dateModified = [NSDate date];
 }
 

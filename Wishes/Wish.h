@@ -12,12 +12,10 @@
 
 @interface Wish : NSManagedObject
 
-// Using accessor methods to avoid using KVC for every value when creating or editing wishes
-
-@property (nonatomic, retain) NSString * title;
-@property (nonatomic, retain) NSNumber * rating;
 @property (nonatomic, retain) NSDate * dateAdded;
 @property (nonatomic, retain) NSDate * dateModified;
+@property (nonatomic, retain) NSNumber * rating;
 @property (nonatomic, retain) NSString * recommendedBy;
+@property (nonatomic, retain) NSString * title;
 
 @end

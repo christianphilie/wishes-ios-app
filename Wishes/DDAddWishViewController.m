@@ -20,10 +20,6 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-	
-	// Create a new managed object of type ListenWish
-	NSManagedObjectContext *context = appDelegate.managedObjectContext;
-	self.wish = [NSEntityDescription insertNewObjectForEntityForName:@"ListenWish" inManagedObjectContext:context];
 }
 
 - (void)didReceiveMemoryWarning
@@ -43,7 +39,12 @@
 }
 */
 
-- (IBAction)saveWish:(id)sender {
+- (IBAction)saveWish:(id)sender
+{
+	// Create a new managed object of type ListenWish
+	NSManagedObjectContext *context = appDelegate.managedObjectContext;
+	self.wish = [NSEntityDescription insertNewObjectForEntityForName:@"ListenWish" inManagedObjectContext:context];
+
 	self.wish.artist = self.artistField.text;
 	self.wish.album = self.albumField.text;
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
@@ -51,18 +52,20 @@
 	self.wish.title = [NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album];
 	self.wish.rating = [NSNumber numberWithFloat:self.ratingSlider.value];
 	
+	
 	NSError *error = nil;
 	if ( [self.wish.managedObjectContext save:&error]) {
 		//TODO: Replace this implementation with code to handle the error appropriately.
 		// abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-		NSLog(@"Unresolved error %@, %@", error, [error userInfo]);
+		NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);
 		abort();
 	}
 	
 	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
-- (IBAction)cancel:(id)sender {
+- (IBAction)cancel:(id)sender
+{
 	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
