@@ -7,7 +7,20 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "ListenWish.h"
 
 @interface DDAddWishViewController : UIViewController
+
+@property (weak, nonatomic) IBOutlet UITextField *artistField;
+@property (weak, nonatomic) IBOutlet UITextField *albumField;
+@property (weak, nonatomic) IBOutlet UITextField *yearField;
+@property (weak, nonatomic) IBOutlet UISlider *ratingSlider;
+
+@property (strong, nonatomic) ListenWish *wish;
+
+- (IBAction)saveWish:(id)sender;
+- (IBAction)cancel:(id)sender;
+
+
 
 @end

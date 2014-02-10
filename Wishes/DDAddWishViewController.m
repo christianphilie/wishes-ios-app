@@ -8,6 +8,7 @@
 
 #import "DDAddWishViewController.h"
 #import "DDAppDelegate.h"
+#import "ListenWish.h"
 
 @interface DDAddWishViewController ()
 
@@ -15,19 +16,14 @@
 
 @implementation DDAddWishViewController
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
+	
+	// Create a new managed object of type ListenWish
+	NSManagedObjectContext *context = [appDelegate managedObjectContext];
+	self.wish = [NSEntityDescription insertNewObjectForEntityForName:@"ListenWish" inManagedObjectContext:context];
 }
 
 - (void)didReceiveMemoryWarning
@@ -46,5 +42,28 @@
     // Pass the selected object to the new view controller.
 }
 */
+
+- (IBAction)saveWish:(id)sender {
+	[self.wish setArtist:self.artistField.text];
+	[self.wish setAlbum:self.albumField.text];
+	[self.wish setYear:[NSNumber numberWithInteger:[self.yearField.text integerValue]]];
+	
+	[self.wish setTitle:[NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album]];
+	[self.wish setRating:[NSNumber numberWithFloat:self.ratingSlider.value]];
+	
+	NSError *error = nil;
+	if ( [self.wish.managedObjectContext save:&error]) {
+		//TODO: Replace this implementation with code to handle the error appropriately.
+		// abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
+		NSLog(@"Unresolved error %@, %@", error, [error userInfo]);
+		abort();
+	}
+	
+	[self dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (IBAction)cancel:(id)sender {
+	[self dismissViewControllerAnimated:YES completion:nil];
+}
 
 @end

@@ -13,7 +13,4 @@
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 
-//TODO: link with Core Data
-
-
 @end
