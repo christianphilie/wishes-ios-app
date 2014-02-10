@@ -71,7 +71,7 @@
 
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
 {
-	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
+	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath]; //TODO: Crashes when data is empty!
 	cell.textLabel.text = wish.title;
 }
 

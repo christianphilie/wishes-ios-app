@@ -37,6 +37,7 @@
     // Dispose of any resources that can be recreated.
 }
 
+//TODO: Does not have any effect yet!
 - (void)setFetchRequest:(NSFetchRequest *)fetchRequest
 {
 	// Edit the section name key path and cache name if appropriate.
