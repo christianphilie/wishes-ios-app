@@ -24,7 +24,7 @@
             </objects>
             <point key="canvasLocation" x="-409" y="-219"/>
         </scene>
-        <!--Wishlist View Controller - Wishlist-->
+        <!--Wishlist View Controller - Wish List-->
         <scene sceneID="3yo-bR-s17">
             <objects>
                 <tableViewController id="q3D-DA-izT" customClass="DDWishlistViewController" sceneMemberID="viewController">
@@ -59,7 +59,7 @@
                             <outlet property="delegate" destination="q3D-DA-izT" id="Ohe-Kx-LYP"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Wishlist" id="jw8-Kd-4Ss">
+                    <navigationItem key="navigationItem" title="Wish List" id="jw8-Kd-4Ss">
                         <barButtonItem key="leftBarButtonItem" id="DuA-5K-fnP">
                             <segmentedControl key="customView" opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="bar" selectedSegmentIndex="0" id="sae-L9-yH2">
                                 <rect key="frame" x="16" y="7" width="71" height="30"/>
@@ -323,11 +323,11 @@
             </objects>
             <point key="canvasLocation" x="1315" y="-221"/>
         </scene>
-        <!--Navigation Controller - Wishlist-->
+        <!--Navigation Controller - Wish List-->
         <scene sceneID="dlH-vc-lT4">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="QHG-7G-180" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Wishlist" image="TabIconStack" id="pBD-zz-AD1"/>
+                    <tabBarItem key="tabBarItem" title="Wish List" image="TabIconStack" id="pBD-zz-AD1"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="6yD-3U-dFJ">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
