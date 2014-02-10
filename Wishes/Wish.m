@@ -20,8 +20,8 @@
 - (void) awakeFromInsert
 {
     [super awakeFromInsert];
-    [self setDateAdded:[NSDate date]];
-	[self setDateModified:[NSDate date]];
+    self.dateAdded = [NSDate date];
+	self.dateModified = [NSDate date];
 }
 
 @end

@@ -44,12 +44,12 @@
 */
 
 - (IBAction)saveWish:(id)sender {
-	[self.wish setArtist:self.artistField.text];
-	[self.wish setAlbum:self.albumField.text];
-	[self.wish setYear:[NSNumber numberWithInteger:[self.yearField.text integerValue]]];
+	self.wish.artist = self.artistField.text;
+	self.wish.album = self.albumField.text;
+	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
 	
-	[self.wish setTitle:[NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album]];
-	[self.wish setRating:[NSNumber numberWithFloat:self.ratingSlider.value]];
+	self.wish.title = [NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album];
+	self.wish.rating = [NSNumber numberWithFloat:self.ratingSlider.value];
 	
 	NSError *error = nil;
 	if ( [self.wish.managedObjectContext save:&error]) {
