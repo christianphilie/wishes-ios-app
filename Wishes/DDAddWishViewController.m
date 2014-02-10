@@ -41,8 +41,9 @@
 
 - (IBAction)saveWish:(id)sender
 {
+	NSManagedObjectContext *context = [appDelegate managedObjectContext];
+
 	// Create a new managed object of type ListenWish
-	NSManagedObjectContext *context = appDelegate.managedObjectContext;
 	self.wish = [NSEntityDescription insertNewObjectForEntityForName:@"ListenWish" inManagedObjectContext:context];
 
 	self.wish.artist = self.artistField.text;
@@ -51,16 +52,17 @@
 	
 	self.wish.title = [NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album];
 	self.wish.rating = [NSNumber numberWithFloat:self.ratingSlider.value];
-	
+	self.wish.recommendedBy = self.recommendedByField.text;
 	
 	NSError *error = nil;
-	if ( [self.wish.managedObjectContext save:&error]) {
+	if ( ![self.wish.managedObjectContext save:&error] ) {
 		//TODO: Replace this implementation with code to handle the error appropriately.
 		// abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
 		NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);
 		abort();
 	}
-	
+	[appDelegate saveContext];
+
 	[self dismissViewControllerAnimated:YES completion:nil];
 }
 

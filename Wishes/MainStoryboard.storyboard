@@ -278,6 +278,12 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits" keyboardType="numberPad" returnKeyType="done"/>
                             </textField>
+                            <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Recommended By" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="2VC-P7-N7I">
+                                <rect key="frame" x="20" y="235" width="280" height="30"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                                <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
+                            </textField>
                             <slider opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="1" minValue="0.0" maxValue="6" translatesAutoresizingMaskIntoConstraints="NO" id="3aE-3X-cuR">
                                 <rect key="frame" x="18" y="197" width="284" height="31"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -309,6 +315,7 @@
                         <outlet property="albumField" destination="v9z-a7-lik" id="r3b-1F-3HB"/>
                         <outlet property="artistField" destination="vqT-bY-GYA" id="Cep-mN-aLM"/>
                         <outlet property="ratingSlider" destination="3aE-3X-cuR" id="ojM-4e-9cG"/>
+                        <outlet property="recommendedByField" destination="2VC-P7-N7I" id="RNh-gJ-0L1"/>
                         <outlet property="yearField" destination="1td-FJ-GUt" id="wWS-ng-qZO"/>
                     </connections>
                 </viewController>

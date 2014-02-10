@@ -15,12 +15,11 @@
 @property (weak, nonatomic) IBOutlet UITextField *albumField;
 @property (weak, nonatomic) IBOutlet UITextField *yearField;
 @property (weak, nonatomic) IBOutlet UISlider *ratingSlider;
+@property (weak, nonatomic) IBOutlet UITextField *recommendedByField;
 
 @property (strong, nonatomic) ListenWish *wish;
 
 - (IBAction)saveWish:(id)sender;
 - (IBAction)cancel:(id)sender;
-
-
 
 @end
