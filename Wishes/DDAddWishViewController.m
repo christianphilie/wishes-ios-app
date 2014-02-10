@@ -22,7 +22,7 @@
     [super viewDidLoad];
 	
 	// Create a new managed object of type ListenWish
-	NSManagedObjectContext *context = [appDelegate managedObjectContext];
+	NSManagedObjectContext *context = appDelegate.managedObjectContext;
 	self.wish = [NSEntityDescription insertNewObjectForEntityForName:@"ListenWish" inManagedObjectContext:context];
 }
 
