@@ -89,7 +89,7 @@
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
 {
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath]; //TODO: Crashes when data is empty!
-	cell.textLabel.text = wish.title;
+	cell.textLabel.text = wish.label;
 }
 
 
@@ -161,7 +161,7 @@
     [fetchRequest setFetchBatchSize:20];
     
     // Edit the sort key as appropriate.
-    NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:@"title" ascending:YES];
+    NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:@"label" ascending:YES];
     NSArray *sortDescriptors = @[sortDescriptor];
     
     [fetchRequest setSortDescriptors:sortDescriptors];

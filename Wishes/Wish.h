@@ -16,6 +16,6 @@
 @property (nonatomic, retain) NSDate * dateModified;
 @property (nonatomic, retain) NSNumber * rating;
 @property (nonatomic, retain) NSString * recommendedBy;
-@property (nonatomic, retain) NSString * title;
+@property (nonatomic, retain) NSString * label;
 
 @end

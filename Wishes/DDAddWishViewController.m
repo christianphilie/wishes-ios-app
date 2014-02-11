@@ -50,7 +50,7 @@
 	self.wish.album = self.albumField.text;
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
 	
-	self.wish.title = [NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album];
+	self.wish.label = [NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album];
 	self.wish.rating = [NSNumber numberWithFloat:self.ratingSlider.value];
 	self.wish.recommendedBy = self.recommendedByField.text;
 	
