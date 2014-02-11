@@ -43,6 +43,23 @@
     // Dispose of any resources that can be recreated.
 }
 
+
+#pragma mark - IBActions
+
+- (IBAction)toggleSideBar:(id)sender
+{
+	if ( ![self.revealController isPresentationModeActive]) {
+		[self.revealController enterPresentationModeAnimated:YES completion:nil];
+	} else {
+		[self.revealController resignPresentationModeEntirely:YES animated:YES completion:nil];
+	}
+}
+
+- (IBAction)toggleViewType:(id)sender
+{
+	//TODO
+}
+
 #pragma mark - Table View data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
@@ -64,7 +81,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {   
-	UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WishlistCell" forIndexPath:indexPath];
+	UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WishListCell" forIndexPath:indexPath];
 	[self configureCell:cell atIndexPath:indexPath];
     return cell;
 }
@@ -72,7 +89,7 @@
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
 {
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath]; //TODO: Crashes when data is empty!
-	cell.textLabel.text = wish.title;
+	cell.textLabel.text = wish.label;
 }
 
 
@@ -144,7 +161,7 @@
     [fetchRequest setFetchBatchSize:20];
     
     // Edit the sort key as appropriate.
-    NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:@"title" ascending:YES];
+    NSSortDescriptor *sortDescriptor = [[NSSortDescriptor alloc] initWithKey:@"label" ascending:YES];
     NSArray *sortDescriptors = @[sortDescriptor];
     
     [fetchRequest setSortDescriptors:sortDescriptors];

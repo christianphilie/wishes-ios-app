@@ -13,4 +13,10 @@
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 
+@property (weak, nonatomic) IBOutlet UIBarButtonItem *toggleViewTypeButton;
+
+- (IBAction)toggleSideBar:(id)sender;
+- (IBAction)toggleViewType:(id)sender;
+
+
 @end

@@ -8,23 +8,43 @@
 
 #import "DDAppDelegate.h"
 
+@interface DDAppDelegate() <PKRevealing>
+
+#pragma mark - Properties
+@property (nonatomic, strong, readwrite) PKRevealController *revealController;
+
+@end
+
 @implementation DDAppDelegate
 
 @synthesize managedObjectContext = _managedObjectContext;
 @synthesize managedObjectModel = _managedObjectModel;
 @synthesize persistentStoreCoordinator = _persistentStoreCoordinator;
 
-DDAppDelegate* appDelegate = nil;
+DDAppDelegate * appDelegate = nil;
+UIStoryboard * mainStoryboard = nil;
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-    // Cleared some default statements since we are using a storyboard
-	
-	appDelegate = self; // Enable access to this DDAppDelegate from everywhere by just calling "appDelegate" instead of "(DDAppDelegate *)[[UIApplication ..."
+	// Set shortcut accessors for this AppDelegate and the MainStoryboard
+	appDelegate = self;
+	mainStoryboard = [UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil];
+
 	
 	[self setGlobalColor:COLOR_ICON];
-	((UITabBarController *)self.window.rootViewController).selectedIndex = 1; // Redirect to Add scene
+
+
+	self.frontViewController = [mainStoryboard instantiateInitialViewController];
+	self.sideBarViewController = [mainStoryboard instantiateViewControllerWithIdentifier:@"SideBarViewController"];
 	
+	self.revealController = [PKRevealController revealControllerWithFrontViewController:self.frontViewController leftViewController:self.sideBarViewController];
+	self.revealController.delegate = self;
+
+	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+	self.window.backgroundColor = [UIColor whiteColor]; // To hide a bug where PKRevealController would flicker
+	self.window.rootViewController = self.revealController;
+	[self.window makeKeyAndVisible];
+
     return YES;
 }
 
@@ -59,7 +79,11 @@ DDAppDelegate* appDelegate = nil;
 
 #pragma mark - Helper function
 
-// Sets the color of most of the UI elements to the specified color value
+/**
+ Sets the color of most of the UI elements to the specified color value.
+
+ @param color The new color value.
+ */
 - (void)setGlobalColor:(UIColor *)color
 {
 	[[UITabBar appearance] setTintColor:color];

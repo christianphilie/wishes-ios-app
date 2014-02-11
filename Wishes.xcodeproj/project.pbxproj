@@ -7,10 +7,11 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		AA06D5B818A98BEC00BA5B9B /* libPKRevealController.a in Frameworks */ = {isa = PBXBuildFile; fileRef = AA06D5B718A98BCF00BA5B9B /* libPKRevealController.a */; };
 		AA235B5D18A83E5F0056F8D3 /* DDAddWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235B5C18A83E5F0056F8D3 /* DDAddWishViewController.m */; };
 		AA235B6418A854520056F8D3 /* ListenWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235B6318A854520056F8D3 /* ListenWish.m */; };
 		AA235B6718A855630056F8D3 /* DDSelectCategoryViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235B6618A855630056F8D3 /* DDSelectCategoryViewController.m */; };
-		AA235BB418A8611A0056F8D3 /* DDBiggestWishlistViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235BB318A8611A0056F8D3 /* DDBiggestWishlistViewController.m */; };
+		AA24163518A994E7006D6B55 /* DDSideBarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA24163418A994E7006D6B55 /* DDSideBarViewController.m */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
 		AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860A18A7C33200F788D1 /* CoreGraphics.framework */; };
 		AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860C18A7C33200F788D1 /* UIKit.framework */; };
@@ -33,6 +34,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		AA06D5B618A98BCF00BA5B9B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = AA06D5B218A98BCF00BA5B9B /* PKRevealController.xcodeproj */;
+			proxyType = 2;
+			remoteGlobalIDString = F9621E7B1815246000469E41;
+			remoteInfo = PKRevealController;
+		};
 		AA89862B18A7C33200F788D1 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = AA8985FD18A7C33100F788D1 /* Project object */;
@@ -43,14 +51,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		AA06D5B218A98BCF00BA5B9B /* PKRevealController.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = PKRevealController.xcodeproj; path = PKRevealController/Source/PKRevealController.xcodeproj; sourceTree = "<group>"; };
+		AA06D5B918A98C4000BA5B9B /* PKRevealController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = PKRevealController.h; path = PKRevealController/Headers/PKRevealController.h; sourceTree = SOURCE_ROOT; };
+		AA06D5BA18A98C4000BA5B9B /* UIViewController+PKRevealController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = "UIViewController+PKRevealController.h"; path = "PKRevealController/Headers/UIViewController+PKRevealController.h"; sourceTree = SOURCE_ROOT; };
 		AA235B5B18A83E5F0056F8D3 /* DDAddWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDAddWishViewController.h; sourceTree = "<group>"; };
 		AA235B5C18A83E5F0056F8D3 /* DDAddWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDAddWishViewController.m; sourceTree = "<group>"; };
 		AA235B6218A854520056F8D3 /* ListenWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListenWish.h; sourceTree = "<group>"; };
 		AA235B6318A854520056F8D3 /* ListenWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListenWish.m; sourceTree = "<group>"; };
 		AA235B6518A855630056F8D3 /* DDSelectCategoryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDSelectCategoryViewController.h; sourceTree = "<group>"; };
 		AA235B6618A855630056F8D3 /* DDSelectCategoryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDSelectCategoryViewController.m; sourceTree = "<group>"; };
-		AA235BB218A8611A0056F8D3 /* DDBiggestWishlistViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDBiggestWishlistViewController.h; sourceTree = "<group>"; };
-		AA235BB318A8611A0056F8D3 /* DDBiggestWishlistViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDBiggestWishlistViewController.m; sourceTree = "<group>"; };
+		AA24163318A994E7006D6B55 /* DDSideBarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDSideBarViewController.h; sourceTree = "<group>"; };
+		AA24163418A994E7006D6B55 /* DDSideBarViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDSideBarViewController.m; sourceTree = "<group>"; };
 		AA89860518A7C33200F788D1 /* Wishes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wishes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA89860818A7C33200F788D1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		AA89860A18A7C33200F788D1 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -84,6 +95,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA06D5B818A98BEC00BA5B9B /* libPKRevealController.a in Frameworks */,
 				AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */,
 				AA89860F18A7C33200F788D1 /* CoreData.framework in Frameworks */,
 				AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */,
@@ -105,11 +117,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		AA06D5B318A98BCF00BA5B9B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AA06D5B718A98BCF00BA5B9B /* libPKRevealController.a */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
 		AA235B3818A831970056F8D3 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
 				AA235BB618A861510056F8D3 /* Add */,
 				AA235BB518A8614C0056F8D3 /* Wishlist */,
+				AA24163618A998BE006D6B55 /* SideBar */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -132,8 +153,6 @@
 				AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */,
 				AA89864218A7C34E00F788D1 /* DDWishlistViewController.h */,
 				AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */,
-				AA235BB218A8611A0056F8D3 /* DDBiggestWishlistViewController.h */,
-				AA235BB318A8611A0056F8D3 /* DDBiggestWishlistViewController.m */,
 			);
 			name = Wishlist;
 			sourceTree = "<group>";
@@ -147,6 +166,17 @@
 				AA235B6618A855630056F8D3 /* DDSelectCategoryViewController.m */,
 			);
 			name = Add;
+			sourceTree = "<group>";
+		};
+		AA24163618A998BE006D6B55 /* SideBar */ = {
+			isa = PBXGroup;
+			children = (
+				AA06D5B918A98C4000BA5B9B /* PKRevealController.h */,
+				AA06D5BA18A98C4000BA5B9B /* UIViewController+PKRevealController.h */,
+				AA24163318A994E7006D6B55 /* DDSideBarViewController.h */,
+				AA24163418A994E7006D6B55 /* DDSideBarViewController.m */,
+			);
+			name = SideBar;
 			sourceTree = "<group>";
 		};
 		AA8985FC18A7C33100F788D1 = {
@@ -171,6 +201,7 @@
 		AA89860718A7C33200F788D1 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				AA06D5B218A98BCF00BA5B9B /* PKRevealController.xcodeproj */,
 				AA89860818A7C33200F788D1 /* Foundation.framework */,
 				AA89860A18A7C33200F788D1 /* CoreGraphics.framework */,
 				AA89860C18A7C33200F788D1 /* UIKit.framework */,
@@ -291,6 +322,12 @@
 			mainGroup = AA8985FC18A7C33100F788D1;
 			productRefGroup = AA89860618A7C33200F788D1 /* Products */;
 			projectDirPath = "";
+			projectReferences = (
+				{
+					ProductGroup = AA06D5B318A98BCF00BA5B9B /* Products */;
+					ProjectRef = AA06D5B218A98BCF00BA5B9B /* PKRevealController.xcodeproj */;
+				},
+			);
 			projectRoot = "";
 			targets = (
 				AA89860418A7C33100F788D1 /* Wishes */,
@@ -298,6 +335,16 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXReferenceProxy section */
+		AA06D5B718A98BCF00BA5B9B /* libPKRevealController.a */ = {
+			isa = PBXReferenceProxy;
+			fileType = archive.ar;
+			path = libPKRevealController.a;
+			remoteRef = AA06D5B618A98BCF00BA5B9B /* PBXContainerItemProxy */;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		AA89860318A7C33100F788D1 /* Resources */ = {
@@ -325,6 +372,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA24163518A994E7006D6B55 /* DDSideBarViewController.m in Sources */,
 				AAF1BE9C18A9060F004236B8 /* Wish.m in Sources */,
 				AA89861B18A7C33200F788D1 /* DDAppDelegate.m in Sources */,
 				AA235B6718A855630056F8D3 /* DDSelectCategoryViewController.m in Sources */,
@@ -333,7 +381,6 @@
 				AA89864418A7C34E00F788D1 /* DDEditWishViewController.m in Sources */,
 				AA89861718A7C33200F788D1 /* main.m in Sources */,
 				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,
-				AA235BB418A8611A0056F8D3 /* DDBiggestWishlistViewController.m in Sources */,
 				AA235B5D18A83E5F0056F8D3 /* DDAddWishViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -455,6 +502,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
 				INFOPLIST_FILE = "Wishes/Wishes-Info.plist";
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = app;
 			};
@@ -469,6 +517,7 @@
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Wishes/Wishes-Prefix.pch";
 				INFOPLIST_FILE = "Wishes/Wishes-Info.plist";
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = app;
 			};

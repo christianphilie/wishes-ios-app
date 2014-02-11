@@ -15,7 +15,7 @@
 @dynamic dateModified;
 @dynamic rating;
 @dynamic recommendedBy;
-@dynamic title;
+@dynamic label;
 
 - (void) awakeFromInsert {
 
