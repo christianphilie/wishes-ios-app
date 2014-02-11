@@ -2,12 +2,13 @@
   "images" : [
     {
       "idiom" : "universal",
-      "scale" : "1x"
+      "scale" : "1x",
+      "filename" : "ButtonAchieve.png"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "ButtonAchieve.png"
+      "filename" : "ButtonAchieve@2x.png"
     }
   ],
   "info" : {

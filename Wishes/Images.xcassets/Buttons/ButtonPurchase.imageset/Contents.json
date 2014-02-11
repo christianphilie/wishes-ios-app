@@ -2,12 +2,13 @@
   "images" : [
     {
       "idiom" : "universal",
-      "scale" : "1x"
+      "scale" : "1x",
+      "filename" : "ButtonPurchase.png"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "ButtonPurchase.png"
+      "filename" : "ButtonPurchase@2x.png"
     }
   ],
   "info" : {

@@ -3,12 +3,12 @@
     {
       "idiom" : "universal",
       "scale" : "1x",
-      "filename" : "MenuButtonIconStar.png"
+      "filename" : "MenuBarIconStar.png"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "MenuButtonIconStar@2x.png"
+      "filename" : "MenuBarIconStar@2x.png"
     }
   ],
   "info" : {
