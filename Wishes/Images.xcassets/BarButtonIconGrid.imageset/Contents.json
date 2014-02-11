@@ -3,12 +3,12 @@
     {
       "idiom" : "universal",
       "scale" : "1x",
-      "filename" : "BarButtonIconGrid.png"
+      "filename" : "BarButtonIconMenuGrid.png"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "BarButtonIconGrid@2x.png"
+      "filename" : "BarButtonIconMenuGrid@2x.png"
     }
   ],
   "info" : {
