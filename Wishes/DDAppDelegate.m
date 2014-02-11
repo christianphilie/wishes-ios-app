@@ -34,15 +34,15 @@ UIStoryboard * mainStoryboard = nil;
 	[self setGlobalColor:COLOR_ICON];
 
 
-	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-
 	self.frontViewController = [mainStoryboard instantiateInitialViewController];
 	self.sideBarViewController = [mainStoryboard instantiateViewControllerWithIdentifier:@"SideBarViewController"];
 	
 	self.revealController = [PKRevealController revealControllerWithFrontViewController:self.frontViewController leftViewController:self.sideBarViewController];
 	self.revealController.delegate = self;
-	self.window.rootViewController = self.revealController;
 
+	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+	self.window.backgroundColor = [UIColor whiteColor]; // To hide a bug where PKRevealController would flicker
+	self.window.rootViewController = self.revealController;
 	[self.window makeKeyAndVisible];
 
     return YES;
