@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "PKRevealController.h"
 
 @interface DDAppDelegate : UIResponder <UIApplicationDelegate>
 
@@ -16,9 +17,13 @@
 @property (readonly, strong, nonatomic) NSManagedObjectModel *managedObjectModel;
 @property (readonly, strong, nonatomic) NSPersistentStoreCoordinator *persistentStoreCoordinator;
 
+@property (nonatomic, strong, readwrite) UIViewController *frontViewController;
+@property (nonatomic, strong, readwrite) UIViewController *sideBarViewController;
+
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
-extern DDAppDelegate* appDelegate;
+extern DDAppDelegate * appDelegate;
+extern UIStoryboard * mainStoryboard;
 
 @end

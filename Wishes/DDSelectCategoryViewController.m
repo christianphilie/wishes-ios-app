@@ -60,4 +60,16 @@
  
  */
 
+
+#pragma mark - IBActions
+
+- (IBAction)toggleSideBar:(id)sender
+{
+	if ( ![self.revealController isPresentationModeActive]) {
+		[self.revealController enterPresentationModeAnimated:YES completion:nil];
+	} else {
+		[self.revealController resignPresentationModeEntirely:YES animated:YES completion:nil];
+	}
+}
+
 @end

@@ -43,6 +43,23 @@
     // Dispose of any resources that can be recreated.
 }
 
+
+#pragma mark - IBActions
+
+- (IBAction)toggleSideBar:(id)sender
+{
+	if ( ![self.revealController isPresentationModeActive]) {
+		[self.revealController enterPresentationModeAnimated:YES completion:nil];
+	} else {
+		[self.revealController resignPresentationModeEntirely:YES animated:YES completion:nil];
+	}
+}
+
+- (IBAction)toggleViewType:(id)sender
+{
+	//TODO
+}
+
 #pragma mark - Table View data source
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
@@ -64,7 +81,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {   
-	UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WishlistCell" forIndexPath:indexPath];
+	UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WishListCell" forIndexPath:indexPath];
 	[self configureCell:cell atIndexPath:indexPath];
     return cell;
 }
