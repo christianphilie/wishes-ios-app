@@ -45,11 +45,8 @@
 	} else if (indexPath.section == 1) {
 		switch (indexPath.row) {
 			case 0:
-				break;
-			case 1:
 				[self switchToViewControllerWithIdentifier:@"WishlistNavigationController"];
 				break;
-
 			default:
 				break;
 		}
