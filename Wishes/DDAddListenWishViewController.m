@@ -1,25 +1,23 @@
 //
-//  DDAddWishViewController.m
+//  DDAddListenWishViewController.m
 //  Wishes
 //
-//  Created by Christian Hoffmann on 09.02.14.
+//  Created by Christian Hoffmann on 23.02.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDAddWishViewController.h"
-#import "DDAppDelegate.h"
-#import "ListenWish.h"
+#import "DDAddListenWishViewController.h"
 
-@interface DDAddWishViewController ()
+@interface DDAddListenWishViewController ()
 
 @end
 
-@implementation DDAddWishViewController
-
+@implementation DDAddListenWishViewController
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+    // Do any additional setup after loading the view.
 }
 
 - (void)didReceiveMemoryWarning
@@ -39,6 +37,7 @@
 }
 */
 
+
 - (IBAction)saveWish:(id)sender
 {
 	NSManagedObjectContext *context = [appDelegate managedObjectContext];
@@ -49,11 +48,8 @@
 	self.wish.artist = self.artistField.text;
 	self.wish.album = self.albumField.text;
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
-	
+
 	self.wish.label = [NSString stringWithFormat:@"%@ - %@", self.wish.artist, self.wish.album];
-	self.wish.rating = [NSNumber numberWithFloat:self.ratingSlider.value];
-	self.wish.recommendedBy = self.recommendedByField.text;
-	
 	NSError *error = nil;
 	if ( ![self.wish.managedObjectContext save:&error] ) {
 		//TODO: Replace this implementation with code to handle the error appropriately.

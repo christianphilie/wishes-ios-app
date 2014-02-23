@@ -7,7 +7,6 @@
 //
 
 #import "DDSelectCategoryViewController.h"
-#import "DDAddWishViewController.h"
 
 @interface DDSelectCategoryViewController ()
 
