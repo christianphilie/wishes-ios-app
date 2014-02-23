@@ -123,6 +123,7 @@
                                         <state key="normal" image="ButtonWatch">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonWatchH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" identifier="addListenWish" id="opL-4z-RZY"/>
                                         </connections>
@@ -133,6 +134,7 @@
                                         <state key="normal" image="ButtonEat">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonEatH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="TAu-zO-dih"/>
                                         </connections>
@@ -143,6 +145,7 @@
                                         <state key="normal" image="ButtonPurchase">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonPurchaseH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="r0C-pm-JK3"/>
                                         </connections>
@@ -153,6 +156,7 @@
                                         <state key="normal" image="ButtonTravel">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonTravelH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="ViK-Mn-DKo"/>
                                         </connections>
@@ -163,6 +167,7 @@
                                         <state key="normal" image="ButtonLearn">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonLearnH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="vM3-qU-NYN"/>
                                         </connections>
@@ -173,6 +178,7 @@
                                         <state key="normal" image="ButtonAchieve">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonAchieveH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="Inx-6d-0I1"/>
                                         </connections>
@@ -183,6 +189,7 @@
                                         <state key="normal" image="ButtonRead">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonReadH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="MyB-JH-pfZ"/>
                                         </connections>
@@ -193,6 +200,7 @@
                                         <state key="normal" image="ButtonListen">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonListenH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="R87-po-s49"/>
                                         </connections>
@@ -203,6 +211,7 @@
                                         <state key="normal" image="ButtonDo">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonDoH"/>
                                         <connections>
                                             <segue destination="WhY-em-IEm" kind="modal" id="n1h-gb-Ta5"/>
                                         </connections>
@@ -213,6 +222,7 @@
                                         <state key="normal" image="ButtonCamera">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonCameraH"/>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JKK-Pd-aRV">
                                         <rect key="frame" x="64" y="394" width="76" height="76"/>
@@ -220,9 +230,10 @@
                                         <state key="normal" image="ButtonClipboard">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
+                                        <state key="highlighted" image="ButtonClipboardH"/>
                                     </button>
                                 </subviews>
-                                <color key="backgroundColor" red="0.96470588239999999" green="0.96470588239999999" blue="0.96470588239999999" alpha="1" colorSpace="calibratedRGB"/>
+                                <color key="backgroundColor" red="0.98039215686274506" green="0.98039215686274506" blue="0.98039215686274506" alpha="1" colorSpace="calibratedRGB"/>
                             </view>
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
@@ -325,6 +336,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" red="0.96470588235294119" green="0.96470588235294119" blue="0.96470588235294119" alpha="1" colorSpace="calibratedRGB"/>
                         <inset key="separatorInset" minX="55" minY="0.0" maxX="0.0" maxY="0.0"/>
+                        <color key="sectionIndexBackgroundColor" red="0.98039215690000003" green="0.98039215690000003" blue="0.98039215690000003" alpha="1" colorSpace="calibratedRGB"/>
                         <sections>
                             <tableViewSection id="gw5-Ne-XFN">
                                 <cells>
@@ -693,16 +705,27 @@
         <image name="BarButtonIconGrid" width="19" height="19"/>
         <image name="BarButtonIconMenu" width="20" height="13"/>
         <image name="ButtonAchieve" width="93" height="93"/>
-        <image name="ButtonCamera" width="62" height="62"/>
-        <image name="ButtonClipboard" width="62" height="62"/>
+        <image name="ButtonAchieveH" width="93" height="93"/>
+        <image name="ButtonCamera" width="61" height="61"/>
+        <image name="ButtonCameraH" width="61" height="61"/>
+        <image name="ButtonClipboard" width="61" height="61"/>
+        <image name="ButtonClipboardH" width="61" height="61"/>
         <image name="ButtonDo" width="93" height="93"/>
+        <image name="ButtonDoH" width="93" height="93"/>
         <image name="ButtonEat" width="93" height="93"/>
+        <image name="ButtonEatH" width="93" height="93"/>
         <image name="ButtonLearn" width="93" height="93"/>
+        <image name="ButtonLearnH" width="93" height="93"/>
         <image name="ButtonListen" width="93" height="93"/>
+        <image name="ButtonListenH" width="93" height="93"/>
         <image name="ButtonPurchase" width="93" height="93"/>
+        <image name="ButtonPurchaseH" width="93" height="93"/>
         <image name="ButtonRead" width="93" height="93"/>
+        <image name="ButtonReadH" width="93" height="93"/>
         <image name="ButtonTravel" width="93" height="93"/>
+        <image name="ButtonTravelH" width="93" height="93"/>
         <image name="ButtonWatch" width="93" height="93"/>
+        <image name="ButtonWatchH" width="93" height="93"/>
         <image name="MenuBarIconAtom" width="22" height="25"/>
         <image name="MenuBarIconCup" width="27" height="25"/>
         <image name="MenuBarIconFlash" width="18" height="30"/>

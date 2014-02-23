@@ -28,7 +28,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view.
 
-	[self.revealController setMinimumWidth:55.0 maximumWidth:200.0 forViewController:self];
+	[self.revealController setMinimumWidth:200.0 maximumWidth:200.0 forViewController:self];
 }
 
 - (void)didReceiveMemoryWarning
