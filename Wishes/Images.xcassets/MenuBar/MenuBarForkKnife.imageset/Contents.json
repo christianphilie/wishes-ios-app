@@ -2,13 +2,12 @@
   "images" : [
     {
       "idiom" : "universal",
-      "scale" : "1x",
-      "filename" : "MenuBarIconFlash.png"
+      "scale" : "1x"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "MenuBarIconFlash@2x.png"
+      "filename" : "ForkKnife.png"
     }
   ],
   "info" : {

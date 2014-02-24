@@ -2,13 +2,12 @@
   "images" : [
     {
       "idiom" : "universal",
-      "scale" : "1x",
-      "filename" : "MenuBarIconAtom.png"
+      "scale" : "1x"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "MenuBarIconAtom@2x.png"
+      "filename" : "Atom.png"
     }
   ],
   "info" : {
