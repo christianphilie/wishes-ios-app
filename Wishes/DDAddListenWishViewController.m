@@ -90,11 +90,14 @@
 	self.wish.album = self.albumField.text;
 	self.wish.track = self.trackField.text;
 
+	//TODO: Implement link
+
 	self.wish.rating = self.rating;
 
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
 	self.wish.genre = self.genreField.text;
 	//TODO: Implement quote
+
 
 	self.wish.recommendedBy = self.recommendedField.text;
 
@@ -108,6 +111,7 @@
 		abort();
 	}
 	[appDelegate saveContext];
+	NSLog(@"saved wish: %@", self.wish);
 
 	[self dismissViewControllerAnimated:YES completion:nil];
 }
