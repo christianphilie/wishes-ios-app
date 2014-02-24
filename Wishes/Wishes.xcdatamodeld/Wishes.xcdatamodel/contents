@@ -7,6 +7,8 @@
     <entity name="ListenWish" representedClassName="ListenWish" parentEntity="Wish" syncable="YES">
         <attribute name="album" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="artist" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="genre" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="track" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="year" optional="YES" attributeType="Integer 16" defaultValueString="0" syncable="YES"/>
     </entity>
     <entity name="PurchaseWish" parentEntity="Wish" syncable="YES"/>
@@ -45,7 +47,7 @@
         <element name="DoWish" positionX="79" positionY="72" width="128" height="45"/>
         <element name="EatWish" positionX="223" positionY="144" width="128" height="45"/>
         <element name="LearnWish" positionX="223" positionY="72" width="128" height="45"/>
-        <element name="ListenWish" positionX="-63" positionY="-0" width="128" height="88"/>
+        <element name="ListenWish" positionX="-63" positionY="-0" width="128" height="118"/>
         <element name="PurchaseWish" positionX="79" positionY="146" width="128" height="45"/>
         <element name="ReadWish" positionX="225" positionY="-0" width="128" height="148"/>
         <element name="TravelWish" positionX="-63" positionY="144" width="128" height="45"/>

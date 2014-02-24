@@ -11,12 +11,22 @@
 
 @interface DDAddListenWishViewController : UITableViewController
 
-@property (weak, nonatomic) IBOutlet UILabel *titleLabel;
+@property (weak, nonatomic) IBOutlet UILabel *label;
 @property (weak, nonatomic) IBOutlet UITextField *artistField;
 @property (weak, nonatomic) IBOutlet UITextField *albumField;
+@property (weak, nonatomic) IBOutlet UITextField *trackField;
+
+- (IBAction)labelEdited:(id)sender;
+- (IBAction)starEntered:(id)sender;
+
 @property (weak, nonatomic) IBOutlet UITextField *yearField;
+@property (weak, nonatomic) IBOutlet UITextField *genreField;
+@property (weak, nonatomic) IBOutlet UILabel *genreLabel;
+
+@property (weak, nonatomic) IBOutlet UITextField *recommendedField;
 
 @property (strong, nonatomic) ListenWish *wish;
+@property (strong, nonatomic) NSNumber *rating;
 
 - (IBAction)saveWish:(id)sender;
 - (IBAction)cancel:(id)sender;
