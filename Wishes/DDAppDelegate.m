@@ -31,13 +31,13 @@ UIStoryboard * mainStoryboard = nil;
 	mainStoryboard = [UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil];
 
 	
-	[self setGlobalColor:COLOR_ICON];
-
+	[self setGlobalColor:COLOR_DEFAULT];
 
 	self.frontViewController = [mainStoryboard instantiateInitialViewController];
 	self.sideBarViewController = [mainStoryboard instantiateViewControllerWithIdentifier:@"SideBarViewController"];
 	
 	self.revealController = [PKRevealController revealControllerWithFrontViewController:self.frontViewController leftViewController:self.sideBarViewController];
+	self.revealController.frontViewController.revealController.recognizesPanningOnFrontView = NO;
 	self.revealController.delegate = self;
 
 	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
@@ -80,13 +80,16 @@ UIStoryboard * mainStoryboard = nil;
 #pragma mark - Helper function
 
 /**
- Sets the color of most of the UI elements to the specified color value.
+ Sets the tint color of most of the UI elements to the specified color value.
 
- @param color The new color value.
+ @param color The new color value
  */
 - (void)setGlobalColor:(UIColor *)color
 {
+//	NSLog(@"setGlobalColor: %@", color);
 	[[UITabBar appearance] setTintColor:color];
+	[[UINavigationBar appearance] setTintColor:color];
+	[[UIBarButtonItem appearance] setTintColor:color];
 }
 
 

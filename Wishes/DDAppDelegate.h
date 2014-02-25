@@ -21,6 +21,7 @@
 @property (nonatomic, strong, readwrite) UIViewController *sideBarViewController;
 
 - (void)saveContext;
+- (void)setGlobalColor:(UIColor *)color;
 - (NSURL *)applicationDocumentsDirectory;
 
 extern DDAppDelegate * appDelegate;

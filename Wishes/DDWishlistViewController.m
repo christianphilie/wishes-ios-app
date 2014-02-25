@@ -7,6 +7,8 @@
 //
 
 #import "DDWishlistViewController.h"
+
+#import "DDViewWishViewController.h"
 #import "Wish.h"
 
 @interface DDWishlistViewController ()
@@ -15,18 +17,12 @@
 
 @implementation DDWishlistViewController
 
-- (id)initWithStyle:(UITableViewStyle)style
-{
-    self = [super initWithStyle:style];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
+
+	[appDelegate setGlobalColor:COLOR_LISTEN]; //TODO: set to respective category color
 
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
@@ -88,7 +84,7 @@
 
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
 {
-	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath]; //TODO: Crashes when data is empty!
+	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	cell.textLabel.text = wish.label;
 }
 
@@ -130,7 +126,7 @@
 }
 
 
-/*
+
 #pragma mark - Navigation
 
 // In a story board-based application, you will often want to do a little preparation before navigation
@@ -138,9 +134,13 @@
 {
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
-}
 
- */
+	NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
+	Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
+
+	DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
+	dvc.wish = selectedWish;
+}
 
 
 #pragma mark - Fetched results controller

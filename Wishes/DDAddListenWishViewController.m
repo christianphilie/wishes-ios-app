@@ -13,8 +13,13 @@
 
 @end
 
-float width = 320.0f;
-float height = 320.0f;
+float width = 270.0f;
+float height = 270.0f;
+float padding;
+
+float JPEGRepresentationQuality = 0.5; //TODO: find perfect value
+
+BOOL wantingToSaveWithEmptyLabel = false;
 
 @implementation DDAddListenWishViewController
 
@@ -22,6 +27,10 @@ float height = 320.0f;
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
+
+	padding = (320 - width) / 2.0;
+
+	[appDelegate setGlobalColor:COLOR_LISTEN];
 
 	[self.label setText:@""];
 	self.rating = @1;
@@ -33,16 +42,6 @@ float height = 320.0f;
     // Dispose of any resources that can be recreated.
 }
 
-/*
-#pragma mark - Navigation
-
-// In a storyboard-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
-{
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-}
-*/
 
 #pragma mark - Editing
 
@@ -89,7 +88,7 @@ float height = 320.0f;
 {
 	self.image = [self resizeImage:pickedImage toWidth:width andHeight:height];
 
-	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, width, height)];
+	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(padding, padding, width, height)];
 	imgView.image = self.image;
 	[self.tableView.tableHeaderView addSubview:imgView];
 
@@ -99,7 +98,7 @@ float height = 320.0f;
 - (void)resizeTableHeader
 {
 	CGRect newFrame = self.tableView.tableHeaderView.frame;
-	newFrame.size.height = height + 20;
+	newFrame.size.height = height + padding * 2;
 	self.tableView.tableHeaderView.frame = newFrame;
 	[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
 }
@@ -109,6 +108,12 @@ float height = 320.0f;
 
 - (IBAction)saveWish:(id)sender
 {
+	if ([self.label.text isEqualToString:@""] && !wantingToSaveWithEmptyLabel) {
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
+		[alert show];
+		return;
+	}
+
 	NSManagedObjectContext *context = [appDelegate managedObjectContext];
 
 	// Create a new managed object of type ListenWish
@@ -129,7 +134,7 @@ float height = 320.0f;
 	self.wish.recommendedBy = self.recommendedField.text;
 
 	self.wish.label = self.label.text;
-	self.wish.image = UIImageJPEGRepresentation(self.image, 0.8);
+	self.wish.image = UIImageJPEGRepresentation(self.image, JPEGRepresentationQuality);
 
 	NSError *error = nil;
 	if ( ![self.wish.managedObjectContext save:&error] ) {
@@ -142,6 +147,14 @@ float height = 320.0f;
 	NSLog(@"saved wish: %@", self.wish);
 
 	[self dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 1) { // If the user wants to create the wish although it has not label
+		wantingToSaveWithEmptyLabel = true;
+		[self saveWish:self];
+	}
 }
 
 - (IBAction)cancel:(id)sender

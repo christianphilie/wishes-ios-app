@@ -29,6 +29,7 @@
 		AA89864418A7C34E00F788D1 /* DDEditWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */; };
 		AA89864618A7C34E00F788D1 /* DDWishlistViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */; };
 		AA89864818A7C36400F788D1 /* MainStoryboard.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AA89864718A7C36400F788D1 /* MainStoryboard.storyboard */; };
+		AA8BAF1918BD3FD400D8FE23 /* DDViewWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA8BAF1818BD3FD400D8FE23 /* DDViewWishViewController.m */; };
 		AAF70C4218BD297200F73378 /* ListenWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAF70C4118BD297200F73378 /* ListenWish.m */; };
 		AAF70C4518BD297200F73378 /* ReadWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAF70C4418BD297200F73378 /* ReadWish.m */; };
 		AAF70C4818BD299A00F73378 /* Wish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAF70C4718BD299A00F73378 /* Wish.m */; };
@@ -87,6 +88,8 @@
 		AA89864218A7C34E00F788D1 /* DDWishlistViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDWishlistViewController.h; sourceTree = "<group>"; };
 		AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDWishlistViewController.m; sourceTree = "<group>"; };
 		AA89864718A7C36400F788D1 /* MainStoryboard.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; path = MainStoryboard.storyboard; sourceTree = "<group>"; };
+		AA8BAF1718BD3FD400D8FE23 /* DDViewWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDViewWishViewController.h; sourceTree = "<group>"; };
+		AA8BAF1818BD3FD400D8FE23 /* DDViewWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDViewWishViewController.m; sourceTree = "<group>"; };
 		AAF70C4018BD297200F73378 /* ListenWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListenWish.h; sourceTree = "<group>"; };
 		AAF70C4118BD297200F73378 /* ListenWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListenWish.m; sourceTree = "<group>"; };
 		AAF70C4318BD297200F73378 /* ReadWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReadWish.h; sourceTree = "<group>"; };
@@ -136,6 +139,7 @@
 			isa = PBXGroup;
 			children = (
 				AA235BB618A861510056F8D3 /* Add */,
+				AA8BAF1518BD3F9C00D8FE23 /* View */,
 				AA235BB518A8614C0056F8D3 /* Wishlist */,
 				AA24163618A998BE006D6B55 /* SideBar */,
 			);
@@ -158,8 +162,6 @@
 		AA235BB518A8614C0056F8D3 /* Wishlist */ = {
 			isa = PBXGroup;
 			children = (
-				AA89863E18A7C34E00F788D1 /* DDEditWishViewController.h */,
-				AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */,
 				AA89864218A7C34E00F788D1 /* DDWishlistViewController.h */,
 				AA89864318A7C34E00F788D1 /* DDWishlistViewController.m */,
 			);
@@ -266,6 +268,17 @@
 				AA89863018A7C33200F788D1 /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		AA8BAF1518BD3F9C00D8FE23 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				AA89863E18A7C34E00F788D1 /* DDEditWishViewController.h */,
+				AA89863F18A7C34E00F788D1 /* DDEditWishViewController.m */,
+				AA8BAF1718BD3FD400D8FE23 /* DDViewWishViewController.h */,
+				AA8BAF1818BD3FD400D8FE23 /* DDViewWishViewController.m */,
+			);
+			name = View;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -386,6 +399,7 @@
 			files = (
 				AA24163518A994E7006D6B55 /* DDSideBarViewController.m in Sources */,
 				AA89861B18A7C33200F788D1 /* DDAppDelegate.m in Sources */,
+				AA8BAF1918BD3FD400D8FE23 /* DDViewWishViewController.m in Sources */,
 				AAF70C4B18BD333200F73378 /* DDSideBarSegue.m in Sources */,
 				AAF70C4818BD299A00F73378 /* Wish.m in Sources */,
 				AAF70C4218BD297200F73378 /* ListenWish.m in Sources */,
