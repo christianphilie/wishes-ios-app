@@ -129,6 +129,7 @@ float height = 320.0f;
 	self.wish.recommendedBy = self.recommendedField.text;
 
 	self.wish.label = self.label.text;
+	self.wish.image = UIImageJPEGRepresentation(self.image, 0.8);
 
 	NSError *error = nil;
 	if ( ![self.wish.managedObjectContext save:&error] ) {

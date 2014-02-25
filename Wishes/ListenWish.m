@@ -2,7 +2,7 @@
 //  ListenWish.m
 //  Wishes
 //
-//  Created by Christian Hoffmann on 24.02.14.
+//  Created by Christian Hoffmann on 25.02.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
@@ -13,8 +13,8 @@
 
 @dynamic album;
 @dynamic artist;
-@dynamic year;
-@dynamic track;
 @dynamic genre;
+@dynamic track;
+@dynamic year;
 
 @end

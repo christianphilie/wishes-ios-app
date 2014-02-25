@@ -4,7 +4,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3733"/>
     </dependencies>
     <scenes>
-        <!--Wishlist View Controller - Listen-->
+        <!--Wishlist View Controller - Listen List-->
         <scene sceneID="3yo-bR-s17">
             <objects>
                 <tableViewController id="q3D-DA-izT" customClass="DDWishlistViewController" sceneMemberID="viewController">
@@ -40,7 +40,7 @@
                             <outlet property="delegate" destination="q3D-DA-izT" id="Ohe-Kx-LYP"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Listen" id="jw8-Kd-4Ss">
+                    <navigationItem key="navigationItem" title="Listen List" id="jw8-Kd-4Ss">
                         <barButtonItem key="leftBarButtonItem" image="BarButtonIconMenu" id="0HC-Wc-tHc">
                             <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                             <connections>
@@ -60,12 +60,11 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="alS-cj-eUU" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="517" y="-873"/>
+            <point key="canvasLocation" x="243" y="-873"/>
         </scene>
         <!--Table View Controller-->
         <scene sceneID="Zf7-ak-EfF">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="9TV-L3-Sku" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="Zcr-wn-iFZ" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="oSw-5D-4Sw">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
@@ -86,9 +85,11 @@
                             <outlet property="delegate" destination="Zcr-wn-iFZ" id="Lv1-au-qQ4"/>
                         </connections>
                     </tableView>
+                    <navigationItem key="navigationItem" id="Gig-a5-qXZ"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9TV-L3-Sku" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="903" y="-873"/>
+            <point key="canvasLocation" x="644" y="-873"/>
         </scene>
         <!--Select Category View Controller - Add Wish-->
         <scene sceneID="ic2-i4-oi1">
@@ -215,7 +216,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="X5u-a1-D0N" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="517" y="-221"/>
+            <point key="canvasLocation" x="243" y="-221"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="ENe-BL-3Jn">
@@ -236,7 +237,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EcY-CH-gxr" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="888" y="-221"/>
+            <point key="canvasLocation" x="644" y="-221"/>
         </scene>
         <!--Add Listen Wish View Controller - Listen-->
         <scene sceneID="CCC-VP-WKP">
@@ -536,7 +537,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FRj-P8-g43" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1268" y="-221"/>
+            <point key="canvasLocation" x="764" y="-221"/>
         </scene>
         <!--Side Bar View Controller-->
         <scene sceneID="4ym-bc-NfE">
@@ -569,6 +570,9 @@
                                                 </imageView>
                                             </subviews>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="bGW-wy-cES" kind="custom" identifier="AddNavigationController" customClass="DDSideBarSegue" id="SOm-e4-PSy"/>
+                                        </connections>
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
@@ -594,6 +598,9 @@
                                                 </imageView>
                                             </subviews>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="oaW-Ja-6EF" kind="custom" identifier="AllWishesNavigationController" customClass="DDSideBarSegue" id="adO-5h-bcJ"/>
+                                        </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="iR8-j2-Khu" imageView="93M-ik-5NA" style="IBUITableViewCellStyleDefault" id="chm-VL-NUm">
                                         <rect key="frame" x="0.0" y="171" width="320" height="44"/>
@@ -745,6 +752,9 @@
                                                 </imageView>
                                             </subviews>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="QHG-7G-180" kind="custom" identifier="ListenNavigationController" customClass="DDSideBarSegue" id="f7F-P5-AWN"/>
+                                        </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="yR2-7m-D18" imageView="7NC-2w-cpS" style="IBUITableViewCellStyleDefault" id="F4f-wQ-UAL">
                                         <rect key="frame" x="0.0" y="527" width="320" height="44"/>
@@ -973,12 +983,11 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="5bQ-ni-XUT" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="517" y="-1461"/>
+            <point key="canvasLocation" x="243" y="-1461"/>
         </scene>
         <!--Table View Controller-->
         <scene sceneID="tbb-Zd-Mwd">
             <objects>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Z8I-F2-sdU" userLabel="First Responder" sceneMemberID="firstResponder"/>
                 <tableViewController id="Pmp-ly-juA" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="nB8-CH-kvn">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
@@ -1001,8 +1010,9 @@
                     </tableView>
                     <navigationItem key="navigationItem" id="fcm-MF-SSq"/>
                 </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Z8I-F2-sdU" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="903" y="-1461"/>
+            <point key="canvasLocation" x="644" y="-1461"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="GYy-Xl-gGu">
@@ -1020,7 +1030,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="wvw-Zi-MxN" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="103" y="-1461"/>
+            <point key="canvasLocation" x="119" y="-1461"/>
         </scene>
     </scenes>
     <resources>

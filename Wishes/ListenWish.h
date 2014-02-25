@@ -2,7 +2,7 @@
 //  ListenWish.h
 //  Wishes
 //
-//  Created by Christian Hoffmann on 24.02.14.
+//  Created by Christian Hoffmann on 25.02.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
@@ -15,8 +15,8 @@
 
 @property (nonatomic, retain) NSString * album;
 @property (nonatomic, retain) NSString * artist;
-@property (nonatomic, retain) NSNumber * year;
-@property (nonatomic, retain) NSString * track;
 @property (nonatomic, retain) NSString * genre;
+@property (nonatomic, retain) NSString * track;
+@property (nonatomic, retain) NSNumber * year;
 
 @end

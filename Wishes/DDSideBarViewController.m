@@ -14,15 +14,6 @@
 
 @implementation DDSideBarViewController
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -35,30 +26,6 @@
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
-}
-
-
-- (void)tableView:(UITableView *)tableView didHighlightRowAtIndexPath:(NSIndexPath *)indexPath
-{
-	if (indexPath.section == 0) {
-		[self switchToViewControllerWithIdentifier:@"AddNavigationController"];
-	} else if (indexPath.section == 2) {
-		switch (indexPath.row) {
-			case 4:
-				[self switchToViewControllerWithIdentifier:@"ListenNavigationController"];
-				break;
-			default:
-				break;
-		}
-	}
-}
-
-
-#pragma mark - Helper methods
-
-- (void)switchToViewControllerWithIdentifier:(NSString *)identifier
-{
-	[(id)self.revealController setFrontViewController:[mainStoryboard instantiateViewControllerWithIdentifier:identifier] focusAfterChange:YES completion:nil];
 }
 
 /*
