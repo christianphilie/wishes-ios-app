@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "ListenWish.h"
 
-@interface DDAddListenWishViewController : UITableViewController
+@interface DDAddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate>
 
 @property (weak, nonatomic) IBOutlet UILabel *label;
 @property (weak, nonatomic) IBOutlet UITextField *artistField;
@@ -27,8 +27,12 @@
 
 @property (strong, nonatomic) ListenWish *wish;
 @property (strong, nonatomic) NSNumber *rating;
+@property (strong, nonatomic) UIImage *image;
 
 - (IBAction)saveWish:(id)sender;
 - (IBAction)cancel:(id)sender;
+
+- (IBAction)requestImagePicker:(id)sender;
+@property (strong, nonatomic) UIImagePickerController *imagePicker;
 
 @end

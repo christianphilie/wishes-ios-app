@@ -7,10 +7,14 @@
 //
 
 #import "DDAddListenWishViewController.h"
+#import <MobileCoreServices/UTCoreTypes.h>
 
 @interface DDAddListenWishViewController ()
 
 @end
+
+float width = 320.0f;
+float height = 320.0f;
 
 @implementation DDAddListenWishViewController
 
@@ -39,6 +43,8 @@
     // Pass the selected object to the new view controller.
 }
 */
+
+#pragma mark - Editing
 
 - (IBAction)labelEdited:(id)sender
 {
@@ -79,6 +85,28 @@
 	self.rating = [NSNumber numberWithInt:starNumber];
 }
 
+- (void)insertPickedImage:(UIImage *)pickedImage
+{
+	self.image = [self resizeImage:pickedImage toWidth:width andHeight:height];
+
+	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(0, 0, width, height)];
+	imgView.image = self.image;
+	[self.tableView.tableHeaderView addSubview:imgView];
+
+	[self resizeTableHeader];
+}
+
+- (void)resizeTableHeader
+{
+	CGRect newFrame = self.tableView.tableHeaderView.frame;
+	newFrame.size.height = height + 20;
+	self.tableView.tableHeaderView.frame = newFrame;
+	[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
+}
+
+
+#pragma mark - Saving Wish
+
 - (IBAction)saveWish:(id)sender
 {
 	NSManagedObjectContext *context = [appDelegate managedObjectContext];
@@ -97,7 +125,6 @@
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
 	self.wish.genre = self.genreField.text;
 	//TODO: Implement quote
-
 
 	self.wish.recommendedBy = self.recommendedField.text;
 
@@ -119,6 +146,80 @@
 - (IBAction)cancel:(id)sender
 {
 	[self dismissViewControllerAnimated:YES completion:nil];
+}
+
+
+#pragma mark - Image Picker
+
+- (IBAction)requestImagePicker:(id)sender
+{
+	if ([UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera]) {
+		UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:nil delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"Take Picture", @"Choose Existing", nil];
+		[actionSheet showInView:[UIApplication sharedApplication].keyWindow];
+	} else {
+		[self presentImagePickerWithSourceType:UIImagePickerControllerSourceTypeSavedPhotosAlbum];
+	}
+}
+
+- (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 0) {
+		[self presentImagePickerWithSourceType:UIImagePickerControllerSourceTypeCamera];
+	} else if (buttonIndex == 1) {
+		[self presentImagePickerWithSourceType:UIImagePickerControllerSourceTypeSavedPhotosAlbum];
+	}
+}
+
+- (void)presentImagePickerWithSourceType:(NSInteger)sourceType
+{
+	self.imagePicker = [[UIImagePickerController alloc] init];
+	self.imagePicker.delegate = self;
+	self.imagePicker.allowsEditing = YES;
+	self.imagePicker.mediaTypes = @[ (NSString *)kUTTypeImage ];
+	self.imagePicker.sourceType = sourceType;
+	[self presentViewController:self.imagePicker animated:YES completion:nil];
+}
+
+
+// For responding to the user accepting a newly-captured picture or movie
+- (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingMediaWithInfo:(NSDictionary *)info
+{
+	NSString *mediaType = [info objectForKey: UIImagePickerControllerMediaType];
+	UIImage *editedImage;
+
+    // Handle a still image capture
+    if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
+        editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage];
+		[self insertPickedImage:editedImage];
+    }
+
+	/*
+    // Handle a movie capture
+    if (mediaType isEqualToString:(NSString *)kUTTypeMovie) {
+
+        NSString *moviePath = [[info objectForKey:
+								UIImagePickerControllerMediaURL] path];
+
+        if (UIVideoAtPathIsCompatibleWithSavedPhotosAlbum (moviePath)) {
+            UISaveVideoAtPathToSavedPhotosAlbum (
+												 moviePath, nil, nil, nil);
+        }
+    }
+	 */
+
+	[self dismissViewControllerAnimated:YES completion:nil];
+}
+
+- (UIImage *)resizeImage:(UIImage *)image toWidth:(float)width andHeight:(float)height {
+	CGSize newSize = CGSizeMake(width * 2, height * 2);
+	CGRect newRectangle = CGRectMake(0, 0, width * 2, height * 2);
+
+	UIGraphicsBeginImageContext(newSize);
+	[image drawInRect:newRectangle];
+	UIImage *resizedImage = UIGraphicsGetImageFromCurrentImageContext();
+	UIGraphicsEndImageContext();
+
+	return resizedImage;
 }
 
 

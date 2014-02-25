@@ -42,10 +42,10 @@
 {
 	if (indexPath.section == 0) {
 		[self switchToViewControllerWithIdentifier:@"AddNavigationController"];
-	} else if (indexPath.section == 1) {
+	} else if (indexPath.section == 2) {
 		switch (indexPath.row) {
-			case 0:
-				[self switchToViewControllerWithIdentifier:@"WishlistNavigationController"];
+			case 4:
+				[self switchToViewControllerWithIdentifier:@"ListenNavigationController"];
 				break;
 			default:
 				break;

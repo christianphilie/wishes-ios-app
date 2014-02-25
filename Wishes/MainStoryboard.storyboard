@@ -4,7 +4,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3733"/>
     </dependencies>
     <scenes>
-        <!--Wishlist View Controller - Wish List-->
+        <!--Wishlist View Controller - Listen-->
         <scene sceneID="3yo-bR-s17">
             <objects>
                 <tableViewController id="q3D-DA-izT" customClass="DDWishlistViewController" sceneMemberID="viewController">
@@ -12,6 +12,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                         <prototypes>
                             <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WishListCell" textLabel="BEj-hb-noQ" style="IBUITableViewCellStyleDefault" id="hRY-F9-svR">
                                 <rect key="frame" x="0.0" y="86" width="320" height="44"/>
@@ -30,7 +31,7 @@
                                     </subviews>
                                 </tableViewCellContentView>
                                 <connections>
-                                    <segue destination="ZW2-Qn-beW" kind="push" id="pCO-xV-lP2"/>
+                                    <segue destination="Zcr-wn-iFZ" kind="push" id="kDw-eM-XgL"/>
                                 </connections>
                             </tableViewCell>
                         </prototypes>
@@ -39,13 +40,15 @@
                             <outlet property="delegate" destination="q3D-DA-izT" id="Ohe-Kx-LYP"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Wish List" id="jw8-Kd-4Ss">
+                    <navigationItem key="navigationItem" title="Listen" id="jw8-Kd-4Ss">
                         <barButtonItem key="leftBarButtonItem" image="BarButtonIconMenu" id="0HC-Wc-tHc">
+                            <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                             <connections>
                                 <action selector="toggleSideBar:" destination="q3D-DA-izT" id="46j-VL-ZJ4"/>
                             </connections>
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" image="BarButtonIconGrid" id="bzU-T3-yHf">
+                            <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                             <connections>
                                 <action selector="toggleViewType:" destination="q3D-DA-izT" id="kb9-Qp-h3M"/>
                             </connections>
@@ -59,47 +62,33 @@
             </objects>
             <point key="canvasLocation" x="517" y="-873"/>
         </scene>
-        <!--Edit Wish View Controller - Listen-->
-        <scene sceneID="a9Z-Ya-7Xg">
+        <!--Table View Controller-->
+        <scene sceneID="Zf7-ak-EfF">
             <objects>
-                <viewController id="ZW2-Qn-beW" customClass="DDEditWishViewController" sceneMemberID="viewController">
-                    <layoutGuides>
-                        <viewControllerLayoutGuide type="top" id="hc3-jp-jtS"/>
-                        <viewControllerLayoutGuide type="bottom" id="Thk-wd-87n"/>
-                    </layoutGuides>
-                    <view key="view" contentMode="scaleToFill" id="7bt-Ab-nR2">
+                <placeholder placeholderIdentifier="IBFirstResponder" id="9TV-L3-Sku" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <tableViewController id="Zcr-wn-iFZ" sceneMemberID="viewController">
+                    <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="oSw-5D-4Sw">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
-                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                        <subviews>
-                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="WDn-aG-TrQ">
-                                <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                            </scrollView>
-                            <toolbar opaque="NO" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Lqq-Qf-giF">
-                                <rect key="frame" x="0.0" y="436" width="320" height="44"/>
-                                <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
-                                <items>
-                                    <barButtonItem systemItem="trash" id="eR2-fN-ncm"/>
-                                    <barButtonItem width="42" style="plain" systemItem="fixedSpace" id="Nzq-yE-YlF"/>
-                                    <barButtonItem systemItem="organize" id="hbV-9v-AZC"/>
-                                    <barButtonItem width="42" style="plain" systemItem="fixedSpace" id="ydm-yj-vJ0"/>
-                                    <barButtonItem systemItem="action" id="QDW-93-2hr"/>
-                                    <barButtonItem style="plain" systemItem="flexibleSpace" id="8un-gI-OHU"/>
-                                    <barButtonItem systemItem="camera" id="WOM-gK-ML0"/>
-                                </items>
-                            </toolbar>
-                        </subviews>
-                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                    </view>
-                    <toolbarItems/>
-                    <navigationItem key="navigationItem" title="Listen" id="gzh-98-6Ys">
-                        <barButtonItem key="rightBarButtonItem" systemItem="done" id="H1f-P1-o7c"/>
-                    </navigationItem>
-                    <simulatedToolbarMetrics key="simulatedBottomBarMetrics"/>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="U7v-Cu-zBY" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="T10-lC-Mp3">
+                                <rect key="frame" x="0.0" y="86" width="320" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="T10-lC-Mp3" id="IxT-uL-QqW">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Zcr-wn-iFZ" id="oxs-Mh-r6v"/>
+                            <outlet property="delegate" destination="Zcr-wn-iFZ" id="Lv1-au-qQ4"/>
+                        </connections>
+                    </tableView>
+                </tableViewController>
             </objects>
-            <point key="canvasLocation" x="918" y="-873"/>
+            <point key="canvasLocation" x="903" y="-873"/>
         </scene>
         <!--Select Category View Controller - Add Wish-->
         <scene sceneID="ic2-i4-oi1">
@@ -262,12 +251,21 @@
                             <rect key="frame" x="0.0" y="64" width="320" height="145"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             <subviews>
+                                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Title" textAlignment="center" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" adjustsLetterSpacingToFitWidth="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kwc-rb-z40">
+                                    <rect key="frame" x="20" y="20" width="280" height="21"/>
+                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
                                 <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JHh-48-CcB">
                                     <rect key="frame" x="40" y="64" width="61" height="61"/>
                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                     <state key="normal" image="ButtonCamera">
                                         <color key="titleShadowColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                     </state>
+                                    <connections>
+                                        <action selector="requestImagePicker:" destination="qBw-31-ear" eventType="touchUpInside" id="SDh-3M-FH0"/>
+                                    </connections>
                                 </button>
                                 <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="x8Q-Aw-VmY">
                                     <rect key="frame" x="130" y="64" width="61" height="61"/>
@@ -283,12 +281,6 @@
                                         <color key="titleShadowColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                     </state>
                                 </button>
-                                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Title" textAlignment="center" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" minimumFontSize="10" adjustsLetterSpacingToFitWidth="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kwc-rb-z40">
-                                    <rect key="frame" x="20" y="20" width="280" height="21"/>
-                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                    <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
-                                    <nil key="highlightedColor"/>
-                                </label>
                             </subviews>
                         </view>
                         <sections>
@@ -889,11 +881,10 @@
             </objects>
             <point key="canvasLocation" x="-375" y="-545"/>
         </scene>
-        <!--Navigation Controller - Wish List-->
+        <!--Navigation Controller-->
         <scene sceneID="dlH-vc-lT4">
             <objects>
-                <navigationController storyboardIdentifier="WishlistNavigationController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="QHG-7G-180" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Wish List" image="TabIconStack" id="pBD-zz-AD1"/>
+                <navigationController storyboardIdentifier="ListenNavigationController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="QHG-7G-180" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="6yD-3U-dFJ">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -908,11 +899,10 @@
             </objects>
             <point key="canvasLocation" x="119" y="-873"/>
         </scene>
-        <!--Navigation Controller - Add-->
+        <!--Navigation Controller-->
         <scene sceneID="VMU-mP-7S1">
             <objects>
                 <navigationController storyboardIdentifier="AddNavigationController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="bGW-wy-cES" sceneMemberID="viewController">
-                    <tabBarItem key="tabBarItem" title="Add" image="TabIconPlus" id="k03-m8-riO"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="Nx0-9g-cg4">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -926,6 +916,111 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="AZi-Sm-Lw3" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="119" y="-221"/>
+        </scene>
+        <!--Wishlist View Controller - All-->
+        <scene sceneID="xB7-cO-Sx8">
+            <objects>
+                <tableViewController id="Iqp-fh-4oO" customClass="DDWishlistViewController" sceneMemberID="viewController">
+                    <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="XfM-rM-bao">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WishListCell" textLabel="lCp-Nd-0Zh" style="IBUITableViewCellStyleDefault" id="tVX-8K-UXj">
+                                <rect key="frame" x="0.0" y="86" width="320" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="tVX-8K-UXj" id="hV8-dy-Zum">
+                                    <rect key="frame" x="0.0" y="0.0" width="287" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Title" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="lCp-Nd-0Zh">
+                                            <rect key="frame" x="15" y="0.0" width="270" height="43"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="18"/>
+                                            <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                    </subviews>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <segue destination="Pmp-ly-juA" kind="push" id="7oF-rP-ANC"/>
+                                </connections>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Iqp-fh-4oO" id="cOg-nA-1mx"/>
+                            <outlet property="delegate" destination="Iqp-fh-4oO" id="shg-WK-ef6"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" title="All" id="GuN-QY-lHd">
+                        <barButtonItem key="leftBarButtonItem" image="BarButtonIconMenu" id="JXs-cN-dkV">
+                            <color key="tintColor" red="0.2274509804" green="0.2274509804" blue="0.2274509804" alpha="1" colorSpace="deviceRGB"/>
+                            <connections>
+                                <action selector="toggleSideBar:" destination="Iqp-fh-4oO" id="acd-5c-xQb"/>
+                            </connections>
+                        </barButtonItem>
+                        <barButtonItem key="rightBarButtonItem" image="BarButtonIconGrid" id="kL2-5q-meh">
+                            <color key="tintColor" red="0.2274509804" green="0.2274509804" blue="0.2274509804" alpha="1" colorSpace="deviceRGB"/>
+                            <connections>
+                                <action selector="toggleViewType:" destination="Iqp-fh-4oO" id="djO-S6-exx"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
+                    <connections>
+                        <outlet property="toggleViewTypeButton" destination="kL2-5q-meh" id="mpf-13-GMJ"/>
+                    </connections>
+                </tableViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="5bQ-ni-XUT" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="517" y="-1461"/>
+        </scene>
+        <!--Table View Controller-->
+        <scene sceneID="tbb-Zd-Mwd">
+            <objects>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="Z8I-F2-sdU" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <tableViewController id="Pmp-ly-juA" sceneMemberID="viewController">
+                    <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="nB8-CH-kvn">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <prototypes>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="xAz-eb-eSQ">
+                                <rect key="frame" x="0.0" y="86" width="320" height="44"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="xAz-eb-eSQ" id="3YH-Aq-ehh">
+                                    <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                </tableViewCellContentView>
+                            </tableViewCell>
+                        </prototypes>
+                        <connections>
+                            <outlet property="dataSource" destination="Pmp-ly-juA" id="Z6b-bz-RLQ"/>
+                            <outlet property="delegate" destination="Pmp-ly-juA" id="ihl-p2-ZwV"/>
+                        </connections>
+                    </tableView>
+                    <navigationItem key="navigationItem" id="fcm-MF-SSq"/>
+                </tableViewController>
+            </objects>
+            <point key="canvasLocation" x="903" y="-1461"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="GYy-Xl-gGu">
+            <objects>
+                <navigationController storyboardIdentifier="AllWishesNavigationController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="oaW-Ja-6EF" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="2s4-KJ-hiZ">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Iqp-fh-4oO" kind="relationship" relationship="rootViewController" id="ahl-T0-iMe"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="wvw-Zi-MxN" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="103" y="-1461"/>
         </scene>
     </scenes>
     <resources>
@@ -970,8 +1065,6 @@
         <image name="MenuBarStack" width="27" height="24"/>
         <image name="MenuBarStar" width="26" height="25"/>
         <image name="StarListen" width="29" height="27"/>
-        <image name="TabIconPlus" width="26" height="26"/>
-        <image name="TabIconStack" width="27" height="24"/>
     </resources>
     <color key="tintColor" red="0.29019607843137252" green="0.29019607843137252" blue="0.29019607843137252" alpha="1" colorSpace="calibratedRGB"/>
     <simulatedMetricsContainer key="defaultSimulatedMetrics">

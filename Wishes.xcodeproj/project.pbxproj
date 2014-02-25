@@ -58,6 +58,7 @@
 		AA0C1AAA18BACBEF004A9443 /* ListenWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListenWish.m; sourceTree = "<group>"; };
 		AA16E55A18BB8CF700A085F3 /* Wish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Wish.h; sourceTree = "<group>"; };
 		AA16E55B18BB8CF700A085F3 /* Wish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Wish.m; sourceTree = "<group>"; };
+		AA1FE2E818BCF40B0013A49C /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = System/Library/Frameworks/MobileCoreServices.framework; sourceTree = SDKROOT; };
 		AA235B6518A855630056F8D3 /* DDSelectCategoryViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDSelectCategoryViewController.h; sourceTree = "<group>"; };
 		AA235B6618A855630056F8D3 /* DDSelectCategoryViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DDSelectCategoryViewController.m; sourceTree = "<group>"; };
 		AA24163318A994E7006D6B55 /* DDSideBarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DDSideBarViewController.h; sourceTree = "<group>"; };
@@ -201,6 +202,7 @@
 		AA89860718A7C33200F788D1 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				AA1FE2E818BCF40B0013A49C /* MobileCoreServices.framework */,
 				AA06D5B218A98BCF00BA5B9B /* PKRevealController.xcodeproj */,
 				AA89860818A7C33200F788D1 /* Foundation.framework */,
 				AA89860A18A7C33200F788D1 /* CoreGraphics.framework */,
