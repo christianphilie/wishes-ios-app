@@ -27,8 +27,6 @@ UIStoryboard * mainStoryboard = nil;
 	appDelegate = self;
 	mainStoryboard = [UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil];
 
-	[self initColorValues];
-
 	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 	self.window.rootViewController = [mainStoryboard instantiateInitialViewController];
 	[self.window makeKeyAndVisible];
@@ -62,43 +60,6 @@ UIStoryboard * mainStoryboard = nil;
 {
 	// Saves changes in the application's managed object context before the application terminates.
 	[self saveContext];
-}
-
-#pragma mark - Color functions 
-
-- (void)initColorValues
-{
-	self.defaultColor = [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0];
-	self.listenColor = [UIColor colorWithRed:1.0 green:0.259 blue:0.322 alpha:1.0];
-
-	[self setCurrentColor:self.defaultColor];
-}
-
-/**
- Sets the tint color of most of the UI elements to the specified color value.
-
- @param newColor The new color value
- */
-- (void)setCurrentColor:(UIColor *)newColor
-{
-	NSLog(@"setCurrentColor: %@", newColor);
-	_currentColor = newColor;
-
-	[[UIView appearance] setTintColor:newColor];
-	[self.window setTintColor:newColor];
-}
-
-/**
- Sets the tint color of most of the UI elements to the specified color value and also changes tint color of the given view controller.
-
- @param newColor The new color value
- @param viewController The view controller to also change the color of
- */
-- (void)setCurrentColor:(UIColor *)newColor andOfViewController:(UIViewController *)viewController
-{
-	[self setCurrentColor:newColor];
-
-	viewController.navigationController.navigationBar.tintColor = newColor;
 }
 
 

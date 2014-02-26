@@ -37,7 +37,8 @@
 	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
 	button.frame = CGRectMake(0, 0, 40, 40);
 	self.navigationItem.titleView = button;
-	
+
+	// self.navigationController.navigationBar.tintColor = COLOR_LISTEN;
 }
 
 - (void)showMenuViewController
@@ -86,8 +87,27 @@
 }
 
 
+#pragma mark - IBActions
+
+- (IBAction)edit:(id)sender
+{
+	if (![self.tableView isEditing]) {
+		[self.tableView setEditing:YES animated:YES];
+
+		[self.navigationItem.rightBarButtonItem setTitle:@"Done"];
+		[self.navigationItem.leftBarButtonItem setTitle:@"Settings"]; //TODO: make this visible
+
+	} else {
+		[self.tableView setEditing:NO animated:YES];
+
+		[self.navigationItem.rightBarButtonItem setTitle:@"Edit"];
+
+	}
+
+}
+
+
 #pragma mark - Table View editing
-//TODO: Is this necessary?
 
 // Override to support conditional editing of the table view.
 - (BOOL)tableView:(UITableView *)tableView canEditRowAtIndexPath:(NSIndexPath *)indexPath
@@ -129,6 +149,8 @@
 // In a story board-based application, you will often want to do a little preparation before navigation
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
+	[self.tableView setEditing:NO animated:YES];
+
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
 
@@ -242,6 +264,5 @@
  [self.tableView reloadData];
  }
  */
-
 
 @end

@@ -19,15 +19,6 @@
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
-
-@property (strong, nonatomic) UIColor *currentColor;
-//TODO: make these readonly
-@property (strong, nonatomic) UIColor *defaultColor;
-@property (strong, nonatomic) UIColor *listenColor;
-
-- (void)setCurrentColor:(UIColor *)newColor andOfViewController:(UIViewController *)viewController;
-
-
 extern DDAppDelegate * appDelegate;
 extern UIStoryboard * mainStoryboard;
 

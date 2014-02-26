@@ -22,6 +22,14 @@ UIColor *previousTintColor;
     // Do any additional setup after loading the view.
 
 	[self loadDetails];
+
+	previousTintColor = self.navigationController.navigationBar.tintColor;
+	self.navigationController.navigationBar.tintColor = COLOR_LISTEN;
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	self.navigationController.navigationBar.tintColor = previousTintColor;
 }
 
 - (void)didReceiveMemoryWarning
