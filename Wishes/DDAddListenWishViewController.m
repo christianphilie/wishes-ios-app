@@ -30,8 +30,6 @@ BOOL wantingToSaveWithEmptyLabel = false;
 
 	padding = (320 - width) / 2.0;
 
-	[appDelegate setGlobalColor:COLOR_LISTEN];
-
 	[self.label setText:@""];
 	self.rating = @1;
 }
@@ -146,7 +144,7 @@ BOOL wantingToSaveWithEmptyLabel = false;
 	[appDelegate saveContext];
 	NSLog(@"saved wish: %@", self.wish);
 
-	[self dismissViewControllerAnimated:YES completion:nil];
+	[[[self presentingViewController] presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
@@ -173,6 +171,20 @@ BOOL wantingToSaveWithEmptyLabel = false;
 	} else {
 		[self presentImagePickerWithSourceType:UIImagePickerControllerSourceTypeSavedPhotosAlbum];
 	}
+}
+
+- (void)willPresentActionSheet:(UIActionSheet *)actionSheet
+{
+    [actionSheet.subviews enumerateObjectsUsingBlock:^(UIView *subview, NSUInteger idx, BOOL *stop) {
+        if ([subview isKindOfClass:[UIButton class]]) {
+            UIButton *button = (UIButton *)subview;
+            button.titleLabel.textColor = appDelegate.listenColor;
+            NSString *buttonText = button.titleLabel.text;
+            if ([buttonText isEqualToString:NSLocalizedString(@"Cancel", nil)]) {
+                button.titleLabel.textColor = appDelegate.defaultColor;
+            }
+        }
+    }];
 }
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex

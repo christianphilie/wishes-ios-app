@@ -18,8 +18,6 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
-
-	[appDelegate setGlobalColor:COLOR_DEFAULT];
 }
 
 - (void)didReceiveMemoryWarning
@@ -55,13 +53,9 @@
 
 #pragma mark - IBActions
 
-- (IBAction)toggleSideBar:(id)sender
+- (IBAction)cancel:(id)sender
 {
-	if ( ![self.revealController isPresentationModeActive]) {
-		[self.revealController enterPresentationModeAnimated:YES completion:nil];
-	} else {
-		[self.revealController resignPresentationModeEntirely:YES animated:YES completion:nil];
-	}
+	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 @end

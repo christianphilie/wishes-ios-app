@@ -1,25 +1,24 @@
 //
-//  DDSideBarViewController.m
+//  DDMenuViewController.m
 //  Wishes
 //
-//  Created by Christian Hoffmann on 11.02.14.
+//  Created by Christian Hoffmann on 26.02.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDSideBarViewController.h"
+#import "DDMenuViewController.h"
 
-@interface DDSideBarViewController ()
+@interface DDMenuViewController ()
 
 @end
 
-@implementation DDSideBarViewController
+@implementation DDMenuViewController
+
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
-
-	[self.revealController setMinimumWidth:200.0 maximumWidth:200.0 forViewController:self];
 }
 
 - (void)didReceiveMemoryWarning
@@ -38,5 +37,14 @@
     // Pass the selected object to the new view controller.
 }
 */
+
+- (IBAction)showSettings:(id)sender {
+
+}
+
+- (IBAction)done:(id)sender {
+	[self dismissViewControllerAnimated:YES completion:nil];
+}
+
 
 @end

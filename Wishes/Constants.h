@@ -9,7 +9,4 @@
 #ifndef Wishes_Constants_h
 #define Wishes_Constants_h
 
-#define COLOR_DEFAULT [UIColor colorWithRed:0.455 green:0.455 blue:0.455 alpha:1.0]
-#define COLOR_LISTEN [UIColor colorWithRed:1 green:0.259 blue:0.322 alpha:1.0]
-
 #endif

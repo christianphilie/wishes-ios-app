@@ -9,6 +9,7 @@
 #import "DDWishlistViewController.h"
 
 #import "DDViewWishViewController.h"
+#import "DDMenuViewController.h"
 #import "Wish.h"
 
 @interface DDWishlistViewController ()
@@ -22,8 +23,6 @@
 {
     [super viewDidLoad];
 
-	[appDelegate setGlobalColor:COLOR_LISTEN]; //TODO: set to respective category color
-
     // Uncomment the following line to preserve selection between presentations.
     // self.clearsSelectionOnViewWillAppear = NO;
  
@@ -31,29 +30,27 @@
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
 	
 	self.managedObjectContext = appDelegate.managedObjectContext;
+
+	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+	[button addTarget:self action:@selector(showMenuViewController) forControlEvents:UIControlEventTouchUpInside];
+	[button setTitle:@"All Wishes  ▾" forState:UIControlStateNormal];
+	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
+	button.frame = CGRectMake(0, 0, 40, 40);
+	self.navigationItem.titleView = button;
+	
+}
+
+- (void)showMenuViewController
+{
+	DDMenuViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"MenuNavigationController"];
+	[menuViewController setModalPresentationStyle:UIModalPresentationFullScreen];
+	[self presentViewController:menuViewController animated:YES completion:nil];
 }
 
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
-}
-
-
-#pragma mark - IBActions
-
-- (IBAction)toggleSideBar:(id)sender
-{
-	if ( ![self.revealController isPresentationModeActive]) {
-		[self.revealController enterPresentationModeAnimated:YES completion:nil];
-	} else {
-		[self.revealController resignPresentationModeEntirely:YES animated:YES completion:nil];
-	}
-}
-
-- (IBAction)toggleViewType:(id)sender
-{
-	//TODO
 }
 
 #pragma mark - Table View data source
@@ -135,11 +132,14 @@
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
 
-	NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
-	Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
+	if ([segue.identifier isEqualToString:@"showDetailView"]) {
+		NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
+		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
 
-	DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
-	dvc.wish = selectedWish;
+		DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
+		dvc.wish = selectedWish;
+	}
+
 }
 
 

@@ -10,6 +10,7 @@
 
 @interface DDSelectCategoryViewController : UIViewController
 
-- (IBAction)toggleSideBar:(id)sender;
+- (IBAction)cancel:(id)sender;
+
 
 @end

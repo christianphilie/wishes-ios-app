@@ -14,15 +14,12 @@
 
 @implementation DDViewWishViewController
 
+UIColor *previousTintColor;
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
-
-	//TODO: set to respective category color
-	self.navigationController.navigationBar.tintColor = COLOR_LISTEN;
-	[appDelegate setGlobalColor:COLOR_LISTEN];
 
 	[self loadDetails];
 }

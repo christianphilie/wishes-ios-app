@@ -7,7 +7,6 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "PKRevealController.h"
 
 @interface DDAppDelegate : UIResponder <UIApplicationDelegate>
 
@@ -17,12 +16,17 @@
 @property (readonly, strong, nonatomic) NSManagedObjectModel *managedObjectModel;
 @property (readonly, strong, nonatomic) NSPersistentStoreCoordinator *persistentStoreCoordinator;
 
-@property (nonatomic, strong, readwrite) UIViewController *frontViewController;
-@property (nonatomic, strong, readwrite) UIViewController *sideBarViewController;
-
 - (void)saveContext;
-- (void)setGlobalColor:(UIColor *)color;
 - (NSURL *)applicationDocumentsDirectory;
+
+
+@property (strong, nonatomic) UIColor *currentColor;
+//TODO: make these readonly
+@property (strong, nonatomic) UIColor *defaultColor;
+@property (strong, nonatomic) UIColor *listenColor;
+
+- (void)setCurrentColor:(UIColor *)newColor andOfViewController:(UIViewController *)viewController;
+
 
 extern DDAppDelegate * appDelegate;
 extern UIStoryboard * mainStoryboard;
