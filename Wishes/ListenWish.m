@@ -17,4 +17,10 @@
 @dynamic track;
 @dynamic year;
 
+- (void) awakeFromInsert
+{
+	[super awakeFromInsert];
+	self.category = @"Listen";
+}
+
 @end

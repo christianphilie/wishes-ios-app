@@ -19,7 +19,8 @@
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
+@property (readonly, strong, nonatomic) NSDictionary *colors;
+
 extern DDAppDelegate * appDelegate;
-extern UIStoryboard * mainStoryboard;
 
 @end

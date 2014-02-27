@@ -11,6 +11,7 @@
 
 @implementation Wish
 
+@dynamic category;
 @dynamic dateAdded;
 @dynamic dateModified;
 @dynamic label;

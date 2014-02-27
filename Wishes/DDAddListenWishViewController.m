@@ -178,10 +178,10 @@ BOOL wantingToSaveWithEmptyLabel = false;
     [actionSheet.subviews enumerateObjectsUsingBlock:^(UIView *subview, NSUInteger idx, BOOL *stop) {
         if ([subview isKindOfClass:[UIButton class]]) {
             UIButton *button = (UIButton *)subview;
-            button.titleLabel.textColor = COLOR_LISTEN;
+			[button setTitleColor:[[appDelegate colors] objectForKey:@"Listen"] forState:UIControlStateNormal]; //TODO: make dynamic
             NSString *buttonText = button.titleLabel.text;
             if ([buttonText isEqualToString:NSLocalizedString(@"Cancel", nil)]) {
-                button.titleLabel.textColor = COLOR_DEFAULT;
+                [button setTitleColor:[[appDelegate colors] objectForKey:@"Default"] forState:UIControlStateNormal];
             }
         }
     }];

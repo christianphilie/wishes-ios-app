@@ -19,4 +19,10 @@
 @dynamic title;
 @dynamic year;
 
+- (void) awakeFromInsert
+{
+	[super awakeFromInsert];
+	self.category = @"Read";
+}
+
 @end

@@ -12,6 +12,7 @@
 
 @interface Wish : NSManagedObject
 
+@property (nonatomic, retain) NSString * category;
 @property (nonatomic, retain) NSDate * dateAdded;
 @property (nonatomic, retain) NSDate * dateModified;
 @property (nonatomic, retain) NSString * label;
