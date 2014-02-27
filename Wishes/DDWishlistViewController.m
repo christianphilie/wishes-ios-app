@@ -84,6 +84,7 @@
 {
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	cell.textLabel.text = wish.label;
+	cell.imageView.image = [UIImage imageWithData:wish.image];
 }
 
 
