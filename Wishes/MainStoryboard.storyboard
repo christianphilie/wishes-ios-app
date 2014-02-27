@@ -521,9 +521,18 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <searchBar key="tableHeaderView" contentMode="redraw" placeholder="Search" id="94r-yq-OG9">
+                            <rect key="frame" x="0.0" y="64" width="320" height="44"/>
+                            <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
+                            <color key="barTintColor" red="0.96862751245498657" green="0.96862751245498657" blue="0.96862751245498657" alpha="1" colorSpace="deviceRGB"/>
+                            <textInputTraits key="textInputTraits" autocorrectionType="no"/>
+                            <connections>
+                                <outlet property="delegate" destination="Iqp-fh-4oO" id="vu0-u0-3VY"/>
+                            </connections>
+                        </searchBar>
                         <prototypes>
                             <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WishListCell" textLabel="lCp-Nd-0Zh" style="IBUITableViewCellStyleDefault" id="tVX-8K-UXj">
-                                <rect key="frame" x="0.0" y="22" width="320" height="44"/>
+                                <rect key="frame" x="0.0" y="130" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="tVX-8K-UXj" id="hV8-dy-Zum">
                                     <rect key="frame" x="0.0" y="0.0" width="287" height="43"/>
@@ -554,14 +563,26 @@
                                 <segue destination="bGW-wy-cES" kind="modal" id="hUc-D0-s5v"/>
                             </connections>
                         </barButtonItem>
-                        <barButtonItem key="rightBarButtonItem" title="Edit" id="kL2-5q-meh">
+                        <barButtonItem key="rightBarButtonItem" title="Edit" id="G0E-LN-q95">
                             <connections>
-                                <action selector="edit:" destination="Iqp-fh-4oO" id="xlI-iA-82N"/>
+                                <action selector="edit:" destination="Iqp-fh-4oO" id="MqO-Xb-TCE"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
+                    <connections>
+                        <outlet property="searchDisplayController" destination="RZe-z0-IZ2" id="SWb-yB-3Sv"/>
+                    </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="5bQ-ni-XUT" userLabel="First Responder" sceneMemberID="firstResponder"/>
+                <searchDisplayController id="RZe-z0-IZ2">
+                    <connections>
+                        <outlet property="delegate" destination="Iqp-fh-4oO" id="mpC-UN-4QC"/>
+                        <outlet property="searchBar" destination="94r-yq-OG9" id="Djr-Sc-SQd"/>
+                        <outlet property="searchContentsController" destination="Iqp-fh-4oO" id="ZNt-na-7w2"/>
+                        <outlet property="searchResultsDataSource" destination="Iqp-fh-4oO" id="6e1-6M-Ipj"/>
+                        <outlet property="searchResultsDelegate" destination="Iqp-fh-4oO" id="62Z-fy-WRe"/>
+                    </connections>
+                </searchDisplayController>
             </objects>
             <point key="canvasLocation" x="393" y="-933"/>
         </scene>
@@ -948,6 +969,6 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="lUn-jm-VZ1"/>
+        <segue reference="ahl-T0-iMe"/>
     </inferredMetricsTieBreakers>
 </document>

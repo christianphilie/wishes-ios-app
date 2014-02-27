@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DDWishlistViewController : UITableViewController  <NSFetchedResultsControllerDelegate>
+@interface DDWishlistViewController : UITableViewController  <NSFetchedResultsControllerDelegate, UISearchDisplayDelegate, UISearchBarDelegate>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;

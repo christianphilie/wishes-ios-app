@@ -38,7 +38,7 @@
 	button.frame = CGRectMake(0, 0, 40, 40);
 	self.navigationItem.titleView = button;
 
-	// self.navigationController.navigationBar.tintColor = COLOR_LISTEN;
+	self.tableView.contentOffset = CGPointMake(0, self.searchDisplayController.searchBar.frame.size.height);
 }
 
 - (void)showMenuViewController
@@ -88,7 +88,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {   
-	UITableViewCell *cell = [tableView dequeueReusableCellWithIdentifier:@"WishListCell" forIndexPath:indexPath];
+	UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishListCell" forIndexPath:indexPath];
 	[self configureCell:cell atIndexPath:indexPath];
     return cell;
 }
@@ -109,12 +109,15 @@
 		[self.tableView setEditing:YES animated:YES];
 
 		[self.navigationItem.rightBarButtonItem setTitle:@"Done"];
+		[self.navigationItem.rightBarButtonItem setStyle:UIBarButtonItemStyleDone];
+		
 		[self.navigationItem.leftBarButtonItem setTitle:@"Settings"]; //TODO: make this visible
 
 	} else {
 		[self.tableView setEditing:NO animated:YES];
 
 		[self.navigationItem.rightBarButtonItem setTitle:@"Edit"];
+		[self.navigationItem.rightBarButtonItem setStyle:UIBarButtonItemStyleBordered];
 
 	}
 
