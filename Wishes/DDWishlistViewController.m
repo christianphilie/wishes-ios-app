@@ -110,7 +110,7 @@
 
 		[self.navigationItem.rightBarButtonItem setTitle:@"Done"];
 		[self.navigationItem.rightBarButtonItem setStyle:UIBarButtonItemStyleDone];
-		
+
 		[self.navigationItem.leftBarButtonItem setTitle:@"Settings"]; //TODO: make this visible
 
 	} else {

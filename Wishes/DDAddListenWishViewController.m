@@ -13,22 +13,23 @@
 
 @end
 
-float width = 270.0f;
-float height = 270.0f;
-float padding;
-
-float JPEGRepresentationQuality = 0.5; //TODO: find perfect value
-
-BOOL wantingToSaveWithEmptyLabel = false;
+float width, height, padding, JPEGRepresentationQuality;
+BOOL wantingToSaveWithEmptyLabel;
 
 @implementation DDAddListenWishViewController
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
 
+	self.category = @"Listen";
+
+	width = height = 270.0f;
 	padding = (320 - width) / 2.0;
+
+	JPEGRepresentationQuality = 0.5; //TODO: find perfect value
+
+	wantingToSaveWithEmptyLabel = false;
 
 	[self.label setText:@""];
 	self.rating = @1;
@@ -84,7 +85,7 @@ BOOL wantingToSaveWithEmptyLabel = false;
 
 - (void)insertPickedImage:(UIImage *)pickedImage
 {
-	self.image = [self resizeImage:pickedImage toWidth:width andHeight:height];
+	self.image = pickedImage;
 
 	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(padding, padding, width, height)];
 	imgView.image = self.image;
@@ -178,7 +179,7 @@ BOOL wantingToSaveWithEmptyLabel = false;
     [actionSheet.subviews enumerateObjectsUsingBlock:^(UIView *subview, NSUInteger idx, BOOL *stop) {
         if ([subview isKindOfClass:[UIButton class]]) {
             UIButton *button = (UIButton *)subview;
-			[button setTitleColor:[[appDelegate colors] objectForKey:@"Listen"] forState:UIControlStateNormal]; //TODO: make dynamic
+			[button setTitleColor:[[appDelegate colors] objectForKey:self.category] forState:UIControlStateNormal]; //TODO: make dynamic
             NSString *buttonText = button.titleLabel.text;
             if ([buttonText isEqualToString:NSLocalizedString(@"Cancel", nil)]) {
                 [button setTitleColor:[[appDelegate colors] objectForKey:@"Default"] forState:UIControlStateNormal];
@@ -216,6 +217,7 @@ BOOL wantingToSaveWithEmptyLabel = false;
     // Handle a still image capture
     if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
         editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage];
+		editedImage = [self resizeImage:editedImage toWidth:width andHeight:height];
 		[self insertPickedImage:editedImage];
     }
 
@@ -237,8 +239,8 @@ BOOL wantingToSaveWithEmptyLabel = false;
 }
 
 - (UIImage *)resizeImage:(UIImage *)image toWidth:(float)width andHeight:(float)height {
-	CGSize newSize = CGSizeMake(width * 2, height * 2);
-	CGRect newRectangle = CGRectMake(0, 0, width * 2, height * 2);
+	CGSize newSize = CGSizeMake(width *2, height *2);
+	CGRect newRectangle = CGRectMake(0, 0, width *2, height *2);
 
 	UIGraphicsBeginImageContext(newSize);
 	[image drawInRect:newRectangle];
