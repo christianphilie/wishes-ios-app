@@ -36,5 +36,6 @@
 
 - (IBAction)requestImagePicker:(id)sender;
 @property (strong, nonatomic) UIImagePickerController *imagePicker;
+- (IBAction)requestPasteboardContent:(id)sender;
 
 @end

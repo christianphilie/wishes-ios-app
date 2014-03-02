@@ -13,8 +13,8 @@
 
 @end
 
-float width, height, padding, JPEGRepresentationQuality;
-BOOL wantingToSaveWithEmptyLabel;
+float imgWidth, imgHeight, imgPadding, imgPaddingBottom, JPEGRepresentationQuality;
+BOOL saveWithoutLabel;
 
 @implementation DDAddListenWishViewController
 
@@ -24,12 +24,13 @@ BOOL wantingToSaveWithEmptyLabel;
 
 	self.category = @"Listen";
 
-	width = height = 270.0f;
-	padding = (320 - width) / 2.0;
+	imgWidth = imgHeight = 320.0;
+	imgPadding = (320 - imgWidth) / 2.0;
+	imgPaddingBottom = 25.0;
 
 	JPEGRepresentationQuality = 0.5; //TODO: find perfect value
 
-	wantingToSaveWithEmptyLabel = false;
+	saveWithoutLabel = false;
 
 	[self.label setText:@""];
 	self.rating = @1;
@@ -83,23 +84,26 @@ BOOL wantingToSaveWithEmptyLabel;
 	self.rating = [NSNumber numberWithInt:starNumber];
 }
 
-- (void)insertPickedImage:(UIImage *)pickedImage
+- (void)insertImage:(UIImage *)pickedImage
 {
 	self.image = pickedImage;
 
-	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(padding, padding, width, height)];
+	// Create UIImageView in tableHeader to display the image
+	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(imgPadding, -imgHeight, imgWidth, imgHeight)];
 	imgView.image = self.image;
 	[self.tableView.tableHeaderView addSubview:imgView];
 
-	[self resizeTableHeader];
-}
-
-- (void)resizeTableHeader
-{
+	// Resize tableHeader
 	CGRect newFrame = self.tableView.tableHeaderView.frame;
-	newFrame.size.height = height + padding * 2;
+	newFrame.size.height = imgHeight + imgPadding * 2 + imgPaddingBottom;
 	self.tableView.tableHeaderView.frame = newFrame;
-	[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
+
+	// Animate these changes
+	[UIView animateWithDuration:0.5 animations:^{
+		[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
+		[imgView setFrame:CGRectMake(imgPadding, imgPadding, imgWidth, imgHeight)];
+	} completion:nil];
+	[self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
 }
 
 
@@ -107,7 +111,7 @@ BOOL wantingToSaveWithEmptyLabel;
 
 - (IBAction)saveWish:(id)sender
 {
-	if ([self.label.text isEqualToString:@""] && !wantingToSaveWithEmptyLabel) {
+	if ([self.label.text isEqualToString:@""] && !saveWithoutLabel) {
 		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
 		[alert show];
 		return;
@@ -151,7 +155,7 @@ BOOL wantingToSaveWithEmptyLabel;
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
 	if (buttonIndex == 1) { // If the user wants to create the wish although it has not label
-		wantingToSaveWithEmptyLabel = true;
+		saveWithoutLabel = true;
 		[self saveWish:self];
 	}
 }
@@ -217,8 +221,8 @@ BOOL wantingToSaveWithEmptyLabel;
     // Handle a still image capture
     if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
         editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage];
-		editedImage = [self resizeImage:editedImage toWidth:width andHeight:height];
-		[self insertPickedImage:editedImage];
+		editedImage = [self resizeImage:editedImage];
+		[self insertImage:editedImage];
     }
 
 	/*
@@ -238,17 +242,37 @@ BOOL wantingToSaveWithEmptyLabel;
 	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
-- (UIImage *)resizeImage:(UIImage *)image toWidth:(float)width andHeight:(float)height {
-	CGSize newSize = CGSizeMake(width *2, height *2);
-	CGRect newRectangle = CGRectMake(0, 0, width *2, height *2);
+- (UIImage *)resizeImage:(UIImage *)imageToResize
+{
+	imgHeight = ((imgWidth / imageToResize.size.width) * imageToResize.size.height);
+	CGSize newSize = CGSizeMake(imgWidth *2, imgHeight *2);
+	CGRect newRectangle = CGRectMake(0, 0, imgWidth *2, imgHeight *2);
 
 	UIGraphicsBeginImageContext(newSize);
-	[image drawInRect:newRectangle];
+	[imageToResize drawInRect:newRectangle];
 	UIImage *resizedImage = UIGraphicsGetImageFromCurrentImageContext();
 	UIGraphicsEndImageContext();
 
 	return resizedImage;
 }
+
+
+#pragma mark - Get Pasteboard Content
+
+- (IBAction)requestPasteboardContent:(id)sender
+{
+	UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
+	if ([pasteboard containsPasteboardTypes:UIPasteboardTypeListImage] && pasteboard.image != nil) {
+		UIImage *pastedImage = pasteboard.image;
+		[self insertImage:[self resizeImage:pastedImage]];
+	} else {
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"There is no image in your clipboard... Try to copy an image first to paste it here!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Got it!", nil];
+		[alert show];
+	}
+
+
+}
+
 
 
 @end

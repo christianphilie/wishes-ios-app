@@ -67,6 +67,7 @@
     // Return the number of rows in the section.
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][section];
 	return [sectionInfo numberOfObjects];
+//	return [sectionInfo numbderOfObjects] + 1;
 }
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section
@@ -87,10 +88,17 @@
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
-{   
-	UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishListCell" forIndexPath:indexPath];
-	[self configureCell:cell atIndexPath:indexPath];
-    return cell;
+{
+//	if (indexPath.row < [[self.fetchedResultsController fetchedObjects] count]) {
+		UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishListCell" forIndexPath:indexPath];
+		[self configureCell:cell atIndexPath:indexPath];
+		return cell;
+//	}
+//	else {
+//		UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"AddWishCell" forIndexPath:indexPath];
+//		cell.textLabel.text = @"Add Wish...";
+//		return cell;
+//	}
 }
 
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
