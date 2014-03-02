@@ -13,7 +13,7 @@
 
 @interface MediaWish : Wish
 
-@property (nonatomic, retain) id iTunesResult;
+@property (nonatomic, retain) NSMutableDictionary * iTunesResult;
 @property (nonatomic, retain) NSString * title;
 @property (nonatomic, retain) NSNumber * year;
 @property (nonatomic, retain) NSString * quote;

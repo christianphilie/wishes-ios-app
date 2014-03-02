@@ -16,4 +16,6 @@
 
 @property (strong, nonatomic) Wish *wish;
 
+- (IBAction)buyButtonPressed:(id)sender;
+
 @end

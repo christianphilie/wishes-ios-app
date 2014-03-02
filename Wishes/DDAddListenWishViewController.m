@@ -23,6 +23,7 @@ BOOL saveWithoutLabel;
     [super viewDidLoad];
 
 	self.category = @"Listen";
+	self.quoteView.delegate = self;
 
 	imgWidth = imgHeight = 320.0;
 	imgPadding = (320 - imgWidth) / 2.0;
@@ -66,7 +67,7 @@ BOOL saveWithoutLabel;
 	}
 }
 
-- (IBAction)starEntered:(id)sender
+- (IBAction)starPressed:(id)sender
 {
 	UIButton *starButton = (UIButton *)sender;
 	int starNumber = starButton.tag;
@@ -90,6 +91,24 @@ BOOL saveWithoutLabel;
 	self.rating = [NSNumber numberWithInt:starNumber];
 }
 
+- (void)textViewDidBeginEditing:(UITextView *)textView
+{
+    if ([textView.text isEqualToString:@"Quote"]) {
+		textView.text = @"";
+		textView.textColor = [[appDelegate colors] objectForKey:self.category]; //optional
+    }
+    [textView becomeFirstResponder];
+}
+
+- (void)textViewDidEndEditing:(UITextView *)textView
+{
+    if ([textView.text isEqualToString:@""]) {
+        textView.text = @"Quote";
+        textView.textColor = [UIColor lightGrayColor];
+    }
+    [textView resignFirstResponder];
+}
+
 - (void)insertImage:(UIImage *)pickedImage scrollToTop:(BOOL)shouldScroll
 {
 	self.image = [self resizeImage:pickedImage];
@@ -105,7 +124,7 @@ BOOL saveWithoutLabel;
 	self.tableView.tableHeaderView.frame = newFrame;
 
 	// Animate these changes
-	[UIView animateWithDuration:0.5 animations:^{
+	[UIView animateWithDuration:0.2 animations:^{
 		[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
 		[imgView setFrame:CGRectMake(imgPadding, imgPadding, imgWidth, imgHeight)];
 	} completion:nil];
@@ -294,7 +313,10 @@ BOOL saveWithoutLabel;
 
 		// Load hi-res artwork from iTunes
 		NSMutableString *artworkLocation = [NSMutableString stringWithString:self.iTunesResult[@"artworkUrl100"]];
-		[artworkLocation replaceOccurrencesOfString:@"100x100" withString:@"600x600" options:NSLiteralSearch range:NSMakeRange(0, [artworkLocation length])];
+		[artworkLocation replaceOccurrencesOfString:@"100x100"
+										 withString:@"600x600"
+											options:NSLiteralSearch
+											  range:NSMakeRange(0, [artworkLocation length])];
 
 		NSURL *artworkURL = [NSURL URLWithString:artworkLocation];
 

@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "ListenWish.h"
 
-@interface DDAddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate>
+@interface DDAddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate>
 
 @property (strong, nonatomic) NSString *category;
 @property (strong, nonatomic) NSMutableDictionary *iTunesResult;
@@ -21,11 +21,11 @@
 
 - (IBAction)labelEditChanged:(id)sender;
 - (IBAction)labelEditEnded:(id)sender;
-- (IBAction)starEntered:(id)sender;
+- (IBAction)starPressed:(id)sender;
 
 @property (weak, nonatomic) IBOutlet UITextField *yearField;
 @property (weak, nonatomic) IBOutlet UITextField *genreField;
-@property (weak, nonatomic) IBOutlet UILabel *genreLabel;
+@property (weak, nonatomic) IBOutlet UITextView *quoteView;
 
 @property (weak, nonatomic) IBOutlet UITextField *recommendedField;
 

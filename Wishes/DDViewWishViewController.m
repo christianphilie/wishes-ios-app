@@ -7,6 +7,7 @@
 //
 
 #import "DDViewWishViewController.h"
+#import "MediaWish.h"
 
 @interface DDViewWishViewController ()
 
@@ -46,5 +47,18 @@ UIColor *previousTintColor;
 	self.label.text = self.wish.label;
 	self.imageView.image = [UIImage imageWithData:self.wish.image];
 }
+
+- (IBAction)buyButtonPressed:(id)sender
+{
+	MediaWish *wish = (MediaWish *)(self.wish);
+	//TODO: Use affiliate link
+	NSMutableString *location = [NSMutableString stringWithString:wish.iTunesResult[@"collectionViewUrl"]];
+	[location replaceOccurrencesOfString:@"https"
+							  withString:@"itms"
+								 options:NSLiteralSearch
+								   range:NSMakeRange(0, location.length)];
+	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:location]];
+}
+
 
 @end
