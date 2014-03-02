@@ -34,8 +34,9 @@
 - (IBAction)saveWish:(id)sender;
 - (IBAction)cancel:(id)sender;
 
-- (IBAction)requestImagePicker:(id)sender;
 @property (strong, nonatomic) UIImagePickerController *imagePicker;
+- (IBAction)requestImagePicker:(id)sender;
 - (IBAction)requestPasteboardContent:(id)sender;
+- (IBAction)requestImageSearch:(id)sender;
 
 @end

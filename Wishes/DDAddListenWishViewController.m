@@ -42,7 +42,6 @@ BOOL saveWithoutLabel;
     // Dispose of any resources that can be recreated.
 }
 
-
 #pragma mark - Editing
 
 - (IBAction)labelEdited:(id)sender
@@ -84,9 +83,9 @@ BOOL saveWithoutLabel;
 	self.rating = [NSNumber numberWithInt:starNumber];
 }
 
-- (void)insertImage:(UIImage *)pickedImage
+- (void)insertImage:(UIImage *)pickedImage scrollToTop:(BOOL)shouldScroll
 {
-	self.image = pickedImage;
+	self.image = [self resizeImage:pickedImage];
 
 	// Create UIImageView in tableHeader to display the image
 	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(imgPadding, -imgHeight, imgWidth, imgHeight)];
@@ -103,7 +102,11 @@ BOOL saveWithoutLabel;
 		[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
 		[imgView setFrame:CGRectMake(imgPadding, imgPadding, imgWidth, imgHeight)];
 	} completion:nil];
-	[self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
+
+	// Scroll table to the top
+	if (shouldScroll) {
+		[self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
+	}
 }
 
 
@@ -221,8 +224,7 @@ BOOL saveWithoutLabel;
     // Handle a still image capture
     if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
         editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage];
-		editedImage = [self resizeImage:editedImage];
-		[self insertImage:editedImage];
+		[self insertImage:editedImage scrollToTop:YES];
     }
 
 	/*
@@ -242,6 +244,66 @@ BOOL saveWithoutLabel;
 	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
+
+
+
+#pragma mark - Get Pasteboard Content
+
+- (IBAction)requestPasteboardContent:(id)sender
+{
+	UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
+	if ([pasteboard containsPasteboardTypes:UIPasteboardTypeListImage] && pasteboard.image != nil) {
+		UIImage *pastedImage = pasteboard.image;
+		[self insertImage:pasteboard.image scrollToTop:YES];
+	} else {
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"There is no image in your clipboard... Try to copy an image first to paste it here!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Got it!", nil];
+		[alert show];
+	}
+
+
+}
+
+#pragma mark - Artwork API Search
+
+
+- (IBAction)requestImageSearch:(id)sender
+{
+	UIImage *image = [self getArtworkFromiTunesAPI];
+
+	if (image != nil) {
+		[self insertImage:image scrollToTop:NO];
+	}
+}
+
+- (UIImage *)getArtworkFromiTunesAPI
+{
+	NSString *mediaIdentifier = @"music";
+	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?term=%@&media=%@", self.label.text, mediaIdentifier];
+
+	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+	NSData *searchData = [NSData dataWithContentsOfURL:searchURL];
+
+	NSError *error;
+	NSDictionary *jsonObject;
+	if ((jsonObject = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) && [jsonObject[@"resultCount"] intValue] > 0) {
+
+		NSMutableString *artworkURLString = [NSMutableString stringWithString:(jsonObject[@"results"][0])[@"artworkUrl100"]];
+		[artworkURLString replaceOccurrencesOfString:@"100x100" withString:@"600x600" options:NSLiteralSearch range:NSMakeRange(0, [artworkURLString length])];
+
+		NSURL *artworkURL = [NSURL URLWithString:artworkURLString];
+		NSData *artworkData = [NSData dataWithContentsOfURL:artworkURL];
+		UIImage *artworkImg = [UIImage imageWithData:artworkData];
+
+		return artworkImg;
+
+	} else {
+		return nil;
+	}
+}
+
+
+#pragma mark - Helper functions 
+
 - (UIImage *)resizeImage:(UIImage *)imageToResize
 {
 	imgHeight = ((imgWidth / imageToResize.size.width) * imageToResize.size.height);
@@ -254,23 +316,6 @@ BOOL saveWithoutLabel;
 	UIGraphicsEndImageContext();
 
 	return resizedImage;
-}
-
-
-#pragma mark - Get Pasteboard Content
-
-- (IBAction)requestPasteboardContent:(id)sender
-{
-	UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
-	if ([pasteboard containsPasteboardTypes:UIPasteboardTypeListImage] && pasteboard.image != nil) {
-		UIImage *pastedImage = pasteboard.image;
-		[self insertImage:[self resizeImage:pastedImage]];
-	} else {
-		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"There is no image in your clipboard... Try to copy an image first to paste it here!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Got it!", nil];
-		[alert show];
-	}
-
-
 }
 
 
