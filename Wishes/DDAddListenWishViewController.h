@@ -11,14 +11,16 @@
 
 @interface DDAddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate>
 
-@property (weak, nonatomic) NSString *category;
+@property (strong, nonatomic) NSString *category;
+@property (strong, nonatomic) NSMutableDictionary *iTunesResult;
 
 @property (weak, nonatomic) IBOutlet UILabel *label;
 @property (weak, nonatomic) IBOutlet UITextField *artistField;
 @property (weak, nonatomic) IBOutlet UITextField *albumField;
 @property (weak, nonatomic) IBOutlet UITextField *trackField;
 
-- (IBAction)labelEdited:(id)sender;
+- (IBAction)labelEditChanged:(id)sender;
+- (IBAction)labelEditEnded:(id)sender;
 - (IBAction)starEntered:(id)sender;
 
 @property (weak, nonatomic) IBOutlet UITextField *yearField;
@@ -37,6 +39,5 @@
 @property (strong, nonatomic) UIImagePickerController *imagePicker;
 - (IBAction)requestImagePicker:(id)sender;
 - (IBAction)requestPasteboardContent:(id)sender;
-- (IBAction)requestImageSearch:(id)sender;
 
 @end

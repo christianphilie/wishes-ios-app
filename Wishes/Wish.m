@@ -2,7 +2,7 @@
 //  Wish.m
 //  Wishes
 //
-//  Created by Christian Hoffmann on 25.02.14.
+//  Created by Christian Hoffmann on 02.03.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
@@ -14,17 +14,22 @@
 @dynamic category;
 @dynamic dateAdded;
 @dynamic dateModified;
+@dynamic image;
 @dynamic label;
 @dynamic link;
 @dynamic rating;
 @dynamic recommendedBy;
-@dynamic image;
+
 
 - (void) awakeFromInsert
 {
 	self.dateAdded = [NSDate date];
 	self.dateModified = [NSDate date];
 	self.link = @""; //TODO: implement
+
+	NSMutableString *categoryString = [NSMutableString stringWithString:NSStringFromClass([self class])];
+	[categoryString replaceOccurrencesOfString:@"Wish" withString:@"" options:NSLiteralSearch range:NSMakeRange(0, [categoryString length])];
+	self.category = categoryString;
 }
 
 @end

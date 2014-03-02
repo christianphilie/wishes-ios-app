@@ -84,7 +84,7 @@
     [header.textLabel setTextColor:[[appDelegate colors] objectForKey:[sectionInfo name]]];
 
     // Background color
-    // header.contentView.backgroundColor = COLOR_LISTEN;
+    // header.contentView.backgroundColor = ...;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -191,7 +191,6 @@
 
 
 #pragma mark - Fetched results controller
-//TODO: Is all of this necessary?
 
 - (NSFetchedResultsController *)fetchedResultsController
 {

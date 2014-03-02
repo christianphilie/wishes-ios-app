@@ -44,7 +44,7 @@ BOOL saveWithoutLabel;
 
 #pragma mark - Editing
 
-- (IBAction)labelEdited:(id)sender
+- (IBAction)labelEditChanged:(id)sender
 {
 	NSArray *fields = @[self.artistField.text, self.albumField.text, self.trackField.text];
 	NSString *seperatorOne, *seperatorTwo;
@@ -57,6 +57,13 @@ BOOL saveWithoutLabel;
 	}
 
 	[self.label setText:[NSString stringWithFormat:@"%@%@%@%@%@", self.artistField.text, seperatorOne, self.albumField.text, seperatorTwo, self.trackField.text]];
+}
+
+- (IBAction)labelEditEnded:(id)sender
+{
+	if ( ![self.albumField.text isEqualToString:@""] || ![self.trackField.text isEqualToString:@""] ) {
+		[self setInfoFromiTunesAPI];
+	}
 }
 
 - (IBAction)starEntered:(id)sender
@@ -127,7 +134,7 @@ BOOL saveWithoutLabel;
 
 	self.wish.artist = self.artistField.text;
 	self.wish.album = self.albumField.text;
-	self.wish.track = self.trackField.text;
+	self.wish.title = self.trackField.text;
 
 	//TODO: Implement link
 
@@ -141,6 +148,8 @@ BOOL saveWithoutLabel;
 
 	self.wish.label = self.label.text;
 	self.wish.image = UIImageJPEGRepresentation(self.image, JPEGRepresentationQuality);
+
+	self.wish.iTunesResult = self.iTunesResult;
 
 	NSError *error = nil;
 	if ( ![self.wish.managedObjectContext save:&error] ) {
@@ -253,7 +262,6 @@ BOOL saveWithoutLabel;
 {
 	UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
 	if ([pasteboard containsPasteboardTypes:UIPasteboardTypeListImage] && pasteboard.image != nil) {
-		UIImage *pastedImage = pasteboard.image;
 		[self insertImage:pasteboard.image scrollToTop:YES];
 	} else {
 		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"There is no image in your clipboard... Try to copy an image first to paste it here!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Got it!", nil];
@@ -263,46 +271,62 @@ BOOL saveWithoutLabel;
 
 }
 
-#pragma mark - Artwork API Search
+#pragma mark - API Search
 
-
-- (IBAction)requestImageSearch:(id)sender
+- (void)setInfoFromiTunesAPI
 {
-	UIImage *image = [self getArtworkFromiTunesAPI];
-
-	if (image != nil) {
-		[self insertImage:image scrollToTop:NO];
-	}
-}
-
-- (UIImage *)getArtworkFromiTunesAPI
-{
+	// Build search string
 	NSString *mediaIdentifier = @"music";
 	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?term=%@&media=%@", self.label.text, mediaIdentifier];
-
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+
+	// Load JSON data from iTunes API
 	NSData *searchData = [NSData dataWithContentsOfURL:searchURL];
 
+	// Parse received JSON data
 	NSError *error;
 	NSDictionary *jsonObject;
-	if ((jsonObject = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) && [jsonObject[@"resultCount"] intValue] > 0) {
+	if ((jsonObject = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
+		[jsonObject[@"resultCount"] intValue] > 0 &&
+		[self.iTunesResult[@"collectionId"] intValue] != [(jsonObject[@"results"][0])[@"collectionId"] intValue] ) {
 
-		NSMutableString *artworkURLString = [NSMutableString stringWithString:(jsonObject[@"results"][0])[@"artworkUrl100"]];
-		[artworkURLString replaceOccurrencesOfString:@"100x100" withString:@"600x600" options:NSLiteralSearch range:NSMakeRange(0, [artworkURLString length])];
+		self.iTunesResult = jsonObject[@"results"][0];
 
-		NSURL *artworkURL = [NSURL URLWithString:artworkURLString];
-		NSData *artworkData = [NSData dataWithContentsOfURL:artworkURL];
-		UIImage *artworkImg = [UIImage imageWithData:artworkData];
+		// Load hi-res artwork from iTunes
+		NSMutableString *artworkLocation = [NSMutableString stringWithString:self.iTunesResult[@"artworkUrl100"]];
+		[artworkLocation replaceOccurrencesOfString:@"100x100" withString:@"600x600" options:NSLiteralSearch range:NSMakeRange(0, [artworkLocation length])];
 
-		return artworkImg;
+		NSURL *artworkURL = [NSURL URLWithString:artworkLocation];
 
-	} else {
-		return nil;
+		// Download the image asynchronously
+        [self downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
+			if (succeeded) {
+				// Insert artwork as image
+				[self insertImage:artworkImg scrollToTop:NO];
+            }
+        }];
+
+
+		// Set genre from iTunes
+		self.genreField.text = self.iTunesResult[@"primaryGenreName"];
 	}
 }
 
 
 #pragma mark - Helper functions 
+
+- (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock
+{
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+	[NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *error) {
+		if ( !error ) {
+			UIImage *image = [[UIImage alloc] initWithData:data];
+			completionBlock(YES,image);
+		} else {
+			completionBlock(NO,nil);
+		}
+	}];
+}
 
 - (UIImage *)resizeImage:(UIImage *)imageToResize
 {
