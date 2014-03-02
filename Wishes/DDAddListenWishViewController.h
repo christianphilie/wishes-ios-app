@@ -12,6 +12,8 @@
 @interface DDAddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate>
 
 @property (strong, nonatomic) NSString *category;
+@property (strong, nonatomic) NSString *mediaIdentifier;
+@property (strong, nonatomic) NSString *iTunesStoreCountry;
 @property (strong, nonatomic) NSMutableDictionary *iTunesResult;
 
 @property (weak, nonatomic) IBOutlet UILabel *label;

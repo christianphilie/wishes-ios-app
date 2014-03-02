@@ -14,6 +14,7 @@
 		AA3CEC0018C391FC004C8B8B /* Wish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEBFF18C391FC004C8B8B /* Wish.m */; };
 		AA3CEC0318C391FC004C8B8B /* WatchWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEC0218C391FC004C8B8B /* WatchWish.m */; };
 		AA3CEC0618C391FC004C8B8B /* ReadWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEC0518C391FC004C8B8B /* ReadWish.m */; };
+		AA3CEC0818C3AE7A004C8B8B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
 		AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860A18A7C33200F788D1 /* CoreGraphics.framework */; };
 		AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860C18A7C33200F788D1 /* UIKit.framework */; };
@@ -62,6 +63,7 @@
 		AA3CEC0218C391FC004C8B8B /* WatchWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WatchWish.m; sourceTree = "<group>"; };
 		AA3CEC0418C391FC004C8B8B /* ReadWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReadWish.h; sourceTree = "<group>"; };
 		AA3CEC0518C391FC004C8B8B /* ReadWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReadWish.m; sourceTree = "<group>"; };
+		AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		AA89860518A7C33200F788D1 /* Wishes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wishes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA89860818A7C33200F788D1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		AA89860A18A7C33200F788D1 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -209,6 +211,7 @@
 				AA89861118A7C33200F788D1 /* Supporting Files */,
 				AA235B3818A831970056F8D3 /* View Controllers */,
 				AA89861C18A7C33200F788D1 /* Wishes.xcdatamodeld */,
+				AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */,
 			);
 			path = Wishes;
 			sourceTree = "<group>";
@@ -342,6 +345,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA3CEC0818C3AE7A004C8B8B /* Settings.bundle in Resources */,
 				AA89864818A7C36400F788D1 /* MainStoryboard.storyboard in Resources */,
 				AA89861518A7C33200F788D1 /* InfoPlist.strings in Resources */,
 				AA89862018A7C33200F788D1 /* Images.xcassets in Resources */,

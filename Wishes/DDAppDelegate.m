@@ -28,6 +28,9 @@ UIStoryboard * mainStoryboard = nil;
 
 	[self initColors];
 
+	//TODO: Set iTunes Store Country on first launch
+	// NSString *localeIdentifier = [[NSLocale currentLocale] localeIdentifier];
+
 	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 	self.window.rootViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateInitialViewController];
 	[self.window makeKeyAndVisible];

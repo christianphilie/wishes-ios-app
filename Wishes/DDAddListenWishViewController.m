@@ -23,16 +23,23 @@ BOOL saveWithoutLabel;
     [super viewDidLoad];
 
 	self.category = @"Listen";
-	self.quoteView.delegate = self;
+	self.mediaIdentifier = @"music";
+
+	[[NSUserDefaults standardUserDefaults] synchronize];
+	self.iTunesStoreCountry = [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"];
+	if (!self.iTunesStoreCountry) {
+		[[NSUserDefaults standardUserDefaults] setValue:@"DE" forKey:@"itunes_store_country"];
+		self.iTunesStoreCountry = @"DE"; //TODO: change this default assignment
+	}
 
 	imgWidth = imgHeight = 320.0;
 	imgPadding = (320 - imgWidth) / 2.0;
 	imgPaddingBottom = 25.0;
 
 	JPEGRepresentationQuality = 0.5; //TODO: find perfect value
-
 	saveWithoutLabel = false;
 
+	self.quoteView.delegate = self;
 	[self.label setText:@""];
 	self.rating = @1;
 }
@@ -295,8 +302,7 @@ BOOL saveWithoutLabel;
 - (void)setInfoFromiTunesAPI
 {
 	// Build search string
-	NSString *mediaIdentifier = @"music";
-	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?term=%@&media=%@", self.label.text, mediaIdentifier];
+	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@", self.iTunesStoreCountry, self.label.text, self.mediaIdentifier];
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
 
 	// Load JSON data from iTunes API
