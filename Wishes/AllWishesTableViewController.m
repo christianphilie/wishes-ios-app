@@ -130,29 +130,6 @@
 }
 
 
-#pragma mark - IBActions
-
-- (IBAction)edit:(id)sender
-{
-	if (![self.tableView isEditing]) {
-		[self.tableView setEditing:YES animated:YES];
-
-		[self.navigationItem.rightBarButtonItem setTitle:@"Done"];
-		[self.navigationItem.rightBarButtonItem setStyle:UIBarButtonItemStyleDone];
-
-		[self.navigationItem.leftBarButtonItem setTitle:@"Settings"]; //TODO: make this visible
-
-	} else {
-		[self.tableView setEditing:NO animated:YES];
-
-		[self.navigationItem.rightBarButtonItem setTitle:@"Edit"];
-		[self.navigationItem.rightBarButtonItem setStyle:UIBarButtonItemStyleBordered];
-
-	}
-
-}
-
-
 #pragma mark - Table View editing
 
 // Override to support conditional editing of the table view.
