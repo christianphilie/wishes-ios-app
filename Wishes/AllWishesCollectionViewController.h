@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DDCollectionViewController : UICollectionViewController <NSFetchedResultsControllerDelegate>
+@interface AllWishesCollectionViewController : UICollectionViewController <NSFetchedResultsControllerDelegate>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;

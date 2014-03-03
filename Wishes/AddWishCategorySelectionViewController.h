@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DDSelectCategoryViewController : UIViewController
+@interface AddWishCategorySelectionViewController : UIViewController
 
 - (IBAction)cancel:(id)sender;
 

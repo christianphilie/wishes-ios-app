@@ -1,5 +1,5 @@
 //
-//  DDWishCollectionCell.h
+//  WishCollectionViewCell.h
 //  Wishes
 //
 //  Created by Christian Hoffmann on 03.03.14.
@@ -8,8 +8,8 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DDWishCollectionCell : UICollectionViewCell
+@interface WishCollectionViewCell : UICollectionViewCell
 
-@property (nonatomic, strong) IBOutlet UIImageView *imageView;
+@property (weak, nonatomic) IBOutlet UIImageView *imageView;
 
 @end

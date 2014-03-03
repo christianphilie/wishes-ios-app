@@ -1,5 +1,5 @@
 //
-//  DDMenuViewController.h
+//  DDSelectionSegue.h
 //  Wishes
 //
 //  Created by Christian Hoffmann on 26.02.14.
@@ -8,11 +8,6 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DDMenuViewController : UITableViewController
-
-- (IBAction)showSettings:(id)sender;
-- (IBAction)done:(id)sender;
-
-
+@interface SelectListSegue : UIStoryboardSegue
 
 @end

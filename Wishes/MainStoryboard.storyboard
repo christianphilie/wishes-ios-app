@@ -4,10 +4,10 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3733"/>
     </dependencies>
     <scenes>
-        <!--View Wish View Controller - Listen-->
+        <!--Listen Wish Detail View Controller - Listen-->
         <scene sceneID="4go-wG-4yV">
             <objects>
-                <viewController id="a89-FY-OFG" customClass="DDViewWishViewController" sceneMemberID="viewController">
+                <viewController id="a89-FY-OFG" customClass="ListenWishDetailViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="wQS-KI-BxK"/>
                         <viewControllerLayoutGuide type="bottom" id="PDV-Mx-jcw"/>
@@ -53,10 +53,10 @@
             </objects>
             <point key="canvasLocation" x="794" y="-933"/>
         </scene>
-        <!--Select Category View Controller - Add Wish-->
+        <!--Add Wish Category Selection View Controller - Add Wish-->
         <scene sceneID="ic2-i4-oi1">
             <objects>
-                <viewController id="hdo-XW-uPi" customClass="DDSelectCategoryViewController" sceneMemberID="viewController">
+                <viewController id="hdo-XW-uPi" customClass="AddWishCategorySelectionViewController" sceneMemberID="viewController">
                     <layoutGuides>
                         <viewControllerLayoutGuide type="top" id="b1q-F9-fXs"/>
                         <viewControllerLayoutGuide type="bottom" id="6hd-2c-cSw"/>
@@ -199,7 +199,7 @@
         <!--Add Listen Wish View Controller - Listen-->
         <scene sceneID="CCC-VP-WKP">
             <objects>
-                <tableViewController id="qBw-31-ear" customClass="DDAddListenWishViewController" sceneMemberID="viewController">
+                <tableViewController id="qBw-31-ear" customClass="AddListenWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="GdX-8k-NeQ">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -535,10 +535,10 @@
             </objects>
             <point key="canvasLocation" x="269" y="-317"/>
         </scene>
-        <!--Collection View Controller - All Wishes-->
+        <!--All Wishes Collection View Controller - All Wishes-->
         <scene sceneID="8Hd-RS-S8A">
             <objects>
-                <collectionViewController autoresizesArchivedViewToFullSize="NO" id="GeM-cw-V7h" customClass="DDCollectionViewController" sceneMemberID="viewController">
+                <collectionViewController autoresizesArchivedViewToFullSize="NO" id="GeM-cw-V7h" customClass="AllWishesCollectionViewController" sceneMemberID="viewController">
                     <collectionView key="view" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" minimumZoomScale="0.0" maximumZoomScale="0.0" dataMode="prototypes" id="q6I-Ao-FDV">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -550,7 +550,7 @@
                             <inset key="sectionInset" minX="11" minY="11" maxX="11" maxY="11"/>
                         </collectionViewFlowLayout>
                         <cells>
-                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="WishCollectionCell" id="Dpz-Gd-tyR" customClass="DDWishCollectionCell">
+                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="WishCollectionViewCell" id="Dpz-Gd-tyR" customClass="WishCollectionViewCell">
                                 <rect key="frame" x="11" y="75" width="92" height="92"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
@@ -565,7 +565,7 @@
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                 </view>
                                 <connections>
-                                    <outlet property="imageView" destination="HQx-wR-sm5" id="5bt-Vp-nE0"/>
+                                    <outlet property="imageView" destination="HQx-wR-sm5" id="fC8-XT-IGr"/>
                                     <segue destination="a89-FY-OFG" kind="push" identifier="showDetailView" id="rVh-8G-jUI"/>
                                 </connections>
                             </collectionViewCell>
@@ -589,10 +589,10 @@
             </objects>
             <point key="canvasLocation" x="53" y="-933"/>
         </scene>
-        <!--Wishlist View Controller - All Wishes-->
+        <!--All Wishes Table View Controller - All Wishes-->
         <scene sceneID="xB7-cO-Sx8">
             <objects>
-                <tableViewController id="Iqp-fh-4oO" customClass="DDWishlistViewController" sceneMemberID="viewController">
+                <tableViewController id="Iqp-fh-4oO" customClass="AllWishesTableViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" id="XfM-rM-bao">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -606,7 +606,7 @@
                             </connections>
                         </searchBar>
                         <prototypes>
-                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WishListCell" textLabel="lCp-Nd-0Zh" style="IBUITableViewCellStyleDefault" id="tVX-8K-UXj">
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WishTableViewCell" textLabel="lCp-Nd-0Zh" style="IBUITableViewCellStyleDefault" id="tVX-8K-UXj">
                                 <rect key="frame" x="0.0" y="130" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="tVX-8K-UXj" id="hV8-dy-Zum">
@@ -705,7 +705,7 @@
         <!--Navigation Controller-->
         <scene sceneID="H0S-tY-oeD">
             <objects>
-                <navigationController storyboardIdentifier="MenuNavigationController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="YKp-9Q-LGL" sceneMemberID="viewController">
+                <navigationController storyboardIdentifier="SelectListNavigationController" automaticallyAdjustsScrollViewInsets="NO" useStoryboardIdentifierAsRestorationIdentifier="YES" id="YKp-9Q-LGL" sceneMemberID="viewController">
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="C2y-pM-efr">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -720,10 +720,10 @@
             </objects>
             <point key="canvasLocation" x="268" y="-1557"/>
         </scene>
-        <!--Menu View Controller - Wish Lists-->
+        <!--Select List View Controller - Wish Lists-->
         <scene sceneID="2lp-Ty-ita">
             <objects>
-                <tableViewController id="zxC-Od-Qqc" customClass="DDMenuViewController" sceneMemberID="viewController">
+                <tableViewController id="zxC-Od-Qqc" customClass="SelectListViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="3T3-Zk-hdn">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1070,8 +1070,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="rVh-8G-jUI"/>
-        <segue reference="udb-ka-3bE"/>
+        <segue reference="hUc-D0-s5v"/>
         <segue reference="lUn-jm-VZ1"/>
+        <segue reference="1RE-qt-ykl"/>
     </inferredMetricsTieBreakers>
 </document>

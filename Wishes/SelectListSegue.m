@@ -6,9 +6,9 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDSelectionSegue.h"
+#import "SelectListSegue.h"
 
-@implementation DDSelectionSegue
+@implementation SelectListSegue
 
 - (void)perform
 {

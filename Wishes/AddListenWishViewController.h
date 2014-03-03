@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "ListenWish.h"
 
-@interface DDAddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate>
+@interface AddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate>
 
 @property (strong, nonatomic) NSString *category;
 @property (strong, nonatomic) NSString *mediaIdentifier;

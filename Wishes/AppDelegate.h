@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DDAppDelegate : UIResponder <UIApplicationDelegate>
+@interface AppDelegate : UIResponder <UIApplicationDelegate>
 
 @property (strong, nonatomic) UIWindow *window;
 
@@ -21,6 +21,6 @@
 
 @property (readonly, strong, nonatomic) NSDictionary *colors;
 
-extern DDAppDelegate * appDelegate;
+extern AppDelegate * appDelegate;
 
 @end

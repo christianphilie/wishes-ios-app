@@ -6,19 +6,19 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDAppDelegate.h"
+#import "AppDelegate.h"
 
-@interface DDAppDelegate()
+@interface AppDelegate()
 
 @end
 
-@implementation DDAppDelegate
+@implementation AppDelegate
 
 @synthesize managedObjectContext = _managedObjectContext;
 @synthesize managedObjectModel = _managedObjectModel;
 @synthesize persistentStoreCoordinator = _persistentStoreCoordinator;
 
-DDAppDelegate * appDelegate = nil;
+AppDelegate * appDelegate = nil;
 UIStoryboard * mainStoryboard = nil;
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions

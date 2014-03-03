@@ -6,17 +6,17 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDCollectionViewController.h"
-#import "DDWishCollectionCell.h"
-#import "DDViewWishViewController.h"
-#import "DDMenuViewController.h"
+#import "AllWishesCollectionViewController.h"
+#import "WishCollectionViewCell.h"
+#import "ListenWishDetailViewController.h"
+#import "SelectListViewController.h"
 #import "Wish.h"
 
-@interface DDCollectionViewController ()
+@interface AllWishesCollectionViewController ()
 
 @end
 
-@implementation DDCollectionViewController
+@implementation AllWishesCollectionViewController
 
 NSMutableArray *_objectChanges, *_sectionChanges;
 
@@ -66,14 +66,14 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		NSIndexPath *selectedIndexPath = [[self.collectionView indexPathsForSelectedItems] lastObject];
 		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
 
-		DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
+		ListenWishDetailViewController *dvc = (ListenWishDetailViewController *)[segue destinationViewController];
 		dvc.wish = selectedWish;
 	}
 }
 
 - (void)showMenuViewController
 {
-	DDMenuViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"MenuNavigationController"];
+	SelectListViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"SelectListNavigationController"];
 	[menuViewController setModalPresentationStyle:UIModalPresentationFullScreen];
 	[self presentViewController:menuViewController animated:YES completion:nil];
 }
@@ -98,7 +98,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-	DDWishCollectionCell *cell = (DDWishCollectionCell *)[self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionCell" forIndexPath:indexPath];
+	WishCollectionViewCell *cell = (WishCollectionViewCell *)[self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionViewCell" forIndexPath:indexPath];
 
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	cell.imageView.image = [UIImage imageWithData:wish.image];

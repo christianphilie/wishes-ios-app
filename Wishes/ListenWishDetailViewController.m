@@ -6,14 +6,14 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDViewWishViewController.h"
+#import "ListenWishDetailViewController.h"
 #import "MediaWish.h"
 
-@interface DDViewWishViewController ()
+@interface ListenWishDetailViewController ()
 
 @end
 
-@implementation DDViewWishViewController
+@implementation ListenWishDetailViewController
 
 UIColor *previousTintColor;
 

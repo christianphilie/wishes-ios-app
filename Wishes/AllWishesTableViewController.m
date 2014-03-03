@@ -6,17 +6,17 @@
 //  Copyright (c) 2014 Dave Durden Development. All rights reserved.
 //
 
-#import "DDWishlistViewController.h"
+#import "AllWishesTableViewController.h"
 
-#import "DDViewWishViewController.h"
-#import "DDMenuViewController.h"
+#import "ListenWishDetailViewController.h"
+#import "SelectListViewController.h"
 #import "Wish.h"
 
-@interface DDWishlistViewController ()
+@interface AllWishesTableViewController ()
 
 @end
 
-@implementation DDWishlistViewController
+@implementation AllWishesTableViewController
 
 
 - (void)viewDidLoad
@@ -62,7 +62,7 @@
 		NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
 		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
 
-		DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
+		ListenWishDetailViewController *dvc = (ListenWishDetailViewController *)[segue destinationViewController];
 		dvc.wish = selectedWish;
 	}
 	
@@ -70,7 +70,7 @@
 
 - (void)showMenuViewController
 {
-	DDMenuViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"MenuNavigationController"];
+	SelectListViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"SelectListNavigationController"];
 	[menuViewController setModalPresentationStyle:UIModalPresentationFullScreen];
 	[self presentViewController:menuViewController animated:YES completion:nil];
 }
@@ -111,7 +111,7 @@
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
 //	if (indexPath.row < [[self.fetchedResultsController fetchedObjects] count]) {
-		UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishListCell" forIndexPath:indexPath];
+		UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
 		[self configureCell:cell atIndexPath:indexPath];
 		return cell;
 //	}

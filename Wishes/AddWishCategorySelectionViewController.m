@@ -6,13 +6,13 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDSelectCategoryViewController.h"
+#import "AddWishCategorySelectionViewController.h"
 
-@interface DDSelectCategoryViewController ()
+@interface AddWishCategorySelectionViewController ()
 
 @end
 
-@implementation DDSelectCategoryViewController
+@implementation AddWishCategorySelectionViewController
 
 - (void)viewDidLoad
 {

@@ -6,17 +6,17 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDAddListenWishViewController.h"
+#import "AddListenWishViewController.h"
 #import <MobileCoreServices/UTCoreTypes.h>
 
-@interface DDAddListenWishViewController ()
+@interface AddListenWishViewController ()
 
 @end
 
 float imgWidth, imgHeight, imgPadding, imgPaddingBottom, JPEGRepresentationQuality;
 BOOL saveWithoutLabel;
 
-@implementation DDAddListenWishViewController
+@implementation AddListenWishViewController
 
 - (void)viewDidLoad
 {

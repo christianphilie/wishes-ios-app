@@ -6,13 +6,13 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDMenuViewController.h"
+#import "SelectListViewController.h"
 
-@interface DDMenuViewController ()
+@interface SelectListViewController ()
 
 @end
 
-@implementation DDMenuViewController
+@implementation SelectListViewController
 
 
 - (void)viewDidLoad

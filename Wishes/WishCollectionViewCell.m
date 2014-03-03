@@ -1,14 +1,14 @@
 //
-//  DDWishCollectionCell.m
+//  WishCollectionViewCell.m
 //  Wishes
 //
 //  Created by Christian Hoffmann on 03.03.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "DDWishCollectionCell.h"
+#import "WishCollectionViewCell.h"
 
-@implementation DDWishCollectionCell
+@implementation WishCollectionViewCell
 
 - (id)initWithFrame:(CGRect)frame
 {

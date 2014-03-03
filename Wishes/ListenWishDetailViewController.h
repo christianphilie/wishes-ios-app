@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "Wish.h"
 
-@interface DDViewWishViewController : UIViewController
+@interface ListenWishDetailViewController : UIViewController
 
 @property (weak, nonatomic) IBOutlet UIImageView *imageView;
 @property (weak, nonatomic) IBOutlet UILabel *label;
