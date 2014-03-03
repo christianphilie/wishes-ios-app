@@ -535,6 +535,55 @@
             </objects>
             <point key="canvasLocation" x="269" y="-317"/>
         </scene>
+        <!--Collection View Controller - All Wishes-->
+        <scene sceneID="8Hd-RS-S8A">
+            <objects>
+                <collectionViewController autoresizesArchivedViewToFullSize="NO" id="GeM-cw-V7h" customClass="DDCollectionViewController" sceneMemberID="viewController">
+                    <collectionView key="view" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" minimumZoomScale="0.0" maximumZoomScale="0.0" dataMode="prototypes" id="q6I-Ao-FDV">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
+                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="11" minimumInteritemSpacing="11" id="1us-uz-Rlh">
+                            <size key="itemSize" width="92" height="92"/>
+                            <size key="headerReferenceSize" width="0.0" height="0.0"/>
+                            <size key="footerReferenceSize" width="0.0" height="0.0"/>
+                            <inset key="sectionInset" minX="11" minY="11" maxX="11" maxY="11"/>
+                        </collectionViewFlowLayout>
+                        <cells>
+                            <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="WishCollectionCell" id="Dpz-Gd-tyR" customClass="DDWishCollectionCell">
+                                <rect key="frame" x="11" y="75" width="92" height="92"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                                    <rect key="frame" x="0.0" y="0.0" width="92" height="92"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HQx-wR-sm5">
+                                            <rect key="frame" x="0.0" y="0.0" width="92" height="92"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                        </imageView>
+                                    </subviews>
+                                    <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
+                                </view>
+                                <connections>
+                                    <outlet property="imageView" destination="HQx-wR-sm5" id="5bt-Vp-nE0"/>
+                                </connections>
+                            </collectionViewCell>
+                        </cells>
+                        <connections>
+                            <outlet property="dataSource" destination="GeM-cw-V7h" id="f2p-K4-x6v"/>
+                            <outlet property="delegate" destination="GeM-cw-V7h" id="jbY-IV-HMo"/>
+                        </connections>
+                    </collectionView>
+                    <navigationItem key="navigationItem" title="All Wishes" id="ujn-Uz-uJh">
+                        <barButtonItem key="leftBarButtonItem" systemItem="add" id="k12-oT-H9j"/>
+                        <barButtonItem key="rightBarButtonItem" title="Edit" id="eqB-Fc-NIt"/>
+                    </navigationItem>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
+                </collectionViewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iqS-Gr-5Op" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="53" y="-933"/>
+        </scene>
         <!--Wishlist View Controller - All Wishes-->
         <scene sceneID="xB7-cO-Sx8">
             <objects>
@@ -544,7 +593,7 @@
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                         <searchBar key="tableHeaderView" contentMode="redraw" placeholder="Search" id="94r-yq-OG9">
-                            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                            <rect key="frame" x="0.0" y="64" width="320" height="44"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                             <textInputTraits key="textInputTraits" autocorrectionType="no"/>
                             <connections>
@@ -553,7 +602,7 @@
                         </searchBar>
                         <prototypes>
                             <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WishListCell" textLabel="lCp-Nd-0Zh" style="IBUITableViewCellStyleDefault" id="tVX-8K-UXj">
-                                <rect key="frame" x="0.0" y="66" width="320" height="44"/>
+                                <rect key="frame" x="0.0" y="130" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="tVX-8K-UXj" id="hV8-dy-Zum">
                                     <rect key="frame" x="0.0" y="0.0" width="287" height="43"/>
@@ -573,7 +622,7 @@
                                 </connections>
                             </tableViewCell>
                             <tableViewCell contentMode="scaleToFill" selectionStyle="blue" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="AddWishCell" textLabel="I64-Vk-KKF" imageView="Aih-lj-UM9" style="IBUITableViewCellStyleDefault" id="7oW-am-b5W">
-                                <rect key="frame" x="0.0" y="110" width="320" height="44"/>
+                                <rect key="frame" x="0.0" y="174" width="320" height="44"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="7oW-am-b5W" id="493-JB-40L">
                                     <rect key="frame" x="0.0" y="0.0" width="287" height="43"/>
@@ -600,7 +649,7 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="All Wishes" id="GuN-QY-lHd">
-                        <barButtonItem key="leftBarButtonItem" systemItem="compose" id="JXs-cN-dkV">
+                        <barButtonItem key="leftBarButtonItem" systemItem="add" id="JXs-cN-dkV">
                             <connections>
                                 <segue destination="bGW-wy-cES" kind="modal" id="hUc-D0-s5v"/>
                             </connections>
@@ -611,6 +660,7 @@
                             </connections>
                         </barButtonItem>
                     </navigationItem>
+                    <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
                     <connections>
                         <outlet property="searchDisplayController" destination="RZe-z0-IZ2" id="SWb-yB-3Sv"/>
                     </connections>
@@ -640,12 +690,12 @@
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
-                        <segue destination="Iqp-fh-4oO" kind="relationship" relationship="rootViewController" id="ahl-T0-iMe"/>
+                        <segue destination="GeM-cw-V7h" kind="relationship" relationship="rootViewController" id="7Hg-0M-2jk"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="wvw-Zi-MxN" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="269" y="-933"/>
+            <point key="canvasLocation" x="-285" y="-933"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="H0S-tY-oeD">
@@ -665,7 +715,7 @@
             </objects>
             <point key="canvasLocation" x="268" y="-1557"/>
         </scene>
-        <!--Menu View Controller - Lists-->
+        <!--Menu View Controller - Wish Lists-->
         <scene sceneID="2lp-Ty-ita">
             <objects>
                 <tableViewController id="zxC-Od-Qqc" customClass="DDMenuViewController" sceneMemberID="viewController">
@@ -684,7 +734,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="All Wishes" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="BlC-Ct-woD">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="All" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="BlC-Ct-woD">
                                                     <rect key="frame" x="57" y="0.0" width="248" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
@@ -725,8 +775,12 @@
                                             <segue destination="Iqp-fh-4oO" kind="custom" customClass="DDSelectionSegue" id="YpN-OU-VkG"/>
                                         </connections>
                                     </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                            <tableViewSection id="kY7-Ra-cjl">
+                                <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="Vcl-gW-BlD" imageView="3iB-Za-upV" style="IBUITableViewCellStyleDefault" id="acA-fG-cA9">
-                                        <rect key="frame" x="0.0" y="187" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="207" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="acA-fG-cA9" id="fN3-FI-e5b">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -747,7 +801,7 @@
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="5db-bd-eAb" imageView="ZcH-KM-l7I" style="IBUITableViewCellStyleDefault" id="1g5-pX-zMb">
-                                        <rect key="frame" x="0.0" y="231" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="251" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="1g5-pX-zMb" id="WjM-C7-F2L">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -768,7 +822,7 @@
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="VGo-El-Mjg" imageView="dyc-bF-kG4" style="IBUITableViewCellStyleDefault" id="z73-i9-VKd">
-                                        <rect key="frame" x="0.0" y="275" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="295" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="z73-i9-VKd" id="a2I-6j-WvG">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -789,7 +843,7 @@
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="YdG-UY-JpO" imageView="Hcd-oS-WkV" style="IBUITableViewCellStyleDefault" id="cgw-WY-C5c">
-                                        <rect key="frame" x="0.0" y="319" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="339" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="cgw-WY-C5c" id="L88-2N-OVf">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -810,7 +864,7 @@
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="HE8-qi-m5C" imageView="aUN-Fh-Uts" style="IBUITableViewCellStyleDefault" id="env-mm-El2">
-                                        <rect key="frame" x="0.0" y="363" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="383" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="env-mm-El2" id="8zL-Uc-v5O">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -834,7 +888,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="aKR-AI-LFl" imageView="VsI-OH-5My" style="IBUITableViewCellStyleDefault" id="CGM-An-85a">
-                                        <rect key="frame" x="0.0" y="407" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="427" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="CGM-An-85a" id="Ern-yv-mfP">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -855,7 +909,7 @@
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="lq4-W4-MWl" imageView="r9i-jX-4dS" style="IBUITableViewCellStyleDefault" id="jtI-UP-8TV">
-                                        <rect key="frame" x="0.0" y="451" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="471" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="jtI-UP-8TV" id="xAK-i4-1vl">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -876,7 +930,7 @@
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="RKn-BN-5ke" imageView="iIg-fZ-4kS" style="IBUITableViewCellStyleDefault" id="k0a-sp-9aY">
-                                        <rect key="frame" x="0.0" y="495" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="515" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="k0a-sp-9aY" id="Xji-sL-CMP">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -897,7 +951,7 @@
                                         </tableViewCellContentView>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="G3l-hk-4pT" imageView="Bjq-dI-8UB" style="IBUITableViewCellStyleDefault" id="aeh-I4-Z2c">
-                                        <rect key="frame" x="0.0" y="539" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="559" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="aeh-I4-Z2c" id="cxq-b8-32O">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -922,7 +976,7 @@
                             <tableViewSection id="8gF-c8-B3C">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" textLabel="fdc-gh-Hsm" imageView="555-BQ-fkg" style="IBUITableViewCellStyleDefault" id="14T-F7-TdA">
-                                        <rect key="frame" x="0.0" y="603" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="623" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="14T-F7-TdA" id="wvN-ki-bQb">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -950,7 +1004,7 @@
                             <outlet property="delegate" destination="zxC-Od-Qqc" id="4oT-Y4-5um"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Lists" id="ijr-W2-zcu">
+                    <navigationItem key="navigationItem" title="Wish Lists" id="ijr-W2-zcu">
                         <barButtonItem key="rightBarButtonItem" systemItem="done" id="GMf-Dc-RXP">
                             <color key="tintColor" red="0.2274509804" green="0.2274509804" blue="0.2274509804" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
