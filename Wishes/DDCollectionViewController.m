@@ -8,6 +8,7 @@
 
 #import "DDCollectionViewController.h"
 #import "DDWishCollectionCell.h"
+#import "DDViewWishViewController.h"
 #import "Wish.h"
 
 @interface DDCollectionViewController ()
@@ -44,7 +45,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     // Dispose of any resources that can be recreated.
 }
 
-/*
+
 #pragma mark - Navigation
 
 // In a storyboard-based application, you will often want to do a little preparation before navigation
@@ -52,8 +53,16 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 {
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
+
+	if ([segue.identifier isEqualToString:@"showDetailView"]) {
+		NSIndexPath *selectedIndexPath = [[self.collectionView indexPathsForSelectedItems] lastObject];
+		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
+
+		DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
+		dvc.wish = selectedWish;
+	}
 }
-*/
+
 
 
 #pragma mark - Collection View data source

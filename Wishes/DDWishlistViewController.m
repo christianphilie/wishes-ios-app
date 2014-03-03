@@ -41,17 +41,38 @@
 	self.tableView.contentOffset = CGPointMake(0, self.searchDisplayController.searchBar.frame.size.height);
 }
 
+- (void)didReceiveMemoryWarning
+{
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+
+#pragma mark - Navigation
+
+// In a story board-based application, you will often want to do a little preparation before navigation
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+	[self.tableView setEditing:NO animated:YES];
+
+    // Get the new view controller using [segue destinationViewController].
+    // Pass the selected object to the new view controller.
+
+	if ([segue.identifier isEqualToString:@"showDetailView"]) {
+		NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
+		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
+
+		DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
+		dvc.wish = selectedWish;
+	}
+	
+}
+
 - (void)showMenuViewController
 {
 	DDMenuViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"MenuNavigationController"];
 	[menuViewController setModalPresentationStyle:UIModalPresentationFullScreen];
 	[self presentViewController:menuViewController animated:YES completion:nil];
-}
-
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
 }
 
 #pragma mark - Table View data source
@@ -165,28 +186,6 @@
 {
     // Return NO if you do not want the item to be re-orderable.
     return NO;
-}
-
-
-
-#pragma mark - Navigation
-
-// In a story board-based application, you will often want to do a little preparation before navigation
-- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
-{
-	[self.tableView setEditing:NO animated:YES];
-
-    // Get the new view controller using [segue destinationViewController].
-    // Pass the selected object to the new view controller.
-
-	if ([segue.identifier isEqualToString:@"showDetailView"]) {
-		NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
-		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
-
-		DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
-		dvc.wish = selectedWish;
-	}
-
 }
 
 
