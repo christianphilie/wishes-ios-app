@@ -9,6 +9,7 @@
 #import "DDCollectionViewController.h"
 #import "DDWishCollectionCell.h"
 #import "DDViewWishViewController.h"
+#import "DDMenuViewController.h"
 #import "Wish.h"
 
 @interface DDCollectionViewController ()
@@ -37,6 +38,13 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	_objectChanges = [[NSMutableArray alloc] init];
 	_sectionChanges = [[NSMutableArray alloc] init];
 
+	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+	[button addTarget:self action:@selector(showMenuViewController) forControlEvents:UIControlEventTouchUpInside];
+	[button setTitle:@"All Wishes  ▾" forState:UIControlStateNormal];
+	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
+	button.frame = CGRectMake(0, 0, 40, 40);
+	self.navigationItem.titleView = button;
+
 }
 
 - (void)didReceiveMemoryWarning
@@ -61,6 +69,13 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		DDViewWishViewController *dvc = (DDViewWishViewController *)[segue destinationViewController];
 		dvc.wish = selectedWish;
 	}
+}
+
+- (void)showMenuViewController
+{
+	DDMenuViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"MenuNavigationController"];
+	[menuViewController setModalPresentationStyle:UIModalPresentationFullScreen];
+	[self presentViewController:menuViewController animated:YES completion:nil];
 }
 
 
