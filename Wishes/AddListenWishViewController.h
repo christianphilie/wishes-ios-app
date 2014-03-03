@@ -16,7 +16,10 @@
 @property (strong, nonatomic) NSString *iTunesStoreCountry;
 @property (strong, nonatomic) NSMutableDictionary *iTunesResult;
 
-@property (weak, nonatomic) IBOutlet UILabel *label;
+@property (strong, nonatomic) NSString *label;
+
+@property (weak, nonatomic) IBOutlet UIView *buttonsView;
+
 @property (weak, nonatomic) IBOutlet UITextField *artistField;
 @property (weak, nonatomic) IBOutlet UITextField *albumField;
 @property (weak, nonatomic) IBOutlet UITextField *trackField;
@@ -40,6 +43,7 @@
 
 @property (strong, nonatomic) UIImagePickerController *imagePicker;
 - (IBAction)requestImagePicker:(id)sender;
-- (IBAction)requestPasteboardContent:(id)sender;
+- (IBAction)pastePasteboardContent:(id)sender;
+- (IBAction)requestArtworkLookup:(id)sender;
 
 @end

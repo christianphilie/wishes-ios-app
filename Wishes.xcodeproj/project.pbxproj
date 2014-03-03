@@ -129,10 +129,10 @@
 		AA235B3818A831970056F8D3 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
-				AA235BB618A861510056F8D3 /* Add */,
-				AAED01D618BE024000EF0495 /* Menu */,
-				AA8BAF1518BD3F9C00D8FE23 /* View */,
-				AA235BB518A8614C0056F8D3 /* List / Grid */,
+				AA235BB618A861510056F8D3 /* Add & Edit Wish */,
+				AAED01D618BE024000EF0495 /* List Select */,
+				AA8BAF1518BD3F9C00D8FE23 /* Detail View */,
+				AA235BB518A8614C0056F8D3 /* Overview */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -154,7 +154,7 @@
 			name = Data;
 			sourceTree = "<group>";
 		};
-		AA235BB518A8614C0056F8D3 /* List / Grid */ = {
+		AA235BB518A8614C0056F8D3 /* Overview */ = {
 			isa = PBXGroup;
 			children = (
 				AA89864218A7C34E00F788D1 /* AllWishesTableViewController.h */,
@@ -164,10 +164,10 @@
 				AAC55B4A18C525E7009B0B0A /* WishCollectionViewCell.h */,
 				AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */,
 			);
-			name = "List / Grid";
+			name = Overview;
 			sourceTree = "<group>";
 		};
-		AA235BB618A861510056F8D3 /* Add */ = {
+		AA235BB618A861510056F8D3 /* Add & Edit Wish */ = {
 			isa = PBXGroup;
 			children = (
 				AA235B6518A855630056F8D3 /* AddWishCategorySelectionViewController.h */,
@@ -175,7 +175,7 @@
 				AA248DF318BA9AB700543093 /* AddListenWishViewController.h */,
 				AA248DF418BA9AB700543093 /* AddListenWishViewController.m */,
 			);
-			name = Add;
+			name = "Add & Edit Wish";
 			sourceTree = "<group>";
 		};
 		AA8985FC18A7C33100F788D1 = {
@@ -256,16 +256,16 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		AA8BAF1518BD3F9C00D8FE23 /* View */ = {
+		AA8BAF1518BD3F9C00D8FE23 /* Detail View */ = {
 			isa = PBXGroup;
 			children = (
 				AA8BAF1718BD3FD400D8FE23 /* ListenWishDetailViewController.h */,
 				AA8BAF1818BD3FD400D8FE23 /* ListenWishDetailViewController.m */,
 			);
-			name = View;
+			name = "Detail View";
 			sourceTree = "<group>";
 		};
-		AAED01D618BE024000EF0495 /* Menu */ = {
+		AAED01D618BE024000EF0495 /* List Select */ = {
 			isa = PBXGroup;
 			children = (
 				AAE99EF718BDF5380005A36A /* SelectListViewController.h */,
@@ -273,7 +273,7 @@
 				AAED01D718BE026500EF0495 /* SelectListSegue.h */,
 				AAED01D818BE026500EF0495 /* SelectListSegue.m */,
 			);
-			name = Menu;
+			name = "List Select";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

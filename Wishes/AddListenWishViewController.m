@@ -14,7 +14,10 @@
 @end
 
 float imgWidth, imgHeight, imgPadding, imgPaddingBottom, JPEGRepresentationQuality;
-BOOL saveWithoutLabel;
+BOOL saveWithoutLabel = NO, buttonsViewShown = NO;
+UIColor *placeholderColor;
+
+int numberOfSuggestions = 4; //TODO: display suggestions first for the user to choose from
 
 @implementation AddListenWishViewController
 
@@ -37,10 +40,9 @@ BOOL saveWithoutLabel;
 	imgPaddingBottom = 25.0;
 
 	JPEGRepresentationQuality = 0.5; //TODO: find perfect value
-	saveWithoutLabel = false;
 
 	self.quoteView.delegate = self;
-	[self.label setText:@""];
+	self.label = @"";
 	self.rating = @1;
 }
 
@@ -64,13 +66,15 @@ BOOL saveWithoutLabel;
 		seperatorTwo = @" - ";
 	}
 
-	[self.label setText:[NSString stringWithFormat:@"%@%@%@%@%@", self.artistField.text, seperatorOne, self.albumField.text, seperatorTwo, self.trackField.text]];
+	self.label = [NSString stringWithFormat:@"%@%@%@%@%@", self.artistField.text, seperatorOne, self.albumField.text, seperatorTwo, self.trackField.text];
 }
 
 - (IBAction)labelEditEnded:(id)sender
 {
-	if ( ![self.albumField.text isEqualToString:@""] || ![self.trackField.text isEqualToString:@""] ) {
-		[self setInfoFromiTunesAPI];
+	if ( ![self.artistField.text isEqualToString:@""] &&
+		 (![self.albumField.text isEqualToString:@""] || ![self.trackField.text isEqualToString:@""]) )
+	{
+		// [self setInfoFromiTunesAPI];
 	}
 }
 
@@ -101,6 +105,7 @@ BOOL saveWithoutLabel;
 - (void)textViewDidBeginEditing:(UITextView *)textView
 {
     if ([textView.text isEqualToString:@"Quote"]) {
+		placeholderColor = textView.textColor;
 		textView.text = @"";
 		textView.textColor = [[appDelegate colors] objectForKey:self.category]; //optional
     }
@@ -111,7 +116,7 @@ BOOL saveWithoutLabel;
 {
     if ([textView.text isEqualToString:@""]) {
         textView.text = @"Quote";
-        textView.textColor = [UIColor lightGrayColor];
+        textView.textColor = placeholderColor;
     }
     [textView resignFirstResponder];
 }
@@ -120,10 +125,15 @@ BOOL saveWithoutLabel;
 {
 	self.image = [self resizeImage:pickedImage];
 
-	// Create UIImageView in tableHeader to display the image
+	// Create UIImageView (with tap gesture recognizer to display buttons) in tableHeader to display the image
 	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(imgPadding, -imgHeight, imgWidth, imgHeight)];
 	imgView.image = self.image;
+	UITapGestureRecognizer *imgTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleButtonsView)];
+    imgTapRecognizer.numberOfTapsRequired = 1;
+    imgView.userInteractionEnabled = YES;
+    [imgView addGestureRecognizer:imgTapRecognizer];
 	[self.tableView.tableHeaderView addSubview:imgView];
+	buttonsViewShown = NO;
 
 	// Resize tableHeader
 	CGRect newFrame = self.tableView.tableHeaderView.frame;
@@ -134,7 +144,7 @@ BOOL saveWithoutLabel;
 	[UIView animateWithDuration:0.2 animations:^{
 		[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
 		[imgView setFrame:CGRectMake(imgPadding, imgPadding, imgWidth, imgHeight)];
-	} completion:nil];
+	}];
 
 	// Scroll table to the top
 	if (shouldScroll) {
@@ -142,12 +152,31 @@ BOOL saveWithoutLabel;
 	}
 }
 
+- (void)toggleButtonsView
+{
+	if (buttonsViewShown) {
+		self.buttonsView.alpha = 1.0;
+		[UIView animateWithDuration:0.2 animations:^{
+			self.buttonsView.alpha = 0.0;
+		} completion:^(BOOL finished){
+			[self.tableView.tableHeaderView sendSubviewToBack:self.buttonsView];
+		}];
+	} else {
+		self.buttonsView.alpha = 0.0;
+		[self.tableView.tableHeaderView bringSubviewToFront:self.buttonsView];
+		[UIView animateWithDuration:0.2 animations:^{
+			self.buttonsView.alpha = 1.0;
+		}];
+	}
+	buttonsViewShown = !buttonsViewShown;
+}
+
 
 #pragma mark - Saving Wish
 
 - (IBAction)saveWish:(id)sender
 {
-	if ([self.label.text isEqualToString:@""] && !saveWithoutLabel) {
+	if ([self.label isEqualToString:@""] && !saveWithoutLabel) {
 		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
 		[alert show];
 		return;
@@ -162,18 +191,17 @@ BOOL saveWithoutLabel;
 	self.wish.album = self.albumField.text;
 	self.wish.title = self.trackField.text;
 
-	//TODO: Implement link
-
 	self.wish.rating = self.rating;
 
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
 	self.wish.genre = self.genreField.text;
-	//TODO: Implement quote
+	self.wish.quote = self.quoteView.text;
 
 	self.wish.recommendedBy = self.recommendedField.text;
 
-	self.wish.label = self.label.text;
+	self.wish.label = self.label;
 	self.wish.image = UIImageJPEGRepresentation(self.image, JPEGRepresentationQuality);
+	self.wish.link = self.iTunesResult[@"collectionViewUrl"]; //TODO: use affiliate link
 
 	self.wish.iTunesResult = self.iTunesResult;
 
@@ -284,7 +312,7 @@ BOOL saveWithoutLabel;
 
 #pragma mark - Get Pasteboard Content
 
-- (IBAction)requestPasteboardContent:(id)sender
+- (IBAction)pastePasteboardContent:(id)sender
 {
 	UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
 	if ([pasteboard containsPasteboardTypes:UIPasteboardTypeListImage] && pasteboard.image != nil) {
@@ -299,10 +327,15 @@ BOOL saveWithoutLabel;
 
 #pragma mark - API Search
 
+- (IBAction)requestArtworkLookup:(id)sender
+{
+	[self setInfoFromiTunesAPI];
+}
+
 - (void)setInfoFromiTunesAPI
 {
 	// Build search string
-	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@", self.iTunesStoreCountry, self.label.text, self.mediaIdentifier];
+	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&limit=%d", self.iTunesStoreCountry, self.label, self.mediaIdentifier, numberOfSuggestions];
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
 
 	// Load JSON data from iTunes API
@@ -312,8 +345,7 @@ BOOL saveWithoutLabel;
 	NSError *error;
 	NSDictionary *jsonObject;
 	if ((jsonObject = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
-		[jsonObject[@"resultCount"] intValue] > 0 &&
-		[self.iTunesResult[@"collectionId"] intValue] != [(jsonObject[@"results"][0])[@"collectionId"] intValue] ) {
+		[jsonObject[@"resultCount"] intValue] > 0) {
 
 		self.iTunesResult = jsonObject[@"results"][0];
 
@@ -369,7 +401,5 @@ BOOL saveWithoutLabel;
 
 	return resizedImage;
 }
-
-
 
 @end

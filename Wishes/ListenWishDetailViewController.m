@@ -51,8 +51,9 @@ UIColor *previousTintColor;
 - (IBAction)buyButtonPressed:(id)sender
 {
 	MediaWish *wish = (MediaWish *)(self.wish);
+	
 	//TODO: Use affiliate link
-	NSMutableString *location = [NSMutableString stringWithString:wish.iTunesResult[@"collectionViewUrl"]];
+	NSMutableString *location = [NSMutableString stringWithString:wish.link];
 	[location replaceOccurrencesOfString:@"https"
 							  withString:@"itms"
 								 options:NSLiteralSearch
