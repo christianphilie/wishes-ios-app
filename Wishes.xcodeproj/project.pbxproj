@@ -16,6 +16,7 @@
 		AA3CEC0318C391FC004C8B8B /* WatchWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEC0218C391FC004C8B8B /* WatchWish.m */; };
 		AA3CEC0618C391FC004C8B8B /* ReadWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEC0518C391FC004C8B8B /* ReadWish.m */; };
 		AA3CEC0818C3AE7A004C8B8B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */; };
+		AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
 		AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860A18A7C33200F788D1 /* CoreGraphics.framework */; };
 		AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860C18A7C33200F788D1 /* UIKit.framework */; };
@@ -69,6 +70,8 @@
 		AA3CEC0418C391FC004C8B8B /* ReadWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReadWish.h; sourceTree = "<group>"; };
 		AA3CEC0518C391FC004C8B8B /* ReadWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReadWish.m; sourceTree = "<group>"; };
 		AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
+		AA55489318C54FB500939DE7 /* AddWatchWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddWatchWishViewController.h; sourceTree = "<group>"; };
+		AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddWatchWishViewController.m; sourceTree = "<group>"; };
 		AA89860518A7C33200F788D1 /* Wishes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wishes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA89860818A7C33200F788D1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		AA89860A18A7C33200F788D1 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -177,6 +180,8 @@
 				AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */,
 				AA248DF318BA9AB700543093 /* AddListenWishViewController.h */,
 				AA248DF418BA9AB700543093 /* AddListenWishViewController.m */,
+				AA55489318C54FB500939DE7 /* AddWatchWishViewController.h */,
+				AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */,
 			);
 			name = "Add & Edit Wish";
 			sourceTree = "<group>";
@@ -325,7 +330,7 @@
 		AA8985FD18A7C33100F788D1 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				CLASSPREFIX = DD;
+				CLASSPREFIX = "";
 				LastUpgradeCheck = 0510;
 				ORGANIZATIONNAME = "Christian Hoffmann";
 				TargetAttributes = {
@@ -391,6 +396,7 @@
 				AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */,
 				AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */,
 				AA89864618A7C34E00F788D1 /* AllWishesTableViewController.m in Sources */,
+				AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */,
 				AA3CEBFD18C391FC004C8B8B /* ListenWish.m in Sources */,
 				AA89861718A7C33200F788D1 /* main.m in Sources */,
 				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,

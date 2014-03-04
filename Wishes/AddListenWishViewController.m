@@ -1,5 +1,5 @@
 //
-//  DDAddListenWishViewController.m
+//  AddListenWishViewController.m
 //  Wishes
 //
 //  Created by Christian Hoffmann on 23.02.14.
@@ -13,13 +13,19 @@
 
 @end
 
-float imgWidth, imgHeight, imgPadding, imgPaddingBottom, JPEGRepresentationQuality;
-BOOL saveWithoutLabel = NO, buttonsViewShown = NO;
+@implementation AddListenWishViewController {
+
+#pragma mark - Helper variables
+
+float imgWidth, imgHeight, imgPaddingBottom, JPEGRepresentationQuality;
+BOOL saveWithoutLabel, buttonsViewShown;
+
 UIColor *placeholderColor;
+    
+}
 
-int numberOfSuggestions = 4; //TODO: display suggestions first for the user to choose from
 
-@implementation AddListenWishViewController
+#pragma mark - View functions
 
 - (void)viewDidLoad
 {
@@ -36,10 +42,12 @@ int numberOfSuggestions = 4; //TODO: display suggestions first for the user to c
 	}
 
 	imgWidth = imgHeight = 320.0;
-	imgPadding = (320 - imgWidth) / 2.0;
 	imgPaddingBottom = 25.0;
 
 	JPEGRepresentationQuality = 0.5; //TODO: find perfect value
+    
+    saveWithoutLabel = NO;
+    buttonsViewShown = NO;
 
 	self.quoteView.delegate = self;
 	self.label = @"";
@@ -81,7 +89,7 @@ int numberOfSuggestions = 4; //TODO: display suggestions first for the user to c
 - (IBAction)starPressed:(id)sender
 {
 	UIButton *starButton = (UIButton *)sender;
-	int starNumber = starButton.tag;
+	int starNumber = (int)starButton.tag;
 	UIView *superView = [sender superview];
 
 	for (int i = 1; i <= starNumber; i++) {
@@ -106,6 +114,7 @@ int numberOfSuggestions = 4; //TODO: display suggestions first for the user to c
 {
     if ([textView.text isEqualToString:@"Quote"]) {
 		placeholderColor = textView.textColor;
+        NSLog(@"placeholderColor: %@", placeholderColor);
 		textView.text = @"";
 		textView.textColor = [[appDelegate colors] objectForKey:self.category]; //optional
     }
@@ -126,7 +135,7 @@ int numberOfSuggestions = 4; //TODO: display suggestions first for the user to c
 	self.image = [self resizeImage:pickedImage];
 
 	// Create UIImageView (with tap gesture recognizer to display buttons) in tableHeader to display the image
-	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(imgPadding, -imgHeight, imgWidth, imgHeight)];
+	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(0, -imgHeight, imgWidth, imgHeight)];
 	imgView.image = self.image;
 	UITapGestureRecognizer *imgTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleButtonsView)];
     imgTapRecognizer.numberOfTapsRequired = 1;
@@ -137,13 +146,13 @@ int numberOfSuggestions = 4; //TODO: display suggestions first for the user to c
 
 	// Resize tableHeader
 	CGRect newFrame = self.tableView.tableHeaderView.frame;
-	newFrame.size.height = imgHeight + imgPadding * 2 + imgPaddingBottom;
+	newFrame.size.height = imgHeight + imgPaddingBottom;
 	self.tableView.tableHeaderView.frame = newFrame;
 
 	// Animate these changes
 	[UIView animateWithDuration:0.2 animations:^{
 		[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
-		[imgView setFrame:CGRectMake(imgPadding, imgPadding, imgWidth, imgHeight)];
+		[imgView setFrame:CGRectMake(0, 0, imgWidth, imgHeight)];
 	}];
 
 	// Scroll table to the top
@@ -335,7 +344,7 @@ int numberOfSuggestions = 4; //TODO: display suggestions first for the user to c
 - (void)setInfoFromiTunesAPI
 {
 	// Build search string
-	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&limit=%d", self.iTunesStoreCountry, self.label, self.mediaIdentifier, numberOfSuggestions];
+	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&limit=%d", self.iTunesStoreCountry, self.label, self.mediaIdentifier, 4];
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
 
 	// Load JSON data from iTunes API
