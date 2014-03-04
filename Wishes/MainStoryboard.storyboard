@@ -994,7 +994,7 @@
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
-                        <segue destination="GeM-cw-V7h" kind="relationship" relationship="rootViewController" id="GAT-4d-63s"/>
+                        <segue destination="Iqp-fh-4oO" kind="relationship" relationship="rootViewController" id="Oug-li-VsH"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="wvw-Zi-MxN" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -1390,9 +1390,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
+        <segue reference="rVh-8G-jUI"/>
         <segue reference="N4f-hf-JdW"/>
-        <segue reference="GAT-4d-63s"/>
-        <segue reference="1RE-qt-ykl"/>
-        <segue reference="hUc-D0-s5v"/>
+        <segue reference="udb-ka-3bE"/>
     </inferredMetricsTieBreakers>
 </document>
