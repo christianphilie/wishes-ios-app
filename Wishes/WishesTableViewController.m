@@ -1,22 +1,22 @@
 //
-//  DDWishlistViewController.m
+//  WishesTableViewController.m
 //  Wishes
 //
 //  Created by Christian Hoffmann on 08.02.14.
 //  Copyright (c) 2014 Dave Durden Development. All rights reserved.
 //
 
-#import "AllWishesTableViewController.h"
+#import "WishesTableViewController.h"
 
 #import "ListenWishDetailViewController.h"
 #import "SelectListViewController.h"
 #import "Wish.h"
 
-@interface AllWishesTableViewController ()
+@interface WishesTableViewController ()
 
 @end
 
-@implementation AllWishesTableViewController
+@implementation WishesTableViewController
 
 
 - (void)viewDidLoad
@@ -32,7 +32,7 @@
 	self.managedObjectContext = appDelegate.managedObjectContext;
 
 	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-	[button addTarget:self action:@selector(showMenuViewController) forControlEvents:UIControlEventTouchUpInside];
+	[button addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
 	[button setTitle:@"All Wishes  ▾" forState:UIControlStateNormal];
 	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
 	button.frame = CGRectMake(0, 0, 40, 40);
@@ -67,11 +67,15 @@
 	}
 }
 
-- (void)showMenuViewController
+- (void)showSelectListViewController
 {
-	SelectListViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"SelectListNavigationController"];
-	[menuViewController setModalPresentationStyle:UIModalPresentationFullScreen];
-	[self presentViewController:menuViewController animated:YES completion:nil];
+	UINavigationController *selectListNavigationController = [self.storyboard instantiateViewControllerWithIdentifier:@"SelectListNavigationController"];
+    SelectListViewController *selectListViewController = (SelectListViewController *)[selectListNavigationController topViewController];
+    
+    selectListViewController.overviewViewController = self;
+    
+	[selectListNavigationController setModalPresentationStyle:UIModalPresentationFullScreen];
+	[self presentViewController:selectListNavigationController animated:YES completion:nil];
 }
 
 #pragma mark - Table View data source

@@ -1,5 +1,5 @@
 //
-//  DDCollectionViewController.h
+//  WishesCollectionViewController.h
 //  Wishes
 //
 //  Created by Christian Hoffmann on 03.03.14.
@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "WishesOverviewViewController.h"
 
-@interface AllWishesCollectionViewController : UICollectionViewController <NSFetchedResultsControllerDelegate>
+@interface WishesCollectionViewController : UICollectionViewController <WishesOverviewViewController, NSFetchedResultsControllerDelegate>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;

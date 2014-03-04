@@ -1,5 +1,5 @@
 //
-//  DDWishlistViewController.h
+//  WishesTableViewController.h
 //  Wishes
 //
 //  Created by Christian Hoffmann on 08.02.14.
@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "WishesOverviewViewController.h"
 
-@interface AllWishesTableViewController : UITableViewController  <NSFetchedResultsControllerDelegate, UISearchDisplayDelegate, UISearchBarDelegate>
+@interface WishesTableViewController : UITableViewController  <WishesOverviewViewController, NSFetchedResultsControllerDelegate, UISearchDisplayDelegate, UISearchBarDelegate>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;

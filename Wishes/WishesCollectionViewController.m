@@ -1,22 +1,22 @@
 //
-//  DDCollectionViewController.m
+//  WishesCollectionViewController.m
 //  Wishes
 //
 //  Created by Christian Hoffmann on 03.03.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "AllWishesCollectionViewController.h"
+#import "WishesCollectionViewController.h"
 #import "WishCollectionViewCell.h"
 #import "ListenWishDetailViewController.h"
 #import "SelectListViewController.h"
 #import "Wish.h"
 
-@interface AllWishesCollectionViewController ()
+@interface WishesCollectionViewController ()
 
 @end
 
-@implementation AllWishesCollectionViewController
+@implementation WishesCollectionViewController
 
 NSMutableArray *_objectChanges, *_sectionChanges;
 
@@ -39,7 +39,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	_sectionChanges = [[NSMutableArray alloc] init];
 
 	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-	[button addTarget:self action:@selector(showMenuViewController) forControlEvents:UIControlEventTouchUpInside];
+	[button addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
 	[button setTitle:@"All Wishes  ▾" forState:UIControlStateNormal];
 	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
 	button.frame = CGRectMake(0, 0, 40, 40);
@@ -71,11 +71,15 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	}
 }
 
-- (void)showMenuViewController
+- (void)showSelectListViewController
 {
-	SelectListViewController *menuViewController = [self.storyboard instantiateViewControllerWithIdentifier:@"SelectListNavigationController"];
-	[menuViewController setModalPresentationStyle:UIModalPresentationFullScreen];
-	[self presentViewController:menuViewController animated:YES completion:nil];
+	UINavigationController *selectListNavigationController = [self.storyboard instantiateViewControllerWithIdentifier:@"SelectListNavigationController"];
+    SelectListViewController *selectListViewController = (SelectListViewController *)[selectListNavigationController topViewController];
+    
+    selectListViewController.overviewViewController = self;
+    
+	[selectListNavigationController setModalPresentationStyle:UIModalPresentationFullScreen];
+	[self presentViewController:selectListNavigationController animated:YES completion:nil];
 }
 
 

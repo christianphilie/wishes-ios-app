@@ -7,12 +7,13 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "WishesOverviewViewController.h"
 
 @interface SelectListViewController : UITableViewController
 
 - (IBAction)showSettings:(id)sender;
 - (IBAction)done:(id)sender;
 
-
+@property (assign, nonatomic) id <WishesOverviewViewController> overviewViewController;
 
 @end
