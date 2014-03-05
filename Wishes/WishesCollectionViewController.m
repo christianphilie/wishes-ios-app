@@ -18,7 +18,10 @@
 
 @implementation WishesCollectionViewController
 
+@synthesize currentListName;
+@synthesize managedObjectContext;
 NSMutableArray *_objectChanges, *_sectionChanges;
+
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -34,9 +37,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     [super viewDidLoad];
     // Do any additional setup after loading the view.
 
+	self.currentListName = @"Wish";
 	self.managedObjectContext = appDelegate.managedObjectContext;
 	_objectChanges = [[NSMutableArray alloc] init];
 	_sectionChanges = [[NSMutableArray alloc] init];
+	
 
 	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 	[button addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
@@ -121,7 +126,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:@"Wish" inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:self.currentListName inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
 
     // Set the batch size to a suitable number.
@@ -147,12 +152,14 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	    NSLog(@"Unresolved error %@, %@", error, [error userInfo]);
 	    abort();
 	}
-
+	
     return _fetchedResultsController;
 }
 
 - (void)performFetchForEntity:(NSString *)entityName
 {
+	NSLog(@"performFetchForEntity: %@", entityName);
+	
     NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
     [self.fetchedResultsController.fetchRequest setEntity:entity];
     
@@ -163,6 +170,8 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	    NSLog(@"Unresolved error %@, %@", error, [error userInfo]);
 	    abort();
 	}
+	
+	self.currentListName = entityName;
     
     [self.collectionView reloadData];
 }

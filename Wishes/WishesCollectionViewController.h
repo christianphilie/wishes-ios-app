@@ -9,9 +9,8 @@
 #import <UIKit/UIKit.h>
 #import "WishesOverviewViewController.h"
 
-@interface WishesCollectionViewController : UICollectionViewController <WishesOverviewViewController, NSFetchedResultsControllerDelegate>
+@interface WishesCollectionViewController : UICollectionViewController <WishesOverviewViewController>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
-@property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 
 @end

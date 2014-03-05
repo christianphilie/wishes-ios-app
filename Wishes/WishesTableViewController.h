@@ -9,9 +9,8 @@
 #import <UIKit/UIKit.h>
 #import "WishesOverviewViewController.h"
 
-@interface WishesTableViewController : UITableViewController  <WishesOverviewViewController, NSFetchedResultsControllerDelegate, UISearchDisplayDelegate, UISearchBarDelegate>
+@interface WishesTableViewController : UITableViewController  <WishesOverviewViewController, UISearchDisplayDelegate, UISearchBarDelegate>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
-@property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 
 @end

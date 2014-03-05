@@ -18,6 +18,9 @@
 
 @implementation WishesTableViewController
 
+@synthesize currentListName;
+@synthesize managedObjectContext;
+
 
 - (void)viewDidLoad
 {
@@ -29,6 +32,7 @@
     // Uncomment the following line to display an Edit button in the navigation bar for this view controller.
     // self.navigationItem.rightBarButtonItem = self.editButtonItem;
 	
+	self.currentListName = @"Wish";
 	self.managedObjectContext = appDelegate.managedObjectContext;
 
 	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
@@ -179,7 +183,7 @@
     
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:@"Wish" inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:self.currentListName inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
     
     // Set the batch size to a suitable number.
@@ -222,6 +226,8 @@
 	    abort();
 	}
     
+	self.currentListName = entityName;
+	
     [self.tableView reloadData];
 }
 

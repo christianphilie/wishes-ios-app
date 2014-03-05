@@ -7,12 +7,18 @@
 //
 
 #import "ChangeViewSegue.h"
+#import "WishesOverviewViewController.h"
 
 @implementation ChangeViewSegue
 
 - (void)perform
 {
-	[[[self sourceViewController] navigationController] setViewControllers:@[[self destinationViewController]] animated:NO];
+	NSString *currentListName = [self.sourceViewController currentListName];
+	
+	[[self.sourceViewController navigationController] setViewControllers:@[[self destinationViewController]] animated:NO];
+	[self.destinationViewController setManagedObjectContext:[self.sourceViewController managedObjectContext]];
+	
+	//TODO: [self.destinationViewController performFetchForEntity:currentListName];
 }
 
 @end

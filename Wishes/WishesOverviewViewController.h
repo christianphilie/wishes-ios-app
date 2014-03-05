@@ -8,8 +8,10 @@
 
 #import <Foundation/Foundation.h>
 
-@protocol WishesOverviewViewController <NSObject>
-//TODO: implement other protocols (delegates) here
+@protocol WishesOverviewViewController <NSObject, NSFetchedResultsControllerDelegate>
+
+@property (nonatomic, strong) NSString *currentListName;
+@property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 
 - (void)performFetchForEntity:(NSString *)entityName;
 
