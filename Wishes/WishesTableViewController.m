@@ -40,7 +40,7 @@
 	button.frame = CGRectMake(0, 0, 40, 40);
 	self.navigationItem.titleView = button;
 
-	self.tableView.contentOffset = CGPointMake(0, self.searchDisplayController.searchBar.frame.size.height);
+	self.tableView.contentOffset = CGPointMake(0, self.searchBar.frame.size.height);
 }
 
 - (void)didReceiveMemoryWarning
@@ -56,6 +56,7 @@
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
 	[self.tableView setEditing:NO animated:YES];
+	[self.searchBar resignFirstResponder];
 
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
@@ -211,22 +212,41 @@
     return _fetchedResultsController;
 }
 
-- (void)performFetchForEntity:(NSString *)entityName
+- (void)performFetch
 {
-    NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
-    [self.fetchedResultsController.fetchRequest setEntity:entity];
-    
-    NSError *error = nil;
+	NSError *error = nil;
 	if (![self.fetchedResultsController performFetch:&error]) {
 		// Replace this implementation with code to handle the error appropriately.
 		// abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
 	    NSLog(@"Unresolved error %@, %@", error, [error userInfo]);
 	    abort();
 	}
+	
+	[self.tableView reloadData];
+}
+
+- (void)performFetchForEntity:(NSString *)entityName
+{
+	// Set entity for Wish category
+    NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
+    [self.fetchedResultsController.fetchRequest setEntity:entity];
     
 	appDelegate.selectedMode = entityName;
 	
-    [self.tableView reloadData];
+    [self performFetch];
+}
+
+- (void)performFetchForSearch:(NSString *)searchString
+{
+	if (![searchString isEqualToString:@""]) {
+		// Set filter for search string
+		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@)", searchString];
+		[self.fetchedResultsController.fetchRequest setPredicate:predicate];
+	} else {
+		[self.fetchedResultsController.fetchRequest setPredicate:nil];
+	}
+    
+    [self performFetch];
 }
 
 - (void)controllerWillChangeContent:(NSFetchedResultsController *)controller
@@ -288,5 +308,35 @@
  [self.tableView reloadData];
  }
  */
+
+#pragma mark - Search bar
+
+- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar
+{
+	[searchBar setShowsCancelButton:YES animated:YES];
+}
+
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText
+{
+	[self performFetchForSearch:searchText];
+}
+
+- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar
+{
+	[searchBar resignFirstResponder];
+}
+
+- (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar
+{
+	searchBar.text = @"";
+	[self performFetchForSearch:@""];
+	[searchBar resignFirstResponder];
+}
+
+- (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar
+{
+	[searchBar setShowsCancelButton:NO animated:YES];
+}
+
 
 @end

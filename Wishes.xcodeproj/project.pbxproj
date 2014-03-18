@@ -169,7 +169,7 @@
 				AA89864318A7C34E00F788D1 /* WishesTableViewController.m */,
 				AA12606118C4D72C008F7F7F /* WishesCollectionViewController.h */,
 				AA12606218C4D72C008F7F7F /* WishesCollectionViewController.m */,
-				AAC3367618D8685A00C3214A /* Cells */,
+				AAC3367618D8685A00C3214A /* Layout */,
 			);
 			name = Overview;
 			sourceTree = "<group>";
@@ -274,7 +274,7 @@
 			name = "Detail View";
 			sourceTree = "<group>";
 		};
-		AAC3367618D8685A00C3214A /* Cells */ = {
+		AAC3367618D8685A00C3214A /* Layout */ = {
 			isa = PBXGroup;
 			children = (
 				AAC55B4A18C525E7009B0B0A /* WishCollectionViewCell.h */,
@@ -282,7 +282,7 @@
 				AAC3367318D8683F00C3214A /* WishCollectionViewHeader.h */,
 				AAC3367418D8683F00C3214A /* WishCollectionViewHeader.m */,
 			);
-			name = Cells;
+			name = Layout;
 			sourceTree = "<group>";
 		};
 		AAED01D618BE024000EF0495 /* List Select */ = {

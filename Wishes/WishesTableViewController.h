@@ -9,8 +9,10 @@
 #import <UIKit/UIKit.h>
 #import "WishesOverviewViewController.h"
 
-@interface WishesTableViewController : UITableViewController  <WishesOverviewViewController, UISearchDisplayDelegate, UISearchBarDelegate>
+@interface WishesTableViewController : UITableViewController  <WishesOverviewViewController, UISearchBarDelegate>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController; //TODO: move to super-class
+
+@property (weak, nonatomic) IBOutlet UISearchBar *searchBar;
 
 @end

@@ -934,12 +934,12 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                        <searchBar key="tableHeaderView" contentMode="redraw" placeholder="Search" id="94r-yq-OG9">
+                        <searchBar key="tableHeaderView" contentMode="redraw" searchBarStyle="minimal" placeholder="Search" id="xT2-Vw-JI9">
                             <rect key="frame" x="0.0" y="64" width="320" height="44"/>
                             <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                             <textInputTraits key="textInputTraits" autocorrectionType="no"/>
                             <connections>
-                                <outlet property="delegate" destination="Iqp-fh-4oO" id="vu0-u0-3VY"/>
+                                <outlet property="delegate" destination="Iqp-fh-4oO" id="Mc5-fK-opc"/>
                             </connections>
                         </searchBar>
                         <prototypes>
@@ -983,6 +983,7 @@
                     </navigationItem>
                     <simulatedNavigationBarMetrics key="simulatedTopBarMetrics" prompted="NO"/>
                     <connections>
+                        <outlet property="searchBar" destination="xT2-Vw-JI9" id="HG1-Ij-byg"/>
                         <outlet property="searchDisplayController" destination="RZe-z0-IZ2" id="SWb-yB-3Sv"/>
                     </connections>
                 </tableViewController>
@@ -990,7 +991,6 @@
                 <searchDisplayController id="RZe-z0-IZ2">
                     <connections>
                         <outlet property="delegate" destination="Iqp-fh-4oO" id="mpC-UN-4QC"/>
-                        <outlet property="searchBar" destination="94r-yq-OG9" id="Djr-Sc-SQd"/>
                         <outlet property="searchContentsController" destination="Iqp-fh-4oO" id="ZNt-na-7w2"/>
                         <outlet property="searchResultsDataSource" destination="Iqp-fh-4oO" id="6e1-6M-Ipj"/>
                         <outlet property="searchResultsDelegate" destination="Iqp-fh-4oO" id="62Z-fy-WRe"/>
@@ -1399,7 +1399,7 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="N4f-hf-JdW"/>
-        <segue reference="udb-ka-3bE"/>
-        <segue reference="rVh-8G-jUI"/>
+        <segue reference="1RE-qt-ykl"/>
+        <segue reference="hUc-D0-s5v"/>
     </inferredMetricsTieBreakers>
 </document>

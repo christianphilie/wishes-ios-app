@@ -19,7 +19,7 @@
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
-@property (strong, nonatomic) NSString *selectedMode;
+@property (strong, nonatomic) NSString *selectedMode; //TODO: rename to selectedCategory
 @property (readonly, strong, nonatomic) NSDictionary *colors;
 
 extern AppDelegate * appDelegate;
