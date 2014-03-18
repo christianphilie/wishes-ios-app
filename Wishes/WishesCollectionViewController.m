@@ -8,6 +8,7 @@
 
 #import "WishesCollectionViewController.h"
 #import "WishCollectionViewCell.h"
+#import "WishCollectionViewHeader.h"
 #import "ListenWishDetailViewController.h"
 #import "SelectListViewController.h"
 #import "Wish.h"
@@ -99,7 +100,18 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	// Return the number of rows in the section.
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][section];
 	return [sectionInfo numberOfObjects];
-	//	return [sectionInfo numbderOfObjects] + 1;
+	//	return [sectionInfo numberOfObjects] + 1;
+}
+
+- (UICollectionReusableView *)collectionView:(UICollectionView *)collectionView viewForSupplementaryElementOfKind:(NSString *)kind atIndexPath:(NSIndexPath *)indexPath
+{
+	WishCollectionViewHeader *headerCell = (WishCollectionViewHeader *)[collectionView dequeueReusableSupplementaryViewOfKind:UICollectionElementKindSectionHeader withReuseIdentifier:@"WishCollectionViewHeader" forIndexPath:indexPath];
+	
+	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][indexPath.section];
+	headerCell.label.text = sectionInfo.name;
+	headerCell.label.textColor = appDelegate.colors[sectionInfo.name];
+	
+	return headerCell;
 }
 
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
@@ -155,8 +167,6 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 - (void)performFetchForEntity:(NSString *)entityName
 {
-	NSLog(@"performFetchForEntity: %@", entityName);
-	
     NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
     [self.fetchedResultsController.fetchRequest setEntity:entity];
     

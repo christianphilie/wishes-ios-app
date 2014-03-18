@@ -107,7 +107,7 @@
     // Text Color
     UITableViewHeaderFooterView *header = (UITableViewHeaderFooterView *)view;
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][section];
-    [header.textLabel setTextColor:[[appDelegate colors] objectForKey:[sectionInfo name]]];
+    header.textLabel.textColor = appDelegate.colors[sectionInfo.name];
 
     // Background color
     // header.contentView.backgroundColor = ...;

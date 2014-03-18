@@ -12,12 +12,9 @@
 @implementation ChangeViewSegue
 
 - (void)perform
-{
-	
+{	
 	[[self.sourceViewController navigationController] setViewControllers:@[[self destinationViewController]] animated:NO];
 	[self.destinationViewController setManagedObjectContext:[self.sourceViewController managedObjectContext]];
-	
-	//TODO: [self.destinationViewController performFetchForEntity:currentListName];
 }
 
 @end
