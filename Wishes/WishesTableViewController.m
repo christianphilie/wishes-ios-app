@@ -33,14 +33,26 @@
 	
 	self.managedObjectContext = appDelegate.managedObjectContext;
 
+	// Add title button
 	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 	[button addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
-	[button setTitle:@"All Wishes  ▾" forState:UIControlStateNormal];
+	[button setTitle:@"All  ▾" forState:UIControlStateNormal];
 	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
 	button.frame = CGRectMake(0, 0, 40, 40);
 	self.navigationItem.titleView = button;
-
-	self.tableView.contentOffset = CGPointMake(0, self.searchBar.frame.size.height);
+	
+	// Prepare search bar
+	self.searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(self.view.frame), 44)];
+	self.searchBar.autocorrectionType = UITextAutocorrectionTypeNo;
+	self.searchBar.delegate = self;
+	
+	// Add search button to navigaton bar
+	UIBarButtonItem *searchButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemSearch target:self
+																				  action:@selector(showSearch)];
+	[self.navigationItem setLeftBarButtonItems:@[self.navigationItem.leftBarButtonItem, searchButton]];
+	self.titleView = self.navigationItem.titleView;
+	self.leftBarButtonItems = self.navigationItem.leftBarButtonItems;
+	self.rightBarButtonItems = self.navigationItem.rightBarButtonItems;
 }
 
 - (void)didReceiveMemoryWarning
@@ -182,7 +194,7 @@
     
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedMode inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedCategory inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
     
     // Set the batch size to a suitable number.
@@ -231,7 +243,7 @@
     NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
     [self.fetchedResultsController.fetchRequest setEntity:entity];
     
-	appDelegate.selectedMode = entityName;
+	appDelegate.selectedCategory = entityName;
 	
     [self performFetch];
 }
@@ -311,6 +323,43 @@
 
 #pragma mark - Search bar
 
+- (void)showSearch
+{
+	[UIView animateWithDuration:0.2 animations:^{
+		self.navigationItem.titleView.alpha = 0.0;
+		[self.navigationItem setLeftBarButtonItems:nil animated:YES];
+		[self.navigationItem setRightBarButtonItems:nil animated:YES];
+		
+	} completion:^(BOOL finished) {
+		[self.navigationItem setTitleView: self.searchBar];
+		self.navigationItem.titleView.alpha = 0.0;
+		
+		[UIView animateWithDuration:0.2 animations:^{
+			self.navigationItem.titleView.alpha = 1.0;
+		}];
+		[self.searchBar becomeFirstResponder];
+	}];
+}
+
+- (void)hideSearch
+{
+	[self.searchBar resignFirstResponder];
+	
+	[UIView animateWithDuration:0.2 animations:^{
+		self.navigationItem.titleView.alpha = 0.0;
+		
+	} completion:^(BOOL finished) {
+		[self.navigationItem setTitleView: self.titleView];
+		self.navigationItem.titleView.alpha = 0.0;
+		
+		[UIView animateWithDuration:0.2 animations:^{
+			self.navigationItem.titleView.alpha = 1.0;
+		}];
+		[self.navigationItem setLeftBarButtonItems:self.leftBarButtonItems animated:YES];
+		[self.navigationItem setRightBarButtonItems:self.rightBarButtonItems animated:YES];
+	}];
+}
+
 - (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar
 {
 	[searchBar setShowsCancelButton:YES animated:YES];
@@ -323,15 +372,14 @@
 
 - (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar
 {
-	[searchBar resignFirstResponder];
+	[self.searchBar resignFirstResponder];
 }
 
 - (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar
 {
 	searchBar.text = @"";
 	[self performFetchForSearch:@""];
-	[searchBar setShowsCancelButton:NO animated:YES];
-	[searchBar resignFirstResponder];
+	[self hideSearch];
 }
 
 @end

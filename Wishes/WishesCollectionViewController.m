@@ -22,7 +22,6 @@
 @synthesize managedObjectContext;
 NSMutableArray *_objectChanges, *_sectionChanges;
 
-
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
@@ -41,13 +40,27 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	_objectChanges = [[NSMutableArray alloc] init];
 	_sectionChanges = [[NSMutableArray alloc] init];
 
+	
+	// Add title button
 	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 	[button addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
-	[button setTitle:@"All Wishes  ▾" forState:UIControlStateNormal];
+	[button setTitle:@"All  ▾" forState:UIControlStateNormal];
 	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
 	button.frame = CGRectMake(0, 0, 40, 40);
 	self.navigationItem.titleView = button;
-
+	
+	// Prepare search bar
+	self.searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(self.view.frame), 44)];
+	self.searchBar.autocorrectionType = UITextAutocorrectionTypeNo;
+	self.searchBar.delegate = self;
+	
+	// Add search button to navigaton bar
+	UIBarButtonItem *searchButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemSearch target:self
+	 action:@selector(showSearch)];
+	[self.navigationItem setLeftBarButtonItems:@[self.navigationItem.leftBarButtonItem, searchButton]];
+	self.titleView = self.navigationItem.titleView;
+	self.leftBarButtonItems = self.navigationItem.leftBarButtonItems;
+	self.rightBarButtonItems = self.navigationItem.rightBarButtonItems;
 }
 
 - (void)didReceiveMemoryWarning
@@ -110,7 +123,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][indexPath.section];
 	headerCell.label.text = sectionInfo.name;
 	headerCell.label.textColor = appDelegate.colors[sectionInfo.name];
-	
+		
 	return headerCell;
 }
 
@@ -135,7 +148,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedMode inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedCategory inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
 
     // Set the batch size to a suitable number.
@@ -165,12 +178,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     return _fetchedResultsController;
 }
 
-- (void)performFetchForEntity:(NSString *)entityName
+
+//TODO: move to super-class
+- (void)performFetch
 {
-    NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
-    [self.fetchedResultsController.fetchRequest setEntity:entity];
-    
-    NSError *error = nil;
+	NSError *error = nil;
 	if (![self.fetchedResultsController performFetch:&error]) {
 		// Replace this implementation with code to handle the error appropriately.
 		// abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
@@ -178,9 +190,30 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	    abort();
 	}
 	
-	appDelegate.selectedMode = entityName;
+	[self.collectionView reloadData];
+}
+
+- (void)performFetchForEntity:(NSString *)entityName
+{
+    NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
+    [self.fetchedResultsController.fetchRequest setEntity:entity];
+	
+	appDelegate.selectedCategory = entityName;
     
-    [self.collectionView reloadData];
+    [self performFetch];
+}
+
+- (void)performFetchForSearch:(NSString *)searchString
+{
+	if (![searchString isEqualToString:@""]) {
+		// Set filter for search string
+		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@)", searchString];
+		[self.fetchedResultsController.fetchRequest setPredicate:predicate];
+	} else {
+		[self.fetchedResultsController.fetchRequest setPredicate:nil];
+	}
+    
+    [self performFetch];
 }
 
 - (void)controller:(NSFetchedResultsController *)controller didChangeSection:(id <NSFetchedResultsSectionInfo>)sectionInfo atIndex:(NSUInteger)sectionIndex forChangeType:(NSFetchedResultsChangeType)type
@@ -279,6 +312,68 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
     [_sectionChanges removeAllObjects];
     [_objectChanges removeAllObjects];
+}
+
+//TODO: move to super-class
+#pragma mark - Search bar
+
+- (void)showSearch
+{
+	[UIView animateWithDuration:0.2 animations:^{
+		self.navigationItem.titleView.alpha = 0.0;
+		[self.navigationItem setLeftBarButtonItems:nil animated:YES];
+		[self.navigationItem setRightBarButtonItems:nil animated:YES];
+		
+	} completion:^(BOOL finished) {
+		[self.navigationItem setTitleView: self.searchBar];
+		self.navigationItem.titleView.alpha = 0.0;
+		
+		[UIView animateWithDuration:0.2 animations:^{
+			self.navigationItem.titleView.alpha = 1.0;
+		}];
+		[self.searchBar becomeFirstResponder];
+	}];
+}
+
+- (void)hideSearch
+{
+	[self.searchBar resignFirstResponder];
+	
+	[UIView animateWithDuration:0.2 animations:^{
+		self.navigationItem.titleView.alpha = 0.0;
+		
+	} completion:^(BOOL finished) {
+		[self.navigationItem setTitleView: self.titleView];
+		self.navigationItem.titleView.alpha = 0.0;
+		
+		[UIView animateWithDuration:0.2 animations:^{
+			self.navigationItem.titleView.alpha = 1.0;
+		}];
+		[self.navigationItem setLeftBarButtonItems:self.leftBarButtonItems animated:YES];
+		[self.navigationItem setRightBarButtonItems:self.rightBarButtonItems animated:YES];
+	}];
+}
+
+- (void)searchBarTextDidBeginEditing:(UISearchBar *)searchBar
+{
+	[searchBar setShowsCancelButton:YES animated:YES];
+}
+
+- (void)searchBar:(UISearchBar *)searchBar textDidChange:(NSString *)searchText
+{
+	[self performFetchForSearch:searchText];
+}
+
+- (void)searchBarSearchButtonClicked:(UISearchBar *)searchBar
+{
+	[self.searchBar resignFirstResponder];
+}
+
+- (void)searchBarCancelButtonClicked:(UISearchBar *)searchBar
+{
+	searchBar.text = @"";
+	[self performFetchForSearch:@""];
+	[self hideSearch];
 }
 
 @end

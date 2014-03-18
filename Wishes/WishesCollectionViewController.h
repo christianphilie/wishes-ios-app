@@ -9,8 +9,13 @@
 #import <UIKit/UIKit.h>
 #import "WishesOverviewViewController.h"
 
-@interface WishesCollectionViewController : UICollectionViewController <WishesOverviewViewController>
+@interface WishesCollectionViewController : UICollectionViewController <WishesOverviewViewController, UISearchBarDelegate>
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController; //TODO: move to super-class
+
+@property (strong, nonatomic) UISearchBar *searchBar;
+
+@property (strong, nonatomic) NSArray *leftBarButtonItems, *rightBarButtonItems;
+@property (strong, nonatomic) UIView *titleView;
 
 @end
