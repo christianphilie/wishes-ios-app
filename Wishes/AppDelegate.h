@@ -19,8 +19,29 @@
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
-@property (strong, nonatomic) NSString *selectedList;
-@property (readonly, strong, nonatomic) NSDictionary *colors;
+
+typedef NS_ENUM(NSInteger, WishCategory) { //TODO: create multidimensional dictionary with entity, title & color instead
+    All = 0,
+	Biggest = 1,
+    Achieve = 2,
+	Do = 3,
+	Eat = 4,
+	Learn = 5,
+	Listen = 6,
+	Purchase = 7,
+	Read = 8,
+	Travel = 9,
+	Watch = 10
+};
+
+- (void)setCategory:(WishCategory)category;
+
+@property (strong, nonatomic) NSString *selectedCategory;
+@property (strong, nonatomic) NSString *selectedCategoryTitle;
+@property (strong, nonatomic) NSString *selectedCategoryEntity;
+
+@property (strong, nonatomic) NSDictionary *colors;
+- (UIColor *)colorForCategory:(WishCategory)category;
 
 extern AppDelegate * appDelegate;
 

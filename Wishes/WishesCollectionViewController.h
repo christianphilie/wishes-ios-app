@@ -11,7 +11,7 @@
 
 @interface WishesCollectionViewController : UICollectionViewController <WishesOverviewViewController, UISearchBarDelegate>
 
-@property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController; //TODO: move to super-class
+@property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 
 @property (strong, nonatomic) UIButton *titleButton;
 @property (strong, nonatomic) UISearchBar *searchBar;

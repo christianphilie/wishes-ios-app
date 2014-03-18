@@ -34,10 +34,10 @@
         case 0:
             switch (indexPath.row) {
                 case 0:
-                    [self switchList:@"Wishes"]; //TODO: change performFetchForEntity for this case
+                    [self switchList:All];
                     break;
                 case 1:
-                    [self switchList:@"Biggest"]; //TODO: change performFetchForEntity for this case
+                    [self switchList:Biggest];
                     
                 default:
                     break;
@@ -47,31 +47,31 @@
         case 1:
             switch (indexPath.row) { //TODO: just use table view cell's title
                 case 0:
-                    [self switchList:@"Achieve"];
+                    [self switchList:Achieve];
                     break;
                 case 1:
-                    [self switchList:@"Do"];
+                    [self switchList:Do];
                     break;
                 case 2:
-                    [self switchList:@"Eat"];
+                    [self switchList:Eat];
                     break;
                 case 3:
-                    [self switchList:@"Learn"];
+                    [self switchList:Learn];
                     break;
                 case 4:
-                    [self switchList:@"Listen"];
+                    [self switchList:Listen];
                     break;
                 case 5:
-                    [self switchList:@"Purchase"];
+                    [self switchList:Purchase];
                     break;
                 case 6:
-                    [self switchList:@"Read"];
+                    [self switchList:Read];
                     break;
                 case 7:
-                    [self switchList:@"Travel"];
+                    [self switchList:Travel];
                     break;
                 case 8:
-                    [self switchList:@"Watch"];
+                    [self switchList:Watch];
                     break;
                     
                 default:
@@ -83,10 +83,9 @@
     }
 }
 
-
-- (void)switchList:(NSString *)listName
+- (void)switchList:(WishCategory)category
 {
-    [self.overviewViewController switchList:listName];
+	[self.overviewViewController switchList:category];
     [self dismissViewControllerAnimated:YES completion:nil];
 }
 

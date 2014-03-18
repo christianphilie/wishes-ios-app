@@ -26,8 +26,20 @@ UIStoryboard * mainStoryboard = nil;
 	// Set shortcut accessor for this AppDelegate
 	appDelegate = self;
 
-	[self initColors];
-	self.selectedList = @"Wish";
+	[self setCategory:All];
+	
+	_colors = @{ 
+				@"Default" : [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0],
+				@"Achieve" : [UIColor colorWithRed:1 green:0.831 blue:0.153 alpha:1.0],
+				@"Do" : [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0],
+				@"Eat" : [UIColor colorWithRed:0.557 green:0.302 blue:0.91 alpha:1.0],
+				@"Learn" : [UIColor colorWithRed:0.855 green:0.282 blue:0.855 alpha:1.0],
+				@"Listen" : [UIColor colorWithRed:1.0 green:0.259 blue:0.322 alpha:1.0],
+				@"Purchase" : [UIColor colorWithRed:0.337 green:0.859 blue:0.882 alpha:1.0],
+				@"Read" : [UIColor colorWithRed:1 green:0.478 blue:0.114 alpha:1.0],
+				@"Travel" : [UIColor colorWithRed:0.278 green:0.906 blue:0.263 alpha:1.0],
+				@"Watch" : [UIColor colorWithRed:0.11 green:0.62 blue:0.969 alpha:1.0]
+				};
 
 	//TODO: Set iTunes Store Country on first launch
 	// NSString *localeIdentifier = [[NSLocale currentLocale] localeIdentifier];
@@ -68,23 +80,90 @@ UIStoryboard * mainStoryboard = nil;
 }
 
 
-#pragma mark - Helper functions
+#pragma mark - Category functions
 
-- (void)initColors
+- (void)setCategory:(WishCategory)category
 {
-	_colors = @{
-					@"Default" : [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0],
-					@"Achieve" : [UIColor colorWithRed:1 green:0.831 blue:0.153 alpha:1.0],
-					@"Do" : [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0],
-					@"Eat" : [UIColor colorWithRed:0.557 green:0.302 blue:0.91 alpha:1.0],
-					@"Learn" : [UIColor colorWithRed:0.855 green:0.282 blue:0.855 alpha:1.0],
-					@"Listen" : [UIColor colorWithRed:1.0 green:0.259 blue:0.322 alpha:1.0],
-					@"Purchase" : [UIColor colorWithRed:0.337 green:0.859 blue:0.882 alpha:1.0],
-					@"Read" : [UIColor colorWithRed:1 green:0.478 blue:0.114 alpha:1.0],
-					@"Travel" : [UIColor colorWithRed:0.278 green:0.906 blue:0.263 alpha:1.0],
-					@"Watch" : [UIColor colorWithRed:0.11 green:0.62 blue:0.969 alpha:1.0]
-	};
+	switch (category) {
+		case All:
+			self.selectedCategory = @"All";
+			self.selectedCategoryEntity = @"Wish";
+			self.selectedCategoryTitle = @"Wishes";
+			break;
+		case Biggest:
+			self.selectedCategory = self.selectedCategoryEntity = self.selectedCategoryTitle = @"Biggest";
+			break;
+		case Achieve:
+			self.selectedCategory = self.selectedCategoryTitle = @"Achieve";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Do:
+			self.selectedCategory = self.selectedCategoryTitle = @"Do";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Eat:
+			self.selectedCategory = self.selectedCategoryTitle = @"Eat";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Learn:
+			self.selectedCategory = self.selectedCategoryTitle = @"Learn";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Listen:
+			self.selectedCategory = self.selectedCategoryTitle = @"Listen";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Purchase:
+			self.selectedCategory = self.selectedCategoryTitle = @"Purchase";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Read:
+			self.selectedCategory = self.selectedCategoryTitle = @"Read";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Travel:
+			self.selectedCategory = self.selectedCategoryTitle = @"Travel";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		case Watch:
+			self.selectedCategory = self.selectedCategoryTitle = @"Watch";
+			self.selectedCategoryEntity = [NSString stringWithFormat:@"%@Wish", self.selectedCategory];
+			break;
+		default:
+			break;
+	}
 }
+
+- (UIColor *)colorForCategory:(WishCategory)category
+{
+	switch (category) {
+		case All:
+			return self.colors[@"Default"];
+		case Biggest:
+			return self.colors[@"Default"];
+		case Achieve:
+			return self.colors[@"Achieve"];
+		case Do:
+			return self.colors[@"Do"];
+		case Eat:
+			return self.colors[@"Eat"];
+		case Learn:
+			return self.colors[@"Learn"];
+		case Listen:
+			return self.colors[@"Listen"];
+		case Purchase:
+			return self.colors[@"Purchase"];
+		case Read:
+			return self.colors[@"Read"];
+		case Travel:
+			return self.colors[@"Travel"];
+		case Watch:
+			return self.colors[@"Watch"];
+		default:
+			return self.colors[@"Default"];
+	}
+}
+
 
 
 #pragma mark - Core Data stack

@@ -12,6 +12,6 @@
 
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
 
-- (void)switchList:(NSString *)listName;
+- (void)switchList:(WishCategory)category;
 
 @end

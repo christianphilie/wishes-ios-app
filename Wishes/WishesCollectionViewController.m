@@ -44,9 +44,9 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	// Add title button
 	self.titleButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 	[self.titleButton addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
-	[self.titleButton setTitle:@"Wishes  ▾" forState:UIControlStateNormal];
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.selectedCategoryTitle] forState:UIControlStateNormal];
 	self.titleButton.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
-	self.titleButton.frame = CGRectMake(0, 0, 40, 40);
+	self.titleButton.frame = CGRectMake(0, 0, 120, 40);
 	self.navigationItem.titleView = self.titleButton;
 	
 	// Prepare search bar
@@ -70,12 +70,13 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 }
 
 
-- (void)switchList:(NSString *)listName
+- (void)switchList:(WishCategory)category
 {
-	NSString *entityName = ([listName isEqualToString:@"Wishes"]) ? @"Wish" : [NSString stringWithFormat:@"%@Wish", listName];
-	[self performFetchForEntity:entityName];
+	[appDelegate setCategory:category];
 	
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", listName] forState:UIControlStateNormal];
+	[self performFetchForEntity:appDelegate.selectedCategoryEntity];
+	
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.selectedCategoryTitle] forState:UIControlStateNormal];
 }
 
 
@@ -157,7 +158,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedList inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedCategoryEntity inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
 
     // Set the batch size to a suitable number.
@@ -188,7 +189,6 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 }
 
 
-//TODO: move to super-class
 - (void)performFetch
 {
 	NSError *error = nil;
@@ -206,8 +206,6 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 {
     NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
     [self.fetchedResultsController.fetchRequest setEntity:entity];
-	
-	appDelegate.selectedList = entityName;
     
     [self performFetch];
 }
@@ -323,7 +321,6 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     [_objectChanges removeAllObjects];
 }
 
-//TODO: move to super-class
 #pragma mark - Search bar
 
 - (void)showSearch
