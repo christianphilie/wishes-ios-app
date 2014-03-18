@@ -11,6 +11,7 @@
 @protocol WishesOverviewViewController <NSObject, NSFetchedResultsControllerDelegate>
 
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
-- (void)performFetchForEntity:(NSString *)entityName;
+
+- (void)switchList:(NSString *)listName;
 
 @end

@@ -34,12 +34,12 @@
 	self.managedObjectContext = appDelegate.managedObjectContext;
 
 	// Add title button
-	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
-	[button addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
-	[button setTitle:@"All  ▾" forState:UIControlStateNormal];
-	button.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
-	button.frame = CGRectMake(0, 0, 40, 40);
-	self.navigationItem.titleView = button;
+	self.titleButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
+	[self.titleButton addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
+	[self.titleButton setTitle:@"Wishes  ▾" forState:UIControlStateNormal];
+	self.titleButton.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
+	self.titleButton.frame = CGRectMake(0, 0, 40, 40);
+	self.navigationItem.titleView = self.titleButton;
 	
 	// Prepare search bar
 	self.searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(self.view.frame), 44)];
@@ -59,6 +59,15 @@
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+
+- (void)switchList:(NSString *)listName
+{
+	NSString *entityName = ([listName isEqualToString:@"Wishes"]) ? @"Wish" : [NSString stringWithFormat:@"%@Wish", listName];
+	[self performFetchForEntity:entityName];
+	
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", listName] forState:UIControlStateNormal];
 }
 
 
@@ -194,7 +203,7 @@
     
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedCategory inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedList inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
     
     // Set the batch size to a suitable number.
@@ -243,7 +252,7 @@
     NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
     [self.fetchedResultsController.fetchRequest setEntity:entity];
     
-	appDelegate.selectedCategory = entityName;
+	appDelegate.selectedList = entityName;
 	
     [self performFetch];
 }

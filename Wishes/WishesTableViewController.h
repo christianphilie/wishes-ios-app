@@ -13,6 +13,7 @@
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController; //TODO: move to super-class
 
+@property (strong, nonatomic) UIButton *titleButton;
 @property (strong, nonatomic) UISearchBar *searchBar;
 
 @property (strong, nonatomic) NSArray *leftBarButtonItems, *rightBarButtonItems;

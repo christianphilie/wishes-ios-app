@@ -910,6 +910,7 @@
                     </collectionView>
                     <navigationItem key="navigationItem" title="All Wishes" id="ujn-Uz-uJh">
                         <barButtonItem key="leftBarButtonItem" image="BarButtonIconList" id="p01-nt-rX5">
+                            <inset key="imageInsets" minX="0.0" minY="0.0" maxX="-12" maxY="0.0"/>
                             <connections>
                                 <segue destination="Iqp-fh-4oO" kind="custom" identifier="toList" customClass="ChangeViewSegue" id="N4f-hf-JdW"/>
                             </connections>
@@ -963,6 +964,7 @@
                     </tableView>
                     <navigationItem key="navigationItem" title="All Wishes" id="GuN-QY-lHd">
                         <barButtonItem key="leftBarButtonItem" image="BarButtonIconGrid" id="hmJ-ut-eaO">
+                            <inset key="imageInsets" minX="0.0" minY="0.0" maxX="-10" maxY="0.0"/>
                             <connections>
                                 <segue destination="GeM-cw-V7h" kind="custom" identifier="toGrid" customClass="ChangeViewSegue" id="rLS-eh-4f2"/>
                             </connections>
@@ -1046,7 +1048,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="All" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="BlC-Ct-woD">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="All Wishes" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="BlC-Ct-woD">
                                                     <rect key="frame" x="57" y="0.0" width="248" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="18"/>
@@ -1389,8 +1391,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="hUc-D0-s5v"/>
+        <segue reference="udb-ka-3bE"/>
         <segue reference="N4f-hf-JdW"/>
-        <segue reference="1RE-qt-ykl"/>
+        <segue reference="rVh-8G-jUI"/>
     </inferredMetricsTieBreakers>
 </document>
