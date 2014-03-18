@@ -11,6 +11,6 @@
 
 @interface WishesCollectionViewController : UICollectionViewController <WishesOverviewViewController>
 
-@property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
+@property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController; //TODO: move to super-class
 
 @end

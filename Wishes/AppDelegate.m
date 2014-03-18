@@ -27,6 +27,7 @@ UIStoryboard * mainStoryboard = nil;
 	appDelegate = self;
 
 	[self initColors];
+	self.selectedMode = @"Wish";
 
 	//TODO: Set iTunes Store Country on first launch
 	// NSString *localeIdentifier = [[NSLocale currentLocale] localeIdentifier];

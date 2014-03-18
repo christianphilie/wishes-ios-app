@@ -18,7 +18,6 @@
 
 @implementation WishesCollectionViewController
 
-@synthesize currentListName;
 @synthesize managedObjectContext;
 NSMutableArray *_objectChanges, *_sectionChanges;
 
@@ -37,11 +36,9 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     [super viewDidLoad];
     // Do any additional setup after loading the view.
 
-	self.currentListName = @"Wish";
 	self.managedObjectContext = appDelegate.managedObjectContext;
 	_objectChanges = [[NSMutableArray alloc] init];
 	_sectionChanges = [[NSMutableArray alloc] init];
-	
 
 	UIButton *button = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 	[button addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
@@ -126,7 +123,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:self.currentListName inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedMode inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
 
     // Set the batch size to a suitable number.
@@ -171,7 +168,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	    abort();
 	}
 	
-	self.currentListName = entityName;
+	appDelegate.selectedMode = entityName;
     
     [self.collectionView reloadData];
 }

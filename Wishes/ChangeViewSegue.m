@@ -13,7 +13,6 @@
 
 - (void)perform
 {
-	NSString *currentListName = [self.sourceViewController currentListName];
 	
 	[[self.sourceViewController navigationController] setViewControllers:@[[self destinationViewController]] animated:NO];
 	[self.destinationViewController setManagedObjectContext:[self.sourceViewController managedObjectContext]];

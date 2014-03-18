@@ -10,9 +10,7 @@
 
 @protocol WishesOverviewViewController <NSObject, NSFetchedResultsControllerDelegate>
 
-@property (nonatomic, strong) NSString *currentListName;
 @property (strong, nonatomic) NSManagedObjectContext *managedObjectContext;
-
 - (void)performFetchForEntity:(NSString *)entityName;
 
 @end

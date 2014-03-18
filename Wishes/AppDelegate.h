@@ -19,6 +19,7 @@
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
+@property (strong, nonatomic) NSString *selectedMode;
 @property (readonly, strong, nonatomic) NSDictionary *colors;
 
 extern AppDelegate * appDelegate;
