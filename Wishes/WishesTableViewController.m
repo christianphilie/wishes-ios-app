@@ -330,13 +330,8 @@
 {
 	searchBar.text = @"";
 	[self performFetchForSearch:@""];
+	[searchBar setShowsCancelButton:NO animated:YES];
 	[searchBar resignFirstResponder];
 }
-
-- (void)searchBarTextDidEndEditing:(UISearchBar *)searchBar
-{
-	[searchBar setShowsCancelButton:NO animated:YES];
-}
-
 
 @end
