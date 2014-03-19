@@ -22,7 +22,7 @@
     [super viewDidLoad];
     
     self.category = @"Watch";
-	self.mediaIdentifier = @"movie";
+	self.iTunesMediaIdentifier = @"movie";
 	allowImageEditing = NO;
 }
 

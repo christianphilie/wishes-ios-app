@@ -290,7 +290,7 @@
 - (void)setInfoFromiTunesAPI
 {
 	// Build search string
-	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&limit=%d", self.iTunesStoreCountry, self.label, self.mediaIdentifier, 4];
+	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&limit=%d", self.iTunesStoreCountry, self.label, self.iTunesMediaIdentifier, 4];
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
 	
 	// Load JSON data from iTunes API

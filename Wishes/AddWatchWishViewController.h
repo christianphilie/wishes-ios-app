@@ -6,7 +6,6 @@
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import <UIKit/UIKit.h>
 #import "AddMediaWishViewController.h"
 #import "WatchWish.h"
 

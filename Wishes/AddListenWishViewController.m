@@ -22,7 +22,7 @@
     [super viewDidLoad];
 
 	self.category = @"Listen";
-	self.mediaIdentifier = @"music";
+	self.iTunesMediaIdentifier = @"music";
 	allowImageEditing = YES;
 }
 
