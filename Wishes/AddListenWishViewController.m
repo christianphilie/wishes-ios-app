@@ -116,7 +116,7 @@ UIColor *placeholderColor;
 		placeholderColor = textView.textColor;
         NSLog(@"placeholderColor: %@", placeholderColor);
 		textView.text = @"";
-		textView.textColor = [[appDelegate colors] objectForKey:self.category]; //optional
+		textView.textColor = appDelegate.categories[self.wish.category][@"color"]; //optional
     }
     [textView becomeFirstResponder];
 }
@@ -258,10 +258,10 @@ UIColor *placeholderColor;
     [actionSheet.subviews enumerateObjectsUsingBlock:^(UIView *subview, NSUInteger idx, BOOL *stop) {
         if ([subview isKindOfClass:[UIButton class]]) {
             UIButton *button = (UIButton *)subview;
-			[button setTitleColor:[[appDelegate colors] objectForKey:self.category] forState:UIControlStateNormal]; //TODO: make dynamic
+			[button setTitleColor:appDelegate.categories[self.wish.category][@"color"] forState:UIControlStateNormal]; //TODO: make dynamic
             NSString *buttonText = button.titleLabel.text;
             if ([buttonText isEqualToString:NSLocalizedString(@"Cancel", nil)]) {
-                [button setTitleColor:[[appDelegate colors] objectForKey:@"Default"] forState:UIControlStateNormal];
+                [button setTitleColor:appDelegate.categories[self.wish.category][@"color"] forState:UIControlStateNormal];
             }
         }
     }];

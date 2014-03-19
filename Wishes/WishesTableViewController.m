@@ -36,7 +36,7 @@
 	// Add title button
 	self.titleButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 	[self.titleButton addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.selectedCategoryTitle] forState:UIControlStateNormal];
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.categories[appDelegate.currentCategory][@"title"]] forState:UIControlStateNormal];
 	self.titleButton.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
 	self.titleButton.frame = CGRectMake(0, 0, 120, 40);
 	self.navigationItem.titleView = self.titleButton;
@@ -62,13 +62,13 @@
 }
 
 
-- (void)switchList:(WishCategory)category
+- (void)switchList:(NSString *) category
 {
-	[appDelegate setCategory:category];
+	appDelegate.currentCategory = category;
 	
-	[self performFetchForEntity:appDelegate.selectedCategoryEntity];
+	[self performFetchForEntity:appDelegate.categories[category][@"entity"]];
 	
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.selectedCategoryTitle] forState:UIControlStateNormal];
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.categories[category][@"title"]] forState:UIControlStateNormal];
 }
 
 
@@ -130,7 +130,7 @@
     // Text Color
     UITableViewHeaderFooterView *header = (UITableViewHeaderFooterView *)view;
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][section];
-    header.textLabel.textColor = appDelegate.colors[sectionInfo.name];
+    header.textLabel.textColor = appDelegate.categories[sectionInfo.name][@"color"];
 
     // Background color
     // header.contentView.backgroundColor = ...;
@@ -204,7 +204,7 @@
     
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.selectedCategoryEntity inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.categories[appDelegate.currentCategory][@"entity"] inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
     
     // Set the batch size to a suitable number.

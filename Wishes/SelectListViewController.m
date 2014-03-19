@@ -34,10 +34,10 @@
         case 0:
             switch (indexPath.row) {
                 case 0:
-                    [self switchList:All];
+                    [self switchList:@"All"];
                     break;
                 case 1:
-                    [self switchList:Biggest];
+                    [self switchList:@"Biggest"];
                     
                 default:
                     break;
@@ -45,36 +45,9 @@
             break;
             
         case 1:
-            switch (indexPath.row) { //TODO: just use table view cell's title
-                case 0:
-                    [self switchList:Achieve];
-                    break;
-                case 1:
-                    [self switchList:Do];
-                    break;
-                case 2:
-                    [self switchList:Eat];
-                    break;
-                case 3:
-                    [self switchList:Learn];
-                    break;
-                case 4:
-                    [self switchList:Listen];
-                    break;
-                case 5:
-                    [self switchList:Purchase];
-                    break;
-                case 6:
-                    [self switchList:Read];
-                    break;
-                case 7:
-                    [self switchList:Travel];
-                    break;
-                case 8:
-                    [self switchList:Watch];
-                    break;
-                    
+            switch (indexPath.row) {
                 default:
+					[self switchList:[tableView cellForRowAtIndexPath:indexPath].textLabel.text];
                     break;
             }
             
@@ -83,7 +56,7 @@
     }
 }
 
-- (void)switchList:(WishCategory)category
+- (void)switchList:(NSString *)category
 {
 	[self.overviewViewController switchList:category];
     [self dismissViewControllerAnimated:YES completion:nil];

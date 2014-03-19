@@ -28,7 +28,7 @@ UIColor *previousTintColor;
 - (void)viewWillAppear:(BOOL)animated
 {
 	previousTintColor = self.navigationController.navigationBar.tintColor;
-	self.navigationController.navigationBar.tintColor = [[appDelegate colors] objectForKey:self.wish.category];
+	self.navigationController.navigationBar.tintColor = appDelegate.categories[self.wish.category][@"color"];;
 }
 
 - (void)viewWillDisappear:(BOOL)animated
