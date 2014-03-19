@@ -28,7 +28,6 @@
                                         <rect key="frame" x="25" y="320" width="270" height="80"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                        <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                         <nil key="highlightedColor"/>
                                     </label>
                                 </subviews>
@@ -38,7 +37,6 @@
                     </view>
                     <navigationItem key="navigationItem" title="Listen" id="5A1-jA-2ng">
                         <barButtonItem key="rightBarButtonItem" title="Buy" id="rM8-Jz-S4f">
-                            <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                             <connections>
                                 <action selector="buyButtonPressed:" destination="a89-FY-OFG" id="c52-Q3-RWh"/>
                             </connections>
@@ -172,6 +170,7 @@
                     <extendedEdge key="edgesForExtendedLayout"/>
                     <navigationItem key="navigationItem" title="Add Wish" id="z9q-XA-ppg">
                         <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="qvx-yE-tkf">
+                            <color key="tintColor" cocoaTouchSystemColor="darkTextColor"/>
                             <connections>
                                 <action selector="cancel:" destination="hdo-XW-uPi" id="eeK-UK-cY7"/>
                             </connections>

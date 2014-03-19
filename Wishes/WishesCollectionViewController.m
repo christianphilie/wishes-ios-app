@@ -69,14 +69,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     // Dispose of any resources that can be recreated.
 }
 
-
-- (void)switchList:(NSString *) category
+- (void)viewWillAppear:(BOOL)animated
 {
-	appDelegate.currentCategory = category;
+	[super viewWillAppear:animated];
 	
-	[self performFetchForEntity:appDelegate.categories[category][@"entity"]];
-	
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.categories[category][@"title"]] forState:UIControlStateNormal];
+	self.navigationController.navigationBar.tintColor = appDelegate.categories[appDelegate.currentCategory][@"color"];
 }
 
 
@@ -106,6 +103,16 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     
 	[selectListNavigationController setModalPresentationStyle:UIModalPresentationFullScreen];
 	[self presentViewController:selectListNavigationController animated:YES completion:nil];
+}
+
+- (void)switchList:(NSString *) category
+{
+	appDelegate.currentCategory = category;
+	
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.categories[category][@"title"]] forState:UIControlStateNormal];
+	[[UINavigationBar appearance] setTintColor:appDelegate.categories[category][@"color"]];
+	
+	[self performFetchForEntity:appDelegate.categories[category][@"entity"]];
 }
 
 

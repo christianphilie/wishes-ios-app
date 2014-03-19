@@ -15,8 +15,6 @@
 
 @implementation ListenWishDetailViewController
 
-UIColor *previousTintColor;
-
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -27,13 +25,9 @@ UIColor *previousTintColor;
 
 - (void)viewWillAppear:(BOOL)animated
 {
-	previousTintColor = self.navigationController.navigationBar.tintColor;
-	self.navigationController.navigationBar.tintColor = appDelegate.categories[self.wish.category][@"color"];;
-}
-
-- (void)viewWillDisappear:(BOOL)animated
-{
-	self.navigationController.navigationBar.tintColor = previousTintColor;
+	[super viewWillAppear:animated];
+	
+	self.navigationController.navigationBar.tintColor = appDelegate.categories[self.wish.category][@"color"];
 }
 
 - (void)didReceiveMemoryWarning
