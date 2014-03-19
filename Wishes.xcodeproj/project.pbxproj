@@ -10,11 +10,6 @@
 		AA12606318C4D72C008F7F7F /* WishesCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA12606218C4D72C008F7F7F /* WishesCollectionViewController.m */; };
 		AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */; };
 		AA248DF518BA9AB700543093 /* AddListenWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA248DF418BA9AB700543093 /* AddListenWishViewController.m */; };
-		AA3CEBFA18C391FB004C8B8B /* MediaWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEBF918C391FB004C8B8B /* MediaWish.m */; };
-		AA3CEBFD18C391FC004C8B8B /* ListenWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEBFC18C391FC004C8B8B /* ListenWish.m */; };
-		AA3CEC0018C391FC004C8B8B /* Wish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEBFF18C391FC004C8B8B /* Wish.m */; };
-		AA3CEC0318C391FC004C8B8B /* WatchWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEC0218C391FC004C8B8B /* WatchWish.m */; };
-		AA3CEC0618C391FC004C8B8B /* ReadWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA3CEC0518C391FC004C8B8B /* ReadWish.m */; };
 		AA3CEC0818C3AE7A004C8B8B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */; };
 		AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
@@ -39,6 +34,17 @@
 		AAC502AD18C54705009239DA /* ChangeViewSegue.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC502AC18C54705009239DA /* ChangeViewSegue.m */; };
 		AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */; };
 		AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFF718D9C22400181AEF /* WishesHandler.m */; };
+		AAE7AFFB18D9CD0000181AEF /* MediaWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFA18D9CD0000181AEF /* MediaWish.m */; };
+		AAE7AFFE18D9CD0100181AEF /* AchieveWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFD18D9CD0100181AEF /* AchieveWish.m */; };
+		AAE7B00118D9CD0100181AEF /* DoWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B00018D9CD0100181AEF /* DoWish.m */; };
+		AAE7B00418D9CD0100181AEF /* WatchWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B00318D9CD0100181AEF /* WatchWish.m */; };
+		AAE7B00718D9CD0100181AEF /* LearnWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B00618D9CD0100181AEF /* LearnWish.m */; };
+		AAE7B00A18D9CD0100181AEF /* ReadWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B00918D9CD0100181AEF /* ReadWish.m */; };
+		AAE7B00D18D9CD0100181AEF /* Wish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B00C18D9CD0100181AEF /* Wish.m */; };
+		AAE7B01018D9CD0100181AEF /* PurchaseWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B00F18D9CD0100181AEF /* PurchaseWish.m */; };
+		AAE7B01318D9CD0200181AEF /* TravelWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B01218D9CD0200181AEF /* TravelWish.m */; };
+		AAE7B01618D9CD0200181AEF /* EatWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B01518D9CD0200181AEF /* EatWish.m */; };
+		AAE7B01918D9CD0200181AEF /* ListenWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7B01818D9CD0200181AEF /* ListenWish.m */; };
 		AAE99EF918BDF5390005A36A /* SelectListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE99EF818BDF5380005A36A /* SelectListViewController.m */; };
 /* End PBXBuildFile section */
 
@@ -61,16 +67,6 @@
 		AA248DF318BA9AB700543093 /* AddListenWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddListenWishViewController.h; sourceTree = "<group>"; };
 		AA248DF418BA9AB700543093 /* AddListenWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddListenWishViewController.m; sourceTree = "<group>"; };
 		AA3A797B18C63F4A00EEFDE7 /* WishesOverviewViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WishesOverviewViewController.h; sourceTree = "<group>"; };
-		AA3CEBF818C391FB004C8B8B /* MediaWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MediaWish.h; sourceTree = "<group>"; };
-		AA3CEBF918C391FB004C8B8B /* MediaWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MediaWish.m; sourceTree = "<group>"; };
-		AA3CEBFB18C391FC004C8B8B /* ListenWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListenWish.h; sourceTree = "<group>"; };
-		AA3CEBFC18C391FC004C8B8B /* ListenWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListenWish.m; sourceTree = "<group>"; };
-		AA3CEBFE18C391FC004C8B8B /* Wish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Wish.h; sourceTree = "<group>"; };
-		AA3CEBFF18C391FC004C8B8B /* Wish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Wish.m; sourceTree = "<group>"; };
-		AA3CEC0118C391FC004C8B8B /* WatchWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WatchWish.h; sourceTree = "<group>"; };
-		AA3CEC0218C391FC004C8B8B /* WatchWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WatchWish.m; sourceTree = "<group>"; };
-		AA3CEC0418C391FC004C8B8B /* ReadWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReadWish.h; sourceTree = "<group>"; };
-		AA3CEC0518C391FC004C8B8B /* ReadWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReadWish.m; sourceTree = "<group>"; };
 		AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
 		AA55489318C54FB500939DE7 /* AddWatchWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddWatchWishViewController.h; sourceTree = "<group>"; };
 		AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddWatchWishViewController.m; sourceTree = "<group>"; };
@@ -106,6 +102,28 @@
 		AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishCollectionViewCell.m; sourceTree = "<group>"; };
 		AAE7AFF618D9C22400181AEF /* WishesHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishesHandler.h; sourceTree = "<group>"; };
 		AAE7AFF718D9C22400181AEF /* WishesHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishesHandler.m; sourceTree = "<group>"; };
+		AAE7AFF918D9CD0000181AEF /* MediaWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MediaWish.h; sourceTree = "<group>"; };
+		AAE7AFFA18D9CD0000181AEF /* MediaWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MediaWish.m; sourceTree = "<group>"; };
+		AAE7AFFC18D9CD0100181AEF /* AchieveWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AchieveWish.h; sourceTree = "<group>"; };
+		AAE7AFFD18D9CD0100181AEF /* AchieveWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AchieveWish.m; sourceTree = "<group>"; };
+		AAE7AFFF18D9CD0100181AEF /* DoWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DoWish.h; sourceTree = "<group>"; };
+		AAE7B00018D9CD0100181AEF /* DoWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DoWish.m; sourceTree = "<group>"; };
+		AAE7B00218D9CD0100181AEF /* WatchWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WatchWish.h; sourceTree = "<group>"; };
+		AAE7B00318D9CD0100181AEF /* WatchWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WatchWish.m; sourceTree = "<group>"; };
+		AAE7B00518D9CD0100181AEF /* LearnWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LearnWish.h; sourceTree = "<group>"; };
+		AAE7B00618D9CD0100181AEF /* LearnWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LearnWish.m; sourceTree = "<group>"; };
+		AAE7B00818D9CD0100181AEF /* ReadWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ReadWish.h; sourceTree = "<group>"; };
+		AAE7B00918D9CD0100181AEF /* ReadWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ReadWish.m; sourceTree = "<group>"; };
+		AAE7B00B18D9CD0100181AEF /* Wish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Wish.h; sourceTree = "<group>"; };
+		AAE7B00C18D9CD0100181AEF /* Wish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Wish.m; sourceTree = "<group>"; };
+		AAE7B00E18D9CD0100181AEF /* PurchaseWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = PurchaseWish.h; sourceTree = "<group>"; };
+		AAE7B00F18D9CD0100181AEF /* PurchaseWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PurchaseWish.m; sourceTree = "<group>"; };
+		AAE7B01118D9CD0200181AEF /* TravelWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TravelWish.h; sourceTree = "<group>"; };
+		AAE7B01218D9CD0200181AEF /* TravelWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TravelWish.m; sourceTree = "<group>"; };
+		AAE7B01418D9CD0200181AEF /* EatWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = EatWish.h; sourceTree = "<group>"; };
+		AAE7B01518D9CD0200181AEF /* EatWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = EatWish.m; sourceTree = "<group>"; };
+		AAE7B01718D9CD0200181AEF /* ListenWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ListenWish.h; sourceTree = "<group>"; };
+		AAE7B01818D9CD0200181AEF /* ListenWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ListenWish.m; sourceTree = "<group>"; };
 		AAE99EF718BDF5380005A36A /* SelectListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelectListViewController.h; sourceTree = "<group>"; };
 		AAE99EF818BDF5380005A36A /* SelectListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SelectListViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -150,16 +168,28 @@
 		AA235B5E18A845C30056F8D3 /* Data */ = {
 			isa = PBXGroup;
 			children = (
-				AA3CEC0418C391FC004C8B8B /* ReadWish.h */,
-				AA3CEC0518C391FC004C8B8B /* ReadWish.m */,
-				AA3CEC0118C391FC004C8B8B /* WatchWish.h */,
-				AA3CEC0218C391FC004C8B8B /* WatchWish.m */,
-				AA3CEBFE18C391FC004C8B8B /* Wish.h */,
-				AA3CEBFF18C391FC004C8B8B /* Wish.m */,
-				AA3CEBFB18C391FC004C8B8B /* ListenWish.h */,
-				AA3CEBFC18C391FC004C8B8B /* ListenWish.m */,
-				AA3CEBF818C391FB004C8B8B /* MediaWish.h */,
-				AA3CEBF918C391FB004C8B8B /* MediaWish.m */,
+				AAE7B01718D9CD0200181AEF /* ListenWish.h */,
+				AAE7B01818D9CD0200181AEF /* ListenWish.m */,
+				AAE7B01418D9CD0200181AEF /* EatWish.h */,
+				AAE7B01518D9CD0200181AEF /* EatWish.m */,
+				AAE7B01118D9CD0200181AEF /* TravelWish.h */,
+				AAE7B01218D9CD0200181AEF /* TravelWish.m */,
+				AAE7B00E18D9CD0100181AEF /* PurchaseWish.h */,
+				AAE7B00F18D9CD0100181AEF /* PurchaseWish.m */,
+				AAE7B00B18D9CD0100181AEF /* Wish.h */,
+				AAE7B00C18D9CD0100181AEF /* Wish.m */,
+				AAE7B00818D9CD0100181AEF /* ReadWish.h */,
+				AAE7B00918D9CD0100181AEF /* ReadWish.m */,
+				AAE7B00518D9CD0100181AEF /* LearnWish.h */,
+				AAE7B00618D9CD0100181AEF /* LearnWish.m */,
+				AAE7B00218D9CD0100181AEF /* WatchWish.h */,
+				AAE7B00318D9CD0100181AEF /* WatchWish.m */,
+				AAE7AFFF18D9CD0100181AEF /* DoWish.h */,
+				AAE7B00018D9CD0100181AEF /* DoWish.m */,
+				AAE7AFFC18D9CD0100181AEF /* AchieveWish.h */,
+				AAE7AFFD18D9CD0100181AEF /* AchieveWish.m */,
+				AAE7AFF918D9CD0000181AEF /* MediaWish.h */,
+				AAE7AFFA18D9CD0000181AEF /* MediaWish.m */,
 			);
 			name = Data;
 			sourceTree = "<group>";
@@ -402,25 +432,31 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AAE7AFFE18D9CD0100181AEF /* AchieveWish.m in Sources */,
+				AAE7B00118D9CD0100181AEF /* DoWish.m in Sources */,
+				AAE7B00D18D9CD0100181AEF /* Wish.m in Sources */,
 				AA89861B18A7C33200F788D1 /* AppDelegate.m in Sources */,
+				AAE7B01018D9CD0100181AEF /* PurchaseWish.m in Sources */,
 				AAE99EF918BDF5390005A36A /* SelectListViewController.m in Sources */,
 				AAC3367518D8683F00C3214A /* WishCollectionViewHeader.m in Sources */,
-				AA3CEC0618C391FC004C8B8B /* ReadWish.m in Sources */,
 				AA8BAF1918BD3FD400D8FE23 /* ListenWishDetailViewController.m in Sources */,
+				AAE7B01318D9CD0200181AEF /* TravelWish.m in Sources */,
+				AAE7B00A18D9CD0100181AEF /* ReadWish.m in Sources */,
 				AAC502AD18C54705009239DA /* ChangeViewSegue.m in Sources */,
 				AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */,
 				AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */,
+				AAE7B01918D9CD0200181AEF /* ListenWish.m in Sources */,
 				AA89864618A7C34E00F788D1 /* WishesTableViewController.m in Sources */,
 				AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */,
-				AA3CEBFD18C391FC004C8B8B /* ListenWish.m in Sources */,
+				AAE7B00718D9CD0100181AEF /* LearnWish.m in Sources */,
 				AA89861718A7C33200F788D1 /* main.m in Sources */,
 				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,
 				AA248DF518BA9AB700543093 /* AddListenWishViewController.m in Sources */,
+				AAE7B01618D9CD0200181AEF /* EatWish.m in Sources */,
 				AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */,
-				AA3CEC0018C391FC004C8B8B /* Wish.m in Sources */,
 				AA12606318C4D72C008F7F7F /* WishesCollectionViewController.m in Sources */,
-				AA3CEC0318C391FC004C8B8B /* WatchWish.m in Sources */,
-				AA3CEBFA18C391FB004C8B8B /* MediaWish.m in Sources */,
+				AAE7B00418D9CD0100181AEF /* WatchWish.m in Sources */,
+				AAE7AFFB18D9CD0000181AEF /* MediaWish.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
