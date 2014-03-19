@@ -38,6 +38,7 @@
 		AAC3367518D8683F00C3214A /* WishCollectionViewHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC3367418D8683F00C3214A /* WishCollectionViewHeader.m */; };
 		AAC502AD18C54705009239DA /* ChangeViewSegue.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC502AC18C54705009239DA /* ChangeViewSegue.m */; };
 		AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */; };
+		AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFF718D9C22400181AEF /* WishesHandler.m */; };
 		AAE99EF918BDF5390005A36A /* SelectListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE99EF818BDF5380005A36A /* SelectListViewController.m */; };
 /* End PBXBuildFile section */
 
@@ -103,6 +104,8 @@
 		AAC502AC18C54705009239DA /* ChangeViewSegue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ChangeViewSegue.m; sourceTree = "<group>"; };
 		AAC55B4A18C525E7009B0B0A /* WishCollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishCollectionViewCell.h; sourceTree = "<group>"; };
 		AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishCollectionViewCell.m; sourceTree = "<group>"; };
+		AAE7AFF618D9C22400181AEF /* WishesHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishesHandler.h; sourceTree = "<group>"; };
+		AAE7AFF718D9C22400181AEF /* WishesHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishesHandler.m; sourceTree = "<group>"; };
 		AAE99EF718BDF5380005A36A /* SelectListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SelectListViewController.h; sourceTree = "<group>"; };
 		AAE99EF818BDF5380005A36A /* SelectListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SelectListViewController.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -224,6 +227,8 @@
 			children = (
 				AA89861918A7C33200F788D1 /* AppDelegate.h */,
 				AA89861A18A7C33200F788D1 /* AppDelegate.m */,
+				AAE7AFF618D9C22400181AEF /* WishesHandler.h */,
+				AAE7AFF718D9C22400181AEF /* WishesHandler.m */,
 				AA89861F18A7C33200F788D1 /* Images.xcassets */,
 				AA89864718A7C36400F788D1 /* MainStoryboard.storyboard */,
 				AA235B5E18A845C30056F8D3 /* Data */,
@@ -411,6 +416,7 @@
 				AA89861718A7C33200F788D1 /* main.m in Sources */,
 				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,
 				AA248DF518BA9AB700543093 /* AddListenWishViewController.m in Sources */,
+				AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */,
 				AA3CEC0018C391FC004C8B8B /* Wish.m in Sources */,
 				AA12606318C4D72C008F7F7F /* WishesCollectionViewController.m in Sources */,
 				AA3CEC0318C391FC004C8B8B /* WatchWish.m in Sources */,

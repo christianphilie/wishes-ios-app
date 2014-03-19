@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "WishesHandler.h"
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 
@@ -19,9 +20,7 @@
 - (void)saveContext;
 - (NSURL *)applicationDocumentsDirectory;
 
-@property (readonly, strong, nonatomic) NSDictionary *categories;
-@property (strong, nonatomic) NSString *currentCategory;
-
 extern AppDelegate * appDelegate;
+extern WishesHandler * wishesHandler;
 
 @end

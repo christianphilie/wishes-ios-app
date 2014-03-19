@@ -27,7 +27,7 @@
 {
 	[super viewWillAppear:animated];
 	
-	self.navigationController.navigationBar.tintColor = appDelegate.categories[self.wish.category][@"color"];
+	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 }
 
 - (void)didReceiveMemoryWarning

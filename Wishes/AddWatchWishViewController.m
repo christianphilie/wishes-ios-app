@@ -105,7 +105,7 @@ UIColor *placeholderColor;
     if ([textView.text isEqualToString:@"Quote"]) {
 		placeholderColor = textView.textColor;
 		textView.text = @"";
-		textView.textColor = appDelegate.categories[self.wish.category][@"color"];; //optional
+		textView.textColor = wishesHandler.categories[self.wish.category][@"color"];; //optional
     }
     [textView becomeFirstResponder];
 }
@@ -248,10 +248,10 @@ UIColor *placeholderColor;
     [actionSheet.subviews enumerateObjectsUsingBlock:^(UIView *subview, NSUInteger idx, BOOL *stop) {
         if ([subview isKindOfClass:[UIButton class]]) {
             UIButton *button = (UIButton *)subview;
-			[button setTitleColor:appDelegate.categories[self.wish.category][@"color"] forState:UIControlStateNormal]; //TODO: make dynamic
+			[button setTitleColor:wishesHandler.categories[self.wish.category][@"color"] forState:UIControlStateNormal]; //TODO: make dynamic
             NSString *buttonText = button.titleLabel.text;
             if ([buttonText isEqualToString:NSLocalizedString(@"Cancel", nil)]) {
-                [button setTitleColor:appDelegate.categories[self.wish.category][@"color"] forState:UIControlStateNormal];
+                [button setTitleColor:wishesHandler.categories[self.wish.category][@"color"] forState:UIControlStateNormal];
             }
         }
     }];

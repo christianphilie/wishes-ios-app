@@ -44,7 +44,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	// Add title button
 	self.titleButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
 	[self.titleButton addTarget:self action:@selector(showSelectListViewController) forControlEvents:UIControlEventTouchUpInside];
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.categories[appDelegate.currentCategory][@"title"]] forState:UIControlStateNormal];
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[wishesHandler.currentCategory][@"title"]] forState:UIControlStateNormal];
 	self.titleButton.titleLabel.font = [UIFont boldSystemFontOfSize:[UIFont labelFontSize]];
 	self.titleButton.frame = CGRectMake(0, 0, 120, 40);
 	self.navigationItem.titleView = self.titleButton;
@@ -73,7 +73,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 {
 	[super viewWillAppear:animated];
 	
-	self.navigationController.navigationBar.tintColor = appDelegate.categories[appDelegate.currentCategory][@"color"];
+	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
 }
 
 
@@ -107,12 +107,12 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 - (void)switchList:(NSString *) category
 {
-	appDelegate.currentCategory = category;
+	wishesHandler.currentCategory = category;
 	
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", appDelegate.categories[category][@"title"]] forState:UIControlStateNormal];
-	[[UINavigationBar appearance] setTintColor:appDelegate.categories[category][@"color"]];
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[category][@"title"]] forState:UIControlStateNormal];
+	[[UINavigationBar appearance] setTintColor:wishesHandler.categories[category][@"color"]];
 	
-	[self performFetchForEntity:appDelegate.categories[category][@"entity"]];
+	[self performFetchForEntity:wishesHandler.categories[category][@"entity"]];
 }
 
 
@@ -139,7 +139,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][indexPath.section];
 	headerCell.label.text = sectionInfo.name;
-	headerCell.label.textColor = appDelegate.categories[sectionInfo.name][@"color"];
+	headerCell.label.textColor = wishesHandler.categories[sectionInfo.name][@"color"];
 		
 	return headerCell;
 }
@@ -165,7 +165,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
     NSFetchRequest *fetchRequest = [[NSFetchRequest alloc] init];
     // Edit the entity name as appropriate.
-    NSEntityDescription *entity = [NSEntityDescription entityForName:appDelegate.categories[appDelegate.currentCategory][@"entity"] inManagedObjectContext:self.managedObjectContext];
+    NSEntityDescription *entity = [NSEntityDescription entityForName:wishesHandler.categories[wishesHandler.currentCategory][@"entity"] inManagedObjectContext:self.managedObjectContext];
     [fetchRequest setEntity:entity];
 
     // Set the batch size to a suitable number.

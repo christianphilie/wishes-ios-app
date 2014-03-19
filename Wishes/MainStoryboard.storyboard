@@ -477,13 +477,11 @@
                     <toolbarItems/>
                     <navigationItem key="navigationItem" title="Watch" id="9aC-yB-3CJ">
                         <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="bwU-IH-7dt">
-                            <color key="tintColor" red="0.10980392160000001" green="0.61960784310000006" blue="0.96862745100000003" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
                                 <action selector="cancel:" destination="N66-E5-fdf" id="0SJ-uO-vXW"/>
                             </connections>
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="fJd-4q-OHU">
-                            <color key="tintColor" red="0.10980392160000001" green="0.61960784310000006" blue="0.96862745100000003" alpha="1" colorSpace="deviceRGB"/>
                             <connections>
                                 <action selector="saveWish:" destination="N66-E5-fdf" id="t9W-1h-58t"/>
                             </connections>
@@ -513,7 +511,6 @@
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="2ji-ft-kPT">
                         <rect key="frame" x="0.0" y="0.0" width="0.0" height="44"/>
                         <autoresizingMask key="autoresizingMask"/>
-                        <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                     </navigationBar>
                     <connections>
                         <segue destination="qBw-31-ear" kind="relationship" relationship="rootViewController" id="d04-uM-ncE"/>
@@ -531,7 +528,6 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" red="0.98039215690000003" green="0.98039215690000003" blue="0.98039215690000003" alpha="1" colorSpace="calibratedRGB"/>
-                        <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                         <view key="tableHeaderView" contentMode="scaleToFill" id="SFY-et-K6M">
                             <rect key="frame" x="0.0" y="64" width="320" height="120"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
