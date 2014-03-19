@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		AA12606318C4D72C008F7F7F /* WishesCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA12606218C4D72C008F7F7F /* WishesCollectionViewController.m */; };
+		AA13C1CB18D9E7BD00C15E97 /* AddWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA13C1CA18D9E7BD00C15E97 /* AddWishViewController.m */; };
+		AA13C1CE18D9E93A00C15E97 /* AddMediaWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA13C1CD18D9E93A00C15E97 /* AddMediaWishViewController.m */; };
 		AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */; };
 		AA248DF518BA9AB700543093 /* AddListenWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA248DF418BA9AB700543093 /* AddListenWishViewController.m */; };
 		AA3CEC0818C3AE7A004C8B8B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */; };
@@ -61,6 +63,10 @@
 /* Begin PBXFileReference section */
 		AA12606118C4D72C008F7F7F /* WishesCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishesCollectionViewController.h; sourceTree = "<group>"; };
 		AA12606218C4D72C008F7F7F /* WishesCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishesCollectionViewController.m; sourceTree = "<group>"; };
+		AA13C1C918D9E7BD00C15E97 /* AddWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddWishViewController.h; sourceTree = "<group>"; };
+		AA13C1CA18D9E7BD00C15E97 /* AddWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddWishViewController.m; sourceTree = "<group>"; };
+		AA13C1CC18D9E93A00C15E97 /* AddMediaWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddMediaWishViewController.h; sourceTree = "<group>"; };
+		AA13C1CD18D9E93A00C15E97 /* AddMediaWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddMediaWishViewController.m; sourceTree = "<group>"; };
 		AA1FE2E818BCF40B0013A49C /* MobileCoreServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MobileCoreServices.framework; path = System/Library/Frameworks/MobileCoreServices.framework; sourceTree = SDKROOT; };
 		AA235B6518A855630056F8D3 /* AddWishCategorySelectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddWishCategorySelectionViewController.h; sourceTree = "<group>"; };
 		AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddWishCategorySelectionViewController.m; sourceTree = "<group>"; };
@@ -212,6 +218,10 @@
 			children = (
 				AA235B6518A855630056F8D3 /* AddWishCategorySelectionViewController.h */,
 				AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */,
+				AA13C1C918D9E7BD00C15E97 /* AddWishViewController.h */,
+				AA13C1CA18D9E7BD00C15E97 /* AddWishViewController.m */,
+				AA13C1CC18D9E93A00C15E97 /* AddMediaWishViewController.h */,
+				AA13C1CD18D9E93A00C15E97 /* AddMediaWishViewController.m */,
 				AA248DF318BA9AB700543093 /* AddListenWishViewController.h */,
 				AA248DF418BA9AB700543093 /* AddListenWishViewController.m */,
 				AA55489318C54FB500939DE7 /* AddWatchWishViewController.h */,
@@ -434,11 +444,13 @@
 			files = (
 				AAE7AFFE18D9CD0100181AEF /* AchieveWish.m in Sources */,
 				AAE7B00118D9CD0100181AEF /* DoWish.m in Sources */,
+				AA13C1CE18D9E93A00C15E97 /* AddMediaWishViewController.m in Sources */,
 				AAE7B00D18D9CD0100181AEF /* Wish.m in Sources */,
 				AA89861B18A7C33200F788D1 /* AppDelegate.m in Sources */,
 				AAE7B01018D9CD0100181AEF /* PurchaseWish.m in Sources */,
 				AAE99EF918BDF5390005A36A /* SelectListViewController.m in Sources */,
 				AAC3367518D8683F00C3214A /* WishCollectionViewHeader.m in Sources */,
+				AA13C1CB18D9E7BD00C15E97 /* AddWishViewController.m in Sources */,
 				AA8BAF1918BD3FD400D8FE23 /* ListenWishDetailViewController.m in Sources */,
 				AAE7B01318D9CD0200181AEF /* TravelWish.m in Sources */,
 				AAE7B00A18D9CD0100181AEF /* ReadWish.m in Sources */,

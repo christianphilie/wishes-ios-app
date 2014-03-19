@@ -7,26 +7,12 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "AddMediaWishViewController.h"
 #import "ListenWish.h"
 
-@interface AddListenWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate>
-
-#pragma mark - Options
-
-@property (strong, nonatomic) NSString *category;
-@property (strong, nonatomic) NSString *mediaIdentifier;
-@property (strong, nonatomic) NSString *iTunesStoreCountry;
-@property (strong, nonatomic) NSMutableDictionary *iTunesResult;
-
-
-#pragma mark - Wish attributes
+@interface AddListenWishViewController : AddMediaWishViewController
 
 @property (strong, nonatomic) ListenWish *wish;
-
-@property (strong, nonatomic) NSString *label;
-@property (strong, nonatomic) NSNumber *rating;
-@property (strong, nonatomic) UIImage *image;
-
 
 #pragma mark - IBOutlets
 
@@ -52,7 +38,6 @@
 - (IBAction)saveWish:(id)sender;
 - (IBAction)cancel:(id)sender;
 
-@property (strong, nonatomic) UIImagePickerController *imagePicker;
 - (IBAction)requestImagePicker:(id)sender;
 - (IBAction)pastePasteboardContent:(id)sender;
 - (IBAction)requestArtworkLookup:(id)sender;
