@@ -147,16 +147,9 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-//	if (indexPath.row < [[self.fetchedResultsController fetchedObjects] count]) {
-		UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
-		[self configureCell:cell atIndexPath:indexPath];
-		return cell;
-//	}
-//	else {
-//		UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"AddWishCell" forIndexPath:indexPath];
-//		cell.textLabel.text = @"Add Wish...";
-//		return cell;
-//	}
+	UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
+	[self configureCell:cell atIndexPath:indexPath];
+	return cell;
 }
 
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
@@ -164,6 +157,11 @@
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	cell.textLabel.text = wish.label;
 	cell.imageView.image = [UIImage imageWithData:wish.image];
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	return 66.0;
 }
 
 
