@@ -35,13 +35,21 @@
 
 - (IBAction)labelEditChanged:(id)sender
 {
-	NSArray *fields = @[self.authorField.text, self.titleField.text];
-	NSString *seperator = @"";
-	if (![fields[0] isEqualToString:@""] && ![fields[1] isEqualToString:@""]) {
-		seperator = @" - ";
-	}
 	
-	self.label = [NSString stringWithFormat:@"%@%@%@", self.authorField.text, seperator, self.titleField.text];
+	if (!moreInfoShown)
+	{
+		self.label = self.mainField.text;
+	}
+	else
+	{
+		NSArray *fields = @[self.authorField.text, self.titleField.text];
+		NSString *seperator = @"";
+		if (![fields[0] isEqualToString:@""] && ![fields[1] isEqualToString:@""]) {
+			seperator = @" - ";
+		}
+		
+		self.label = [NSString stringWithFormat:@"%@%@%@", self.authorField.text, seperator, self.titleField.text];
+	}
 }
 
 - (IBAction)labelEditEnded:(id)sender
@@ -98,7 +106,7 @@
 
 - (IBAction)requestArtworkLookup:(id)sender
 {
-	[self setInfoFromiTunesAPI];
+	[self fetchArtworkAndInfoFromiTunesAPI];
 }
 
 @end

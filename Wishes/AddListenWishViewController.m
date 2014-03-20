@@ -36,17 +36,24 @@
 
 - (IBAction)labelEditChanged:(id)sender
 {
-	NSArray *fields = @[self.artistField.text, self.albumField.text, self.trackField.text];
-	NSString *seperatorOne, *seperatorTwo;
-	seperatorOne = seperatorTwo = @"";
-	if (![fields[0] isEqualToString:@""] && (![fields[1] isEqualToString:@""] || ![fields[2] isEqualToString:@""])) {
-		seperatorOne = @" - ";
+	if (!moreInfoShown)
+	{
+		self.label = self.mainField.text;
 	}
-	if (![fields[1] isEqualToString:@""] && ![fields[2] isEqualToString:@""]) {
-		seperatorTwo = @" - ";
+	else
+	{
+		NSArray *fields = @[self.artistField.text, self.albumField.text, self.trackField.text];
+		NSString *seperatorOne, *seperatorTwo;
+		seperatorOne = seperatorTwo = @"";
+		if (![fields[0] isEqualToString:@""] && (![fields[1] isEqualToString:@""] || ![fields[2] isEqualToString:@""])) {
+			seperatorOne = @" - ";
+		}
+		if (![fields[1] isEqualToString:@""] && ![fields[2] isEqualToString:@""]) {
+			seperatorTwo = @" - ";
+		}
+		
+		self.label = [NSString stringWithFormat:@"%@%@%@%@%@", self.artistField.text, seperatorOne, self.albumField.text, seperatorTwo, self.trackField.text];
 	}
-
-	self.label = [NSString stringWithFormat:@"%@%@%@%@%@", self.artistField.text, seperatorOne, self.albumField.text, seperatorTwo, self.trackField.text];
 }
 
 - (IBAction)labelEditEnded:(id)sender
@@ -103,9 +110,9 @@
 
 #pragma mark - API Search
 
-- (IBAction)requestArtworkLookup:(id)sender
+- (IBAction)requestAPISearch:(id)sender
 {
-	[self setInfoFromiTunesAPI];
+	[self fetchArtworkAndInfoFromiTunesAPI];
 }
 
 @end

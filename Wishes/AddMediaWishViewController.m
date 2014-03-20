@@ -27,16 +27,26 @@
 	}
 	
 	imgWidth = imgHeight = 320.0;
-	imgPaddingBottom = 25.0;
-	
 	JPEGRepresentationQuality = 0.5; //TODO: find perfect value
-    
-    saveWithoutLabel = NO;
+	
+	imageInserted = NO;
     buttonsViewShown = NO;
+	
+	saveWithoutLabel = NO;
 	
 	self.quoteView.delegate = self;
 	self.label = @"";
 	self.rating = @1;
+}
+
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	// Adjust row height for image
+	if (imageInserted && indexPath.section == 1 && indexPath.row == 0) {
+		return imgHeight;
+	}
+	
+	return [super tableView:tableView heightForRowAtIndexPath:indexPath];
 }
 
 #pragma mark - Editing
@@ -84,37 +94,36 @@
     [textView resignFirstResponder];
 }
 
-- (void)insertImage:(UIImage *)pickedImage scrollToTop:(BOOL)shouldScroll
+- (void)insertImage:(UIImage *)pickedImage
 {
 	self.image = [self resizeImage:pickedImage];
 	
-	// Create UIImageView (with tap gesture recognizer to display buttons) in tableHeader to display the image
-	UIImageView *imgView = [[UIImageView alloc] initWithFrame:CGRectMake(0, -imgHeight, imgWidth, imgHeight)];
+	// Create ImageView in mediaContentView
+	UIImageView *imgView = [[UIImageView alloc] initWithFrame:self.mediaContentView.frame];
 	imgView.image = self.image;
+	
+	// Set TapGestureRecognizer to display buttons above image
 	UITapGestureRecognizer *imgTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleButtonsView)];
     imgTapRecognizer.numberOfTapsRequired = 1;
     imgView.userInteractionEnabled = YES;
     [imgView addGestureRecognizer:imgTapRecognizer];
-	[self.tableView.tableHeaderView addSubview:imgView];
 	buttonsViewShown = NO;
 	
-	// Resize tableHeader
-	CGRect newFrame = self.tableView.tableHeaderView.frame;
-	newFrame.size.height = imgHeight + imgPaddingBottom;
-	self.tableView.tableHeaderView.frame = newFrame;
+	// Resize cell for image
+	imageInserted = YES;
+	[self.tableView beginUpdates];
+    [self.tableView endUpdates];
 	
-	// Animate these changes
-	[UIView animateWithDuration:0.2 animations:^{
-		[self.tableView setTableHeaderView:self.tableView.tableHeaderView];
-		[imgView setFrame:CGRectMake(0, 0, imgWidth, imgHeight)];
+	// Insert image animated
+	imgView.alpha = 0.0;
+	CGRect newFrame = imgView.frame;
+	newFrame.size.height = imgHeight;
+	imgView.frame = newFrame;
+	[self.mediaContentView addSubview:imgView];
+	[UIView animateWithDuration:0.5 animations:^{
+		imgView.alpha = 1.0;
 	}];
 	
-	// Scroll table to the top
-	if (shouldScroll) {
-		[self.tableView scrollRectToVisible:CGRectMake(0, 0, 1, 1) animated:YES];
-	}
-	
-	[self.tableView reloadData];
 }
 
 - (void)toggleButtonsView
@@ -124,11 +133,11 @@
 		[UIView animateWithDuration:0.2 animations:^{
 			self.buttonsView.alpha = 0.0;
 		} completion:^(BOOL finished){
-			[self.tableView.tableHeaderView sendSubviewToBack:self.buttonsView];
+			[self.mediaContentView sendSubviewToBack:self.buttonsView];
 		}];
 	} else {
 		self.buttonsView.alpha = 0.0;
-		[self.tableView.tableHeaderView bringSubviewToFront:self.buttonsView];
+		[self.mediaContentView bringSubviewToFront:self.buttonsView];
 		[UIView animateWithDuration:0.2 animations:^{
 			self.buttonsView.alpha = 1.0;
 		}];
@@ -249,7 +258,7 @@
     // Handle a still image capture
     if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
         editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage];
-		[self insertImage:editedImage scrollToTop:YES];
+		[self insertImage:editedImage];
     }
 	
 	/*
@@ -276,7 +285,7 @@
 {
 	UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
 	if ([pasteboard containsPasteboardTypes:UIPasteboardTypeListImage] && pasteboard.image != nil) {
-		[self insertImage:pasteboard.image scrollToTop:YES];
+		[self insertImage:pasteboard.image];
 	} else {
 		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"There is no image in your clipboard... Try to copy an image first to paste it here!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Got it!", nil];
 		[alert show];
@@ -286,8 +295,7 @@
 
 #pragma mark - API Search
 
-
-- (void)setInfoFromiTunesAPI
+- (void)fetchArtworkAndInfoFromiTunesAPI
 {
 	// Build search string
 	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&limit=%d", self.iTunesStoreCountry, self.label, self.iTunesMediaIdentifier, 4];
@@ -301,6 +309,7 @@
 	NSDictionary *jsonObject;
 	if ((jsonObject = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
 		[jsonObject[@"resultCount"] intValue] > 0) {
+		
 		
 		self.iTunesResult = jsonObject[@"results"][0];
 		
@@ -317,7 +326,7 @@
         [self downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
 			if (succeeded) {
 				// Insert artwork as image
-				[self insertImage:artworkImg scrollToTop:NO];
+				[self insertImage:artworkImg];
             }
         }];
 		

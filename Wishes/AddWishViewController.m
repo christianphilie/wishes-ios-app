@@ -14,5 +14,12 @@
 
 @implementation AddWishViewController
 
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+	
+	moreInfoShown = NO;
+}
+
 
 @end

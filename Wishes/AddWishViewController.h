@@ -8,6 +8,12 @@
 
 #import <UIKit/UIKit.h>
 
-@interface AddWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate>
+@interface AddWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate> {
+	
+#pragma mark - Helper variables
+	
+	BOOL moreInfoShown;
+	
+}
 
 @end

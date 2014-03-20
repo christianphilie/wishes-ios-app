@@ -36,7 +36,14 @@
 
 - (IBAction)labelEditChanged:(id)sender
 {
-	self.label = self.titleField.text;
+	if (!moreInfoShown)
+	{
+		self.label = self.mainField.text;
+	}
+	else
+	{
+		self.label = self.titleField.text;
+	}
 }
 
 - (IBAction)labelEditEnded:(id)sender
@@ -93,7 +100,7 @@
 
 - (IBAction)requestArtworkLookup:(id)sender
 {
-	[self setInfoFromiTunesAPI];
+	[self fetchArtworkAndInfoFromiTunesAPI];
 }
 
 @end

@@ -15,9 +15,9 @@
 	
 #pragma mark - Helper variables
 	
-	float imgWidth, imgHeight, imgPaddingBottom, JPEGRepresentationQuality;
-	BOOL saveWithoutLabel, buttonsViewShown, allowImageEditing;
-	
+	float imgWidth, imgHeight, JPEGRepresentationQuality;
+	BOOL imageInserted, buttonsViewShown, saveWithoutLabel, allowImageEditing;
+
 	UIColor *placeholderColor;
 }
 
@@ -40,6 +40,7 @@
 
 #pragma mark - IBOutlets
 
+@property (weak, nonatomic) IBOutlet UIView *mediaContentView;
 @property (weak, nonatomic) IBOutlet UIView *buttonsView;
 
 @property (weak, nonatomic) IBOutlet UITextField *genreField;
@@ -53,7 +54,7 @@
 - (IBAction)starPressed:(id)sender;
 - (void)textViewDidBeginEditing:(UITextView *)textView;
 - (void)textViewDidEndEditing:(UITextView *)textView;
-- (void)insertImage:(UIImage *)pickedImage scrollToTop:(BOOL)shouldScroll;
+- (void)insertImage:(UIImage *)pickedImage;
 - (void)toggleButtonsView;
 
 
@@ -73,13 +74,15 @@
 - (void)presentImagePickerWithSourceType:(NSInteger)sourceType;
 - (void)imagePickerController:(UIImagePickerController *)picker didFinishPickingMediaWithInfo:(NSDictionary *)info;
 
+
 #pragma mark - Get Pasteboard Content
 
 - (IBAction)pastePasteboardContent:(id)sender;
 
+
 #pragma mark - API Search
 
-- (void)setInfoFromiTunesAPI;
+- (void)fetchArtworkAndInfoFromiTunesAPI;
 
 
 #pragma mark - Helper functions
