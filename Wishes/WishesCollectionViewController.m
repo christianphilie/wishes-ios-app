@@ -23,6 +23,12 @@
 @implementation WishesCollectionViewController
 
 @synthesize managedObjectContext;
+
+@synthesize titleButton;
+@synthesize leftBarButtonItems, rightBarButtonItems;
+@synthesize titleView;
+@synthesize floatingAddButton;
+
 NSMutableArray *_objectChanges, *_sectionChanges;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
@@ -68,6 +74,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	self.titleView = self.navigationItem.titleView;
 	self.leftBarButtonItems = self.navigationItem.leftBarButtonItems;
 	self.rightBarButtonItems = self.navigationItem.rightBarButtonItems;
+	
+	// Set LongPressGestureRecognizer to display delete buttons
+	UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(displayDeleteButton)];
+    longPressGestureRecognizer.minimumPressDuration = 0.75;
+    [self.collectionView addGestureRecognizer:longPressGestureRecognizer];
 }
 
 - (void)didReceiveMemoryWarning
@@ -169,6 +180,13 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	return cell;
 }
 
+
+#pragma mark - Collection View editing
+
+- (void)displayDeleteButton
+{
+	//TODO: ...
+}
 
 #pragma mark - Fetched results controller
 

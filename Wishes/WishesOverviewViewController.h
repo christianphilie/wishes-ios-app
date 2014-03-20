@@ -14,4 +14,15 @@
 
 - (void)switchList:(NSString *)category;
 
+@property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
+
+- (IBAction)showSearch:(id)sender;
+
+@property (strong, nonatomic) UIButton *titleButton;
+
+@property (strong, nonatomic) NSArray *leftBarButtonItems, *rightBarButtonItems;
+@property (strong, nonatomic) UIView *titleView;
+
+@property (strong, nonatomic) UIButton *floatingAddButton;
+
 @end

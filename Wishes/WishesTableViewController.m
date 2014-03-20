@@ -23,6 +23,11 @@
 
 @synthesize managedObjectContext;
 
+@synthesize titleButton;
+@synthesize leftBarButtonItems, rightBarButtonItems;
+@synthesize titleView;
+@synthesize floatingAddButton;
+
 
 - (void)viewDidLoad
 {
