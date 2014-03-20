@@ -49,7 +49,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="NN0-hh-qmp" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="914" y="-933"/>
+            <point key="canvasLocation" x="790" y="-933"/>
         </scene>
         <!--Add Wish Category Selection View Controller - Add Wish-->
         <scene sceneID="ic2-i4-oi1">
@@ -82,7 +82,7 @@
                                         </state>
                                         <state key="highlighted" image="ButtonListenH"/>
                                         <connections>
-                                            <segue destination="Tvh-bM-ocF" kind="modal" id="cFg-FW-bmZ"/>
+                                            <segue destination="qBw-31-ear" kind="push" id="yHm-a7-fcI"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FXU-Lf-HPK">
@@ -93,7 +93,7 @@
                                         </state>
                                         <state key="highlighted" image="ButtonWatchH"/>
                                         <connections>
-                                            <segue destination="PWs-tO-wMJ" kind="modal" id="Lbs-2q-6Tr"/>
+                                            <segue destination="N66-E5-fdf" kind="push" id="H1e-W5-K7Z"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NVC-KE-Xhi">
@@ -104,7 +104,7 @@
                                         </state>
                                         <state key="highlighted" image="ButtonReadH"/>
                                         <connections>
-                                            <segue destination="NDk-KY-Pxe" kind="modal" id="E5D-tu-W7r"/>
+                                            <segue destination="RxW-EB-8Mw" kind="push" id="aVf-q6-lEV"/>
                                         </connections>
                                     </button>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hl9-kc-zqM">
@@ -163,6 +163,7 @@
                     </view>
                     <extendedEdge key="edgesForExtendedLayout"/>
                     <navigationItem key="navigationItem" title="Add Wish" id="z9q-XA-ppg">
+                        <barButtonItem key="backBarButtonItem" title="Back" id="Tma-LD-3Ol"/>
                         <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="qvx-yE-tkf">
                             <color key="tintColor" cocoaTouchSystemColor="darkTextColor"/>
                             <connections>
@@ -173,7 +174,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="X5u-a1-D0N" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="393" y="-317"/>
+            <point key="canvasLocation" x="19" y="-317"/>
         </scene>
         <!--Add Watch Wish View Controller - Watch-->
         <scene sceneID="3a2-Ub-MfJ">
@@ -194,7 +195,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Title, Director, Actor ..." minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="2u6-Fy-232">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Title, Director, Actor ..." minimumFontSize="18" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="2u6-Fy-232">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <color key="textColor" red="0.10980392160000001" green="0.61960784310000006" blue="0.96862745100000003" alpha="1" colorSpace="deviceRGB"/>
@@ -519,11 +520,6 @@
                     </tableView>
                     <toolbarItems/>
                     <navigationItem key="navigationItem" title="Watch" id="9aC-yB-3CJ">
-                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="bwU-IH-7dt">
-                            <connections>
-                                <action selector="cancel:" destination="N66-E5-fdf" id="0SJ-uO-vXW"/>
-                            </connections>
-                        </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="fJd-4q-OHU">
                             <connections>
                                 <action selector="saveWish:" destination="N66-E5-fdf" id="t9W-1h-58t"/>
@@ -547,24 +543,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ZOp-5t-uM5" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1418" y="-317"/>
-        </scene>
-        <!--Navigation Controller-->
-        <scene sceneID="ENe-BL-3Jn">
-            <objects>
-                <navigationController definesPresentationContext="YES" id="Tvh-bM-ocF" sceneMemberID="viewController">
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="2ji-ft-kPT">
-                        <rect key="frame" x="0.0" y="0.0" width="0.0" height="44"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                        <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
-                    </navigationBar>
-                    <connections>
-                        <segue destination="qBw-31-ear" kind="relationship" relationship="rootViewController" id="d04-uM-ncE"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="EcY-CH-gxr" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="794" y="-317"/>
+            <point key="canvasLocation" x="860" y="-317"/>
         </scene>
         <!--Add Listen Wish View Controller - Listen-->
         <scene sceneID="CCC-VP-WKP">
@@ -586,7 +565,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Artist, Album, Title ..." minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="YxZ-Gv-BIk">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Artist, Album, Title ..." minimumFontSize="18" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="YxZ-Gv-BIk">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
@@ -903,11 +882,6 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="Listen" id="369-wr-m06">
-                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="FLN-gz-oMr">
-                            <connections>
-                                <action selector="cancel:" destination="qBw-31-ear" id="bzs-D1-KTW"/>
-                            </connections>
-                        </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="X13-vQ-Rtj">
                             <connections>
                                 <action selector="saveWish:" destination="qBw-31-ear" id="WUX-hD-UxV"/>
@@ -929,7 +903,7 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="FRj-P8-g43" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="914" y="-317"/>
+            <point key="canvasLocation" x="464" y="-317"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="VMU-mP-7S1">
@@ -947,7 +921,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="AZi-Sm-Lw3" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="269" y="-317"/>
+            <point key="canvasLocation" x="-105" y="-317"/>
         </scene>
         <!--Wishes Collection View Controller - All Wishes-->
         <scene sceneID="8Hd-RS-S8A">
@@ -1014,7 +988,7 @@
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" image="BarButtonIconList" id="iHH-C0-VUa">
                             <connections>
-                                <segue destination="Iqp-fh-4oO" kind="custom" customClass="ChangeViewSegue" id="GKJ-pd-Nia"/>
+                                <segue destination="oaW-Ja-6EF" kind="modal" modalTransitionStyle="crossDissolve" id="k2v-b1-fTH"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -1022,7 +996,7 @@
                 </collectionViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="iqS-Gr-5Op" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="53" y="-933"/>
+            <point key="canvasLocation" x="297" y="-933"/>
         </scene>
         <!--Wishes Table View Controller - All Wishes-->
         <scene sceneID="xB7-cO-Sx8">
@@ -1074,7 +1048,7 @@
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" image="BarButtonIconGrid" id="46S-Fy-xnA">
                             <connections>
-                                <segue destination="GeM-cw-V7h" kind="custom" customClass="ChangeViewSegue" id="mSB-61-iTK"/>
+                                <segue destination="rDb-tS-ScA" kind="modal" modalTransitionStyle="crossDissolve" id="xqZ-Pn-w78"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -1093,7 +1067,7 @@
                     </connections>
                 </searchDisplayController>
             </objects>
-            <point key="canvasLocation" x="441" y="-933"/>
+            <point key="canvasLocation" x="-265" y="-933"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="GYy-Xl-gGu">
@@ -1112,7 +1086,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="wvw-Zi-MxN" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-285" y="-933"/>
+            <point key="canvasLocation" x="-379" y="-933"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="H0S-tY-oeD">
@@ -1130,7 +1104,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Hy8-df-P9U" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="268" y="-1557"/>
+            <point key="canvasLocation" x="-106" y="-1533"/>
         </scene>
         <!--Select List View Controller - Wish Lists-->
         <scene sceneID="2lp-Ty-ita">
@@ -1423,45 +1397,9 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rMH-ib-VLM" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="393" y="-1557"/>
+            <point key="canvasLocation" x="19" y="-1533"/>
         </scene>
-        <!--Navigation Controller-->
-        <scene sceneID="ENl-c1-K8X">
-            <objects>
-                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="PWs-tO-wMJ" sceneMemberID="viewController">
-                    <toolbarItems/>
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="fLA-z3-kcQ">
-                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                        <color key="tintColor" red="0.10980392160000001" green="0.61960784310000006" blue="0.96862745100000003" alpha="1" colorSpace="deviceRGB"/>
-                    </navigationBar>
-                    <nil name="viewControllers"/>
-                    <connections>
-                        <segue destination="N66-E5-fdf" kind="relationship" relationship="rootViewController" id="Py7-yO-chd"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="MkC-YS-ltK" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1304" y="-317"/>
-        </scene>
-        <!--Navigation Controller-->
-        <scene sceneID="gTc-9i-529">
-            <objects>
-                <navigationController definesPresentationContext="YES" id="NDk-KY-Pxe" sceneMemberID="viewController">
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="j8R-Vn-s2I">
-                        <rect key="frame" x="0.0" y="0.0" width="0.0" height="44"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                        <color key="tintColor" red="1" green="0.47843137254901957" blue="0.11372549019607843" alpha="1" colorSpace="calibratedRGB"/>
-                    </navigationBar>
-                    <connections>
-                        <segue destination="RxW-EB-8Mw" kind="relationship" relationship="rootViewController" id="Ja1-Ag-Rea"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="EN1-Vj-dLI" userLabel="First Responder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1822" y="-317"/>
-        </scene>
-        <!--Add Read Wish View Controller - Listen-->
+        <!--Add Read Wish View Controller - Read-->
         <scene sceneID="Z2d-3M-Ufo">
             <objects>
                 <tableViewController id="RxW-EB-8Mw" customClass="AddReadWishViewController" sceneMemberID="viewController">
@@ -1480,7 +1418,7 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Author, Title, ..." minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="ZMn-dZ-Br0">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Author, Title, ..." minimumFontSize="18" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="ZMn-dZ-Br0">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <color key="textColor" red="1" green="0.47843137250000001" blue="0.1137254902" alpha="1" colorSpace="calibratedRGB"/>
@@ -1777,12 +1715,7 @@
                             <outlet property="delegate" destination="RxW-EB-8Mw" id="5bl-MB-33O"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Listen" id="GQR-Ir-Sd3">
-                        <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="uic-bJ-RxY">
-                            <connections>
-                                <action selector="cancel:" destination="RxW-EB-8Mw" id="iFl-gC-Ft6"/>
-                            </connections>
-                        </barButtonItem>
+                    <navigationItem key="navigationItem" title="Read" id="GQR-Ir-Sd3">
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="dhb-vk-mE0">
                             <connections>
                                 <action selector="saveWish:" destination="RxW-EB-8Mw" id="hRg-Qd-YoP"/>
@@ -1803,7 +1736,25 @@
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="OrM-bG-J7S" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1935" y="-317"/>
+            <point key="canvasLocation" x="1253" y="-317"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="zoJ-bO-hHE">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="rDb-tS-ScA" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="a7K-tM-FsB">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="GeM-cw-V7h" kind="relationship" relationship="rootViewController" id="bh9-6v-3vq"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="8dd-rP-dp1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="185" y="-933"/>
         </scene>
     </scenes>
     <resources>
@@ -1855,7 +1806,6 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="GKJ-pd-Nia"/>
         <segue reference="rVh-8G-jUI"/>
     </inferredMetricsTieBreakers>
 </document>

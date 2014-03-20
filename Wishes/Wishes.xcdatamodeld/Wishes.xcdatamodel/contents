@@ -50,11 +50,12 @@
         <attribute name="link" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="rating" attributeType="Integer 16" minValueString="0" maxValueString="6" defaultValueString="1" syncable="YES"/>
         <attribute name="recommendedBy" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="sublabel" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="title" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
     </entity>
     <fetchRequest name="Biggest" entity="Wish" predicateString="rating == 6"/>
     <elements>
-        <element name="AchieveWish" positionX="-63" positionY="72" width="128" height="43"/>
+        <element name="AchieveWish" positionX="-63" positionY="72" width="128" height="45"/>
         <element name="DoWish" positionX="79" positionY="72" width="128" height="45"/>
         <element name="EatWish" positionX="223" positionY="144" width="128" height="73"/>
         <element name="LearnWish" positionX="223" positionY="72" width="128" height="45"/>
@@ -64,6 +65,6 @@
         <element name="ReadWish" positionX="567" positionY="-18" width="128" height="73"/>
         <element name="TravelWish" positionX="-63" positionY="144" width="128" height="133"/>
         <element name="WatchWish" positionX="423" positionY="-18" width="128" height="103"/>
-        <element name="Wish" positionX="79" positionY="-190" width="128" height="223"/>
+        <element name="Wish" positionX="79" positionY="-190" width="128" height="240"/>
     </elements>
 </model>
