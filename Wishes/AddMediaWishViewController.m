@@ -7,6 +7,8 @@
 //
 
 #import "AddMediaWishViewController.h"
+
+#import "HiddenTableViewCell.h"
 #import <MobileCoreServices/UTCoreTypes.h>
 
 @interface AddMediaWishViewController () 
@@ -39,6 +41,9 @@
 	self.rating = @1;
 }
 
+
+#pragma mark - Table View layout adjustments
+
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
 	// Adjust row height for image
@@ -46,8 +51,36 @@
 		return imgHeight;
 	}
 	
+	// Hide detail cells
+	if (detailsShown) {
+		if (indexPath.section == 2) {
+			return 0.0;
+		}
+	} else {
+		if (indexPath.section >= 3) {
+			return 0.0;
+		}
+	}
+	
 	return [super tableView:tableView heightForRowAtIndexPath:indexPath];
 }
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	// Hide detail cells
+	if (detailsShown) {
+		if (indexPath.section == 2) {
+			return [[HiddenTableViewCell alloc] init];
+		}
+	} else {
+		if (indexPath.section >= 3) {
+			return [[HiddenTableViewCell alloc] init];
+		}
+	}
+	
+	return [super tableView:tableView cellForRowAtIndexPath:indexPath];
+}
+
 
 #pragma mark - Editing
 
@@ -143,6 +176,14 @@
 		}];
 	}
 	buttonsViewShown = !buttonsViewShown;
+}
+
+- (void)showDetails
+{
+	detailsShown = YES;
+	[self.tableView beginUpdates];
+	[self.tableView endUpdates];
+	[self.tableView reloadData];
 }
 
 

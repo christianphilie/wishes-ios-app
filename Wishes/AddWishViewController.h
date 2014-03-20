@@ -12,7 +12,7 @@
 	
 #pragma mark - Helper variables
 	
-	BOOL moreInfoShown;
+	BOOL detailsShown;
 	
 }
 

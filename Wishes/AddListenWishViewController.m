@@ -36,7 +36,7 @@
 
 - (IBAction)labelEditChanged:(id)sender
 {
-	if (!moreInfoShown)
+	if (!detailsShown)
 	{
 		self.label = self.mainField.text;
 	}
@@ -68,6 +68,11 @@
 - (IBAction)starPressed:(id)sender
 {
 	[super starPressed:sender];
+}
+
+- (IBAction)showDetails:(id)sender
+{
+	[super showDetails];
 }
 
 

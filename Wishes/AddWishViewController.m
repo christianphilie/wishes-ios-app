@@ -18,7 +18,7 @@
 {
     [super viewDidLoad];
 	
-	moreInfoShown = NO;
+	detailsShown = NO;
 }
 
 

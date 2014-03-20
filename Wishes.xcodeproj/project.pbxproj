@@ -36,6 +36,7 @@
 		AAC3367518D8683F00C3214A /* WishCollectionViewHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC3367418D8683F00C3214A /* WishCollectionViewHeader.m */; };
 		AAC502AD18C54705009239DA /* ChangeViewSegue.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC502AC18C54705009239DA /* ChangeViewSegue.m */; };
 		AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */; };
+		AAD4E29518DB4A6100B4937C /* HiddenTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD4E29418DB4A6100B4937C /* HiddenTableViewCell.m */; };
 		AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFF718D9C22400181AEF /* WishesHandler.m */; };
 		AAE7AFFB18D9CD0000181AEF /* MediaWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFA18D9CD0000181AEF /* MediaWish.m */; };
 		AAE7AFFE18D9CD0100181AEF /* AchieveWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFD18D9CD0100181AEF /* AchieveWish.m */; };
@@ -109,6 +110,8 @@
 		AAC502AC18C54705009239DA /* ChangeViewSegue.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ChangeViewSegue.m; sourceTree = "<group>"; };
 		AAC55B4A18C525E7009B0B0A /* WishCollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishCollectionViewCell.h; sourceTree = "<group>"; };
 		AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishCollectionViewCell.m; sourceTree = "<group>"; };
+		AAD4E29318DB4A6100B4937C /* HiddenTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HiddenTableViewCell.h; sourceTree = "<group>"; };
+		AAD4E29418DB4A6100B4937C /* HiddenTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HiddenTableViewCell.m; sourceTree = "<group>"; };
 		AAE7AFF618D9C22400181AEF /* WishesHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishesHandler.h; sourceTree = "<group>"; };
 		AAE7AFF718D9C22400181AEF /* WishesHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishesHandler.m; sourceTree = "<group>"; };
 		AAE7AFF918D9CD0000181AEF /* MediaWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MediaWish.h; sourceTree = "<group>"; };
@@ -233,6 +236,8 @@
 				AAA98E6A18DA458700186C6F /* AddReadWishViewController.m */,
 				AA55489318C54FB500939DE7 /* AddWatchWishViewController.h */,
 				AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */,
+				AAD4E29318DB4A6100B4937C /* HiddenTableViewCell.h */,
+				AAD4E29418DB4A6100B4937C /* HiddenTableViewCell.m */,
 			);
 			name = "Add & Edit Wish";
 			sourceTree = "<group>";
@@ -451,6 +456,7 @@
 				AAE7B00118D9CD0100181AEF /* DoWish.m in Sources */,
 				AA13C1CE18D9E93A00C15E97 /* AddMediaWishViewController.m in Sources */,
 				AAE7B00D18D9CD0100181AEF /* Wish.m in Sources */,
+				AAD4E29518DB4A6100B4937C /* HiddenTableViewCell.m in Sources */,
 				AA89861B18A7C33200F788D1 /* AppDelegate.m in Sources */,
 				AAA98E6B18DA458700186C6F /* AddReadWishViewController.m in Sources */,
 				AAE7B01018D9CD0100181AEF /* PurchaseWish.m in Sources */,

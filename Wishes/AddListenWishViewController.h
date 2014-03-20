@@ -44,4 +44,7 @@
 - (IBAction)pastePasteboardContent:(id)sender;
 - (IBAction)requestAPISearch:(id)sender;
 
+- (IBAction)showDetails:(id)sender;
+
+
 @end

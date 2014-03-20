@@ -45,4 +45,6 @@
 - (IBAction)pastePasteboardContent:(id)sender;
 - (IBAction)requestArtworkLookup:(id)sender;
 
+- (IBAction)showDetails:(id)sender;
+
 @end

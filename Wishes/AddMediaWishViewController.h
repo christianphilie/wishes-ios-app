@@ -56,6 +56,7 @@
 - (void)textViewDidEndEditing:(UITextView *)textView;
 - (void)insertImage:(UIImage *)pickedImage;
 - (void)toggleButtonsView;
+- (void)showDetails;
 
 
 #pragma mark - Saving Wish
