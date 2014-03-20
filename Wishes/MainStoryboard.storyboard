@@ -881,7 +881,6 @@
                         <outlet property="genreField" destination="4Bn-a3-lzg" id="aK5-mt-rXt"/>
                         <outlet property="mainField" destination="YxZ-Gv-BIk" id="MyY-Bg-CdN"/>
                         <outlet property="mediaContentView" destination="G7G-ad-rPj" id="QzU-dP-NSM"/>
-                        <outlet property="mediaContentViewContainerCell" destination="5Cl-sf-suN" id="Apj-uO-wEz"/>
                         <outlet property="quoteView" destination="jFH-RZ-47d" id="eGI-tA-lfk"/>
                         <outlet property="recommendedField" destination="O1S-NM-aUi" id="STO-lQ-7wz"/>
                         <outlet property="trackField" destination="zjF-tl-Ei2" id="ma1-wZ-q5Z"/>
