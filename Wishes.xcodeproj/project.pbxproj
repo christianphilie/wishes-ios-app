@@ -211,6 +211,8 @@
 				AA89864318A7C34E00F788D1 /* WishesTableViewController.m */,
 				AA12606118C4D72C008F7F7F /* WishesCollectionViewController.h */,
 				AA12606218C4D72C008F7F7F /* WishesCollectionViewController.m */,
+				AAC502AB18C54705009239DA /* ChangeViewSegue.h */,
+				AAC502AC18C54705009239DA /* ChangeViewSegue.m */,
 				AAC3367618D8685A00C3214A /* Layout */,
 			);
 			name = Overview;
@@ -340,8 +342,6 @@
 			children = (
 				AAE99EF718BDF5380005A36A /* SelectListViewController.h */,
 				AAE99EF818BDF5380005A36A /* SelectListViewController.m */,
-				AAC502AB18C54705009239DA /* ChangeViewSegue.h */,
-				AAC502AC18C54705009239DA /* ChangeViewSegue.m */,
 			);
 			name = "List Select";
 			sourceTree = "<group>";

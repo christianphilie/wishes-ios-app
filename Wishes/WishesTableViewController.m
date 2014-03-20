@@ -12,7 +12,10 @@
 #import "SelectListViewController.h"
 #import "Wish.h"
 
-@interface WishesTableViewController ()
+@interface WishesTableViewController () {
+	
+	float floatingButtonYPosition;
+}
 
 @end
 
@@ -41,15 +44,19 @@
 	self.titleButton.frame = CGRectMake(0, 0, 120, 40);
 	self.navigationItem.titleView = self.titleButton;
 	
+	// Add floating button
+	floatingButtonYPosition = [UIScreen mainScreen].bounds.size.height - 80.0;
+	self.floatingAddButton = [UIButton buttonWithType:UIButtonTypeCustom];
+    self.floatingAddButton.frame = CGRectMake(132.0, floatingButtonYPosition, 56.0, 56.0);
+    self.floatingAddButton.backgroundColor = [UIColor clearColor];
+    [self.floatingAddButton setImage:[UIImage imageNamed:@"AddCircleButton"] forState:UIControlStateNormal];
+    [self.floatingAddButton addTarget:self action:@selector(showAddNavigationController) forControlEvents:UIControlEventTouchDown];
+    [self.view insertSubview:self.floatingAddButton aboveSubview:self.view];
+	
 	// Prepare search bar
 	self.searchBar = [[UISearchBar alloc] initWithFrame:CGRectMake(0, 0, CGRectGetWidth(self.view.frame), 44)];
 	self.searchBar.autocorrectionType = UITextAutocorrectionTypeNo;
 	self.searchBar.delegate = self;
-	
-	// Add search button to navigaton bar
-	UIBarButtonItem *searchButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemSearch target:self
-																				  action:@selector(showSearch)];
-	[self.navigationItem setLeftBarButtonItems:@[self.navigationItem.leftBarButtonItem, searchButton]];
 	self.titleView = self.navigationItem.titleView;
 	self.leftBarButtonItems = self.navigationItem.leftBarButtonItems;
 	self.rightBarButtonItems = self.navigationItem.rightBarButtonItems;
@@ -87,6 +94,14 @@
 		ListenWishDetailViewController *dvc = (ListenWishDetailViewController *)[segue destinationViewController];
 		dvc.wish = selectedWish;
 	}
+}
+
+- (void)showAddNavigationController
+{
+	UINavigationController *addNavigationController = [self.storyboard instantiateViewControllerWithIdentifier:@"AddNavigationController"];
+    
+	[addNavigationController setModalPresentationStyle:UIModalPresentationFullScreen];
+	[self presentViewController:addNavigationController animated:YES completion:nil];
 }
 
 - (void)showSelectListViewController
@@ -159,11 +174,22 @@
 	cell.imageView.image = [UIImage imageWithData:wish.image];
 }
 
+
+#pragma mark - Table View layout
+
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
 	return 66.0;
 }
 
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView
+{
+	CGRect tableBounds = self.tableView.bounds;
+    CGRect floatingAddButtonFrame = self.floatingAddButton.frame;
+    floatingAddButtonFrame.origin.y = floatingButtonYPosition + tableBounds.origin.y;
+    self.floatingAddButton.frame = floatingAddButtonFrame;
+	[self.view bringSubviewToFront:self.floatingAddButton];
+}
 
 #pragma mark - Table View editing
 
@@ -338,7 +364,7 @@
 
 #pragma mark - Search bar
 
-- (void)showSearch
+- (IBAction)showSearch:(id)sender
 {
 	[UIView animateWithDuration:0.2 animations:^{
 		self.navigationItem.titleView.alpha = 0.0;

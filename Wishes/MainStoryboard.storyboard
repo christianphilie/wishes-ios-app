@@ -67,70 +67,15 @@
                                 <rect key="frame" x="0.0" y="-64" width="320" height="480"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FXU-Lf-HPK">
-                                        <rect key="frame" x="115" y="92" width="91" height="91"/>
+                                    <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Select a category:" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0FA-dY-CLL">
+                                        <rect key="frame" x="20" y="85" width="280" height="21"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonWatch">
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted" image="ButtonWatchH"/>
-                                        <connections>
-                                            <segue destination="PWs-tO-wMJ" kind="modal" id="Lbs-2q-6Tr"/>
-                                        </connections>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Inj-kx-58C">
-                                        <rect key="frame" x="13" y="296" width="91" height="91"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonEat">
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted" image="ButtonEatH"/>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cbs-t2-RCu">
-                                        <rect key="frame" x="115" y="296" width="91" height="91"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonPurchase">
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted" image="ButtonPurchaseH"/>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j5X-iq-mDH">
-                                        <rect key="frame" x="217" y="296" width="91" height="91"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonTravel">
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted" image="ButtonTravelH"/>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RfO-Xg-owJ">
-                                        <rect key="frame" x="217" y="194" width="91" height="91"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonLearn">
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted" image="ButtonLearnH"/>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hl9-kc-zqM">
-                                        <rect key="frame" x="13" y="194" width="91" height="91"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonAchieve">
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted" image="ButtonAchieveH"/>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NVC-KE-Xhi">
-                                        <rect key="frame" x="217" y="92" width="91" height="91"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonRead">
-                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
-                                        </state>
-                                        <state key="highlighted" image="ButtonReadH"/>
-                                        <connections>
-                                            <segue destination="NDk-KY-Pxe" kind="modal" id="E5D-tu-W7r"/>
-                                        </connections>
-                                    </button>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
+                                        <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="TBy-6n-dHv">
-                                        <rect key="frame" x="13" y="92" width="91" height="91"/>
+                                        <rect key="frame" x="13" y="124" width="91" height="91"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <state key="normal" image="ButtonListen">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
@@ -140,29 +85,75 @@
                                             <segue destination="Tvh-bM-ocF" kind="modal" id="cFg-FW-bmZ"/>
                                         </connections>
                                     </button>
+                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="FXU-Lf-HPK">
+                                        <rect key="frame" x="115" y="124" width="91" height="91"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <state key="normal" image="ButtonWatch">
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted" image="ButtonWatchH"/>
+                                        <connections>
+                                            <segue destination="PWs-tO-wMJ" kind="modal" id="Lbs-2q-6Tr"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NVC-KE-Xhi">
+                                        <rect key="frame" x="217" y="124" width="91" height="91"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <state key="normal" image="ButtonRead">
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted" image="ButtonReadH"/>
+                                        <connections>
+                                            <segue destination="NDk-KY-Pxe" kind="modal" id="E5D-tu-W7r"/>
+                                        </connections>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hl9-kc-zqM">
+                                        <rect key="frame" x="13" y="226" width="91" height="91"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <state key="normal" image="ButtonAchieve">
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted" image="ButtonAchieveH"/>
+                                    </button>
                                     <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cmp-ji-aLu">
-                                        <rect key="frame" x="115" y="194" width="91" height="91"/>
+                                        <rect key="frame" x="115" y="226" width="91" height="91"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <state key="normal" image="ButtonDo">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
                                         <state key="highlighted" image="ButtonDoH"/>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="MgK-pm-Ssw">
-                                        <rect key="frame" x="176" y="394" width="76" height="76"/>
+                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RfO-Xg-owJ">
+                                        <rect key="frame" x="217" y="226" width="91" height="91"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonCamera">
+                                        <state key="normal" image="ButtonLearn">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
-                                        <state key="highlighted" image="ButtonCameraH"/>
+                                        <state key="highlighted" image="ButtonLearnH"/>
                                     </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="JKK-Pd-aRV">
-                                        <rect key="frame" x="64" y="394" width="76" height="76"/>
+                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Inj-kx-58C">
+                                        <rect key="frame" x="13" y="328" width="91" height="91"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <state key="normal" image="ButtonClipboard">
+                                        <state key="normal" image="ButtonEat">
                                             <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                         </state>
-                                        <state key="highlighted" image="ButtonClipboardH"/>
+                                        <state key="highlighted" image="ButtonEatH"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Cbs-t2-RCu">
+                                        <rect key="frame" x="115" y="328" width="91" height="91"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <state key="normal" image="ButtonPurchase">
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted" image="ButtonPurchaseH"/>
+                                    </button>
+                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="j5X-iq-mDH">
+                                        <rect key="frame" x="217" y="328" width="91" height="91"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <state key="normal" image="ButtonTravel">
+                                            <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                        </state>
+                                        <state key="highlighted" image="ButtonTravelH"/>
                                     </button>
                                 </subviews>
                                 <color key="backgroundColor" red="0.98039215686274506" green="0.98039215686274506" blue="0.98039215686274506" alpha="1" colorSpace="calibratedRGB"/>
@@ -967,15 +958,14 @@
                         </connections>
                     </collectionView>
                     <navigationItem key="navigationItem" title="All Wishes" id="ujn-Uz-uJh">
-                        <barButtonItem key="leftBarButtonItem" image="BarButtonIconList" id="p01-nt-rX5">
-                            <inset key="imageInsets" minX="0.0" minY="0.0" maxX="-12" maxY="0.0"/>
+                        <barButtonItem key="leftBarButtonItem" systemItem="search" id="jMQ-0O-nsG">
                             <connections>
-                                <segue destination="Iqp-fh-4oO" kind="custom" identifier="toList" customClass="ChangeViewSegue" id="N4f-hf-JdW"/>
+                                <action selector="showSearch:" destination="GeM-cw-V7h" id="MwO-7A-VoO"/>
                             </connections>
                         </barButtonItem>
-                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="k12-oT-H9j">
+                        <barButtonItem key="rightBarButtonItem" image="BarButtonIconList" id="iHH-C0-VUa">
                             <connections>
-                                <segue destination="bGW-wy-cES" kind="modal" id="udb-ka-3bE"/>
+                                <segue destination="Iqp-fh-4oO" kind="custom" customClass="ChangeViewSegue" id="GKJ-pd-Nia"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -1028,15 +1018,14 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="All Wishes" id="GuN-QY-lHd">
-                        <barButtonItem key="leftBarButtonItem" image="BarButtonIconGrid" id="hmJ-ut-eaO">
-                            <inset key="imageInsets" minX="0.0" minY="0.0" maxX="-10" maxY="0.0"/>
+                        <barButtonItem key="leftBarButtonItem" systemItem="search" id="kVy-fx-q4a">
                             <connections>
-                                <segue destination="GeM-cw-V7h" kind="custom" identifier="toGrid" customClass="ChangeViewSegue" id="rLS-eh-4f2"/>
+                                <action selector="showSearch:" destination="Iqp-fh-4oO" id="lfF-6h-9jG"/>
                             </connections>
                         </barButtonItem>
-                        <barButtonItem key="rightBarButtonItem" systemItem="add" id="JXs-cN-dkV">
+                        <barButtonItem key="rightBarButtonItem" image="BarButtonIconGrid" id="46S-Fy-xnA">
                             <connections>
-                                <segue destination="bGW-wy-cES" kind="modal" id="hUc-D0-s5v"/>
+                                <segue destination="GeM-cw-V7h" kind="custom" customClass="ChangeViewSegue" id="mSB-61-iTK"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -1749,9 +1738,7 @@
         <image name="ButtonAchieve" width="93" height="93"/>
         <image name="ButtonAchieveH" width="93" height="93"/>
         <image name="ButtonCamera" width="61" height="61"/>
-        <image name="ButtonCameraH" width="61" height="61"/>
         <image name="ButtonClipboard" width="61" height="61"/>
-        <image name="ButtonClipboardH" width="61" height="61"/>
         <image name="ButtonDo" width="93" height="93"/>
         <image name="ButtonDoH" width="93" height="93"/>
         <image name="ButtonEat" width="93" height="93"/>
@@ -1794,8 +1781,7 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="hUc-D0-s5v"/>
-        <segue reference="N4f-hf-JdW"/>
-        <segue reference="1RE-qt-ykl"/>
+        <segue reference="GKJ-pd-Nia"/>
+        <segue reference="rVh-8G-jUI"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -13,10 +13,13 @@
 
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 
+- (IBAction)showSearch:(id)sender;
 @property (strong, nonatomic) UIButton *titleButton;
 @property (strong, nonatomic) UISearchBar *searchBar;
 
 @property (strong, nonatomic) NSArray *leftBarButtonItems, *rightBarButtonItems;
 @property (strong, nonatomic) UIView *titleView;
+
+@property (weak, nonatomic) IBOutlet UIButton *floatingAddButton;
 
 @end
