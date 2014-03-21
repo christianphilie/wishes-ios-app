@@ -76,8 +76,8 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	self.rightBarButtonItems = self.navigationItem.rightBarButtonItems;
 	
 	// Set LongPressGestureRecognizer to display delete buttons
-	UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(displayDeleteButton)];
-    longPressGestureRecognizer.minimumPressDuration = 0.75;
+	UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(displayDeleteButton:)];
+    longPressGestureRecognizer.minimumPressDuration = 1.0;
     [self.collectionView addGestureRecognizer:longPressGestureRecognizer];
 }
 
@@ -183,10 +183,14 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 #pragma mark - Collection View editing
 
-- (void)displayDeleteButton
+- (void)displayDeleteButton:(UILongPressGestureRecognizer *)gestureRecognizer
 {
-	//TODO: ...
+	//TODO: just display delete button at first
+	NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:[gestureRecognizer locationInView:self.collectionView]];
+	[self.managedObjectContext deleteObject:[self.fetchedResultsController objectAtIndexPath:indexPath]];
+	//TODO: crashes when last item in section
 }
+
 
 #pragma mark - Fetched results controller
 
