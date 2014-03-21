@@ -105,7 +105,6 @@
 }
 
 
-
 #pragma mark - Get Pasteboard Content
 
 - (IBAction)pastePasteboardContent:(id)sender
@@ -113,11 +112,19 @@
 	[super pastePasteboardContent:sender];
 }
 
+
 #pragma mark - API Search
 
-- (IBAction)requestAPISearch:(id)sender
+- (NSDictionary *)collectSearchInfos
 {
-	[self fetchArtworkAndInfoFromiTunesAPI];
+	return @{
+			 @"main"		: self.mainField.text,
+			 @"artist"		: self.artistField.text,
+			 @"album"		: self.albumField.text,
+			 @"track"		: self.trackField.text,
+			 @"year"		: self.yearField.text,
+			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
+			 };
 }
 
 @end

@@ -31,8 +31,4 @@
 @property (weak, nonatomic) IBOutlet UITextField *yearField;
 
 
-#pragma mark - API Search
-
-- (void)fetchArtworkAndInfoFromiTunesAPI;
-
 @end

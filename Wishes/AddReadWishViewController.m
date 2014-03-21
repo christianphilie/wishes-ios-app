@@ -14,6 +14,7 @@
 
 @implementation AddReadWishViewController
 
+
 #pragma mark - View functions
 
 - (void)viewDidLoad
@@ -107,11 +108,18 @@
 	[super pastePasteboardContent:sender];
 }
 
+
 #pragma mark - API Search
 
-- (IBAction)requestArtworkLookup:(id)sender
+- (NSDictionary *)collectSearchInfos
 {
-	[self fetchArtworkAndInfoFromiTunesAPI];
+	return @{
+			 @"main"		: self.mainField.text,
+			 @"author"		: self.authorField.text,
+			 @"title"		: self.titleField.text,
+			 @"year"		: self.yearField.text,
+			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
+			 };
 }
 
 @end

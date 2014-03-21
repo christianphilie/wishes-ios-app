@@ -42,7 +42,6 @@
 
 - (IBAction)requestImagePicker:(id)sender;
 - (IBAction)pastePasteboardContent:(id)sender;
-- (IBAction)requestAPISearch:(id)sender;
 
 - (IBAction)showDetails:(id)sender;
 

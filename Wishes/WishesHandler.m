@@ -42,10 +42,16 @@
 					@"Read": @{@"title": @"Read", @"entity": @"ReadWish", @"color": [UIColor colorWithRed:1 green:0.478 blue:0.114 alpha:1.0]},
 					@"Travel": @{@"title": @"Travel", @"entity": @"TravelWish", @"color": [UIColor colorWithRed:0.278 green:0.906 blue:0.263 alpha:1.0]},
 					@"Watch": @{@"title": @"Watch", @"entity": @"WatchWish", @"color": [UIColor colorWithRed:0.11 green:0.62 blue:0.969 alpha:1.0]},
-					
 					};
 	
     return _categories;
+}
+
+- (NSString *)stringForCategory:(Category)category
+{
+	switch (category) {
+	} //TODO:...
+	return @"";
 }
 
 

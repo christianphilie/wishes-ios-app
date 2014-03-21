@@ -103,9 +103,17 @@
 
 #pragma mark - API Search
 
-- (IBAction)requestArtworkLookup:(id)sender
+- (NSDictionary *)collectSearchInfos
 {
-	[self fetchArtworkAndInfoFromiTunesAPI];
+	return @{
+			 @"main"		: self.mainField.text,
+			 @"title"		: self.titleField.text,
+			 @"year"		: self.yearField.text,
+			 @"director"	: self.directorField.text,
+			 @"producer"	: self.producerField.text,
+			 @"actor"		: self.actorField.text,
+			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
+			 };
 }
 
 @end

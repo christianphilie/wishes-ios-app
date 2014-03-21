@@ -9,6 +9,7 @@
 #import "AddWishViewController.h"
 
 #import "HiddenTableViewCell.h"
+#import "ResultsCollectionViewController.h"
 #import <MobileCoreServices/UTCoreTypes.h>
 
 @interface AddWishViewController ()
@@ -38,6 +39,17 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.category][@"color"];
+}
+
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+	if ([segue.identifier isEqualToString:@"searchAPIs"])
+	{
+		ResultsCollectionViewController *resultsCollectionViewController = (ResultsCollectionViewController *)[segue destinationViewController];
+		resultsCollectionViewController.category = self.category;
+		resultsCollectionViewController.searchInfos = [self collectSearchInfos];
+	}
 }
 
 
@@ -287,8 +299,17 @@
 	}
 }
 
+#pragma mark - API Search
+
+- (NSDictionary *)collectSearchInfos
+{
+	return [[NSDictionary alloc] init];
+}
+
 
 #pragma mark - Helper functions
+
+//TODO: put these into WishesHandler
 
 - (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock
 {

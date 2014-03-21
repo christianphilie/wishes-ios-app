@@ -36,6 +36,8 @@
 		AAC3367518D8683F00C3214A /* WishCollectionViewHeader.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC3367418D8683F00C3214A /* WishCollectionViewHeader.m */; };
 		AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */; };
 		AAD4E29518DB4A6100B4937C /* HiddenTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD4E29418DB4A6100B4937C /* HiddenTableViewCell.m */; };
+		AAD4E29818DBB90900B4937C /* ResultsCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD4E29718DBB90900B4937C /* ResultsCollectionViewController.m */; };
+		AAD4E29F18DC4CDD00B4937C /* ResultCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD4E29E18DC4CDD00B4937C /* ResultCollectionViewCell.m */; };
 		AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFF718D9C22400181AEF /* WishesHandler.m */; };
 		AAE7AFFB18D9CD0000181AEF /* MediaWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFA18D9CD0000181AEF /* MediaWish.m */; };
 		AAE7AFFE18D9CD0100181AEF /* AchieveWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFD18D9CD0100181AEF /* AchieveWish.m */; };
@@ -109,6 +111,10 @@
 		AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishCollectionViewCell.m; sourceTree = "<group>"; };
 		AAD4E29318DB4A6100B4937C /* HiddenTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HiddenTableViewCell.h; sourceTree = "<group>"; };
 		AAD4E29418DB4A6100B4937C /* HiddenTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = HiddenTableViewCell.m; sourceTree = "<group>"; };
+		AAD4E29618DBB90900B4937C /* ResultsCollectionViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ResultsCollectionViewController.h; sourceTree = "<group>"; };
+		AAD4E29718DBB90900B4937C /* ResultsCollectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ResultsCollectionViewController.m; sourceTree = "<group>"; };
+		AAD4E29D18DC4CDD00B4937C /* ResultCollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ResultCollectionViewCell.h; sourceTree = "<group>"; };
+		AAD4E29E18DC4CDD00B4937C /* ResultCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ResultCollectionViewCell.m; sourceTree = "<group>"; };
 		AAE7AFF618D9C22400181AEF /* WishesHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishesHandler.h; sourceTree = "<group>"; };
 		AAE7AFF718D9C22400181AEF /* WishesHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishesHandler.m; sourceTree = "<group>"; };
 		AAE7AFF918D9CD0000181AEF /* MediaWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MediaWish.h; sourceTree = "<group>"; };
@@ -219,6 +225,7 @@
 		AA235BB618A861510056F8D3 /* Add & Edit Wish */ = {
 			isa = PBXGroup;
 			children = (
+				AAD4E29918DC4C9E00B4937C /* API Search */,
 				AA235B6518A855630056F8D3 /* AddWishCategorySelectionViewController.h */,
 				AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */,
 				AA13C1C918D9E7BD00C15E97 /* AddWishViewController.h */,
@@ -335,6 +342,17 @@
 				AAC3367418D8683F00C3214A /* WishCollectionViewHeader.m */,
 			);
 			name = Layout;
+			sourceTree = "<group>";
+		};
+		AAD4E29918DC4C9E00B4937C /* API Search */ = {
+			isa = PBXGroup;
+			children = (
+				AAD4E29D18DC4CDD00B4937C /* ResultCollectionViewCell.h */,
+				AAD4E29E18DC4CDD00B4937C /* ResultCollectionViewCell.m */,
+				AAD4E29618DBB90900B4937C /* ResultsCollectionViewController.h */,
+				AAD4E29718DBB90900B4937C /* ResultsCollectionViewController.m */,
+			);
+			name = "API Search";
 			sourceTree = "<group>";
 		};
 		AAED01D618BE024000EF0495 /* List Select */ = {
@@ -464,7 +482,9 @@
 				AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */,
 				AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */,
 				AAE7B01918D9CD0200181AEF /* ListenWish.m in Sources */,
+				AAD4E29F18DC4CDD00B4937C /* ResultCollectionViewCell.m in Sources */,
 				AA89864618A7C34E00F788D1 /* WishesTableViewController.m in Sources */,
+				AAD4E29818DBB90900B4937C /* ResultsCollectionViewController.m in Sources */,
 				AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */,
 				AAE7B00718D9CD0100181AEF /* LearnWish.m in Sources */,
 				AA89861718A7C33200F788D1 /* main.m in Sources */,

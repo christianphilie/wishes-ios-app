@@ -12,7 +12,7 @@
 
 @interface AddWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate> {
 	
-#pragma mark - Helper variables
+	#pragma mark - Helper variables
 	
 	float imgWidth, imgHeight, JPEGRepresentationQuality;
 	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing;
@@ -73,6 +73,11 @@
 #pragma mark - Get Pasteboard Content
 
 - (IBAction)pastePasteboardContent:(id)sender;
+
+
+#pragma mark - API Search
+
+- (NSDictionary *)collectSearchInfos;
 
 
 #pragma mark - Helper functions

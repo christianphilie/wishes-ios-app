@@ -98,48 +98,4 @@
 }
 
 
-#pragma mark - API Search
-
-- (void)fetchArtworkAndInfoFromiTunesAPI
-{
-	// Build search string
-	NSMutableString *searchString = [NSMutableString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&limit=%d", self.iTunesStoreCountry, self.label, self.iTunesMediaIdentifier, 4];
-	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
-	
-	// Load JSON data from iTunes API
-	NSData *searchData = [NSData dataWithContentsOfURL:searchURL];
-	
-	// Parse received JSON data
-	NSError *error;
-	NSDictionary *jsonObject;
-	if ((jsonObject = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
-		[jsonObject[@"resultCount"] intValue] > 0) {
-		
-		
-		self.iTunesResult = jsonObject[@"results"][0];
-		
-		// Load hi-res artwork from iTunes
-		NSMutableString *artworkLocation = [NSMutableString stringWithString:self.iTunesResult[@"artworkUrl100"]];
-		[artworkLocation replaceOccurrencesOfString:@"100x100"
-										 withString:@"600x600"
-											options:NSLiteralSearch
-											  range:NSMakeRange(0, [artworkLocation length])];
-		
-		NSURL *artworkURL = [NSURL URLWithString:artworkLocation];
-		
-		// Download the image asynchronously
-        [self downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
-			if (succeeded) {
-				// Insert artwork as image
-				[self insertImage:artworkImg];
-            }
-        }];
-		
-		
-		// Set genre from iTunes
-		self.genreField.text = self.iTunesResult[@"primaryGenreName"];
-	}
-}
-
-
 @end

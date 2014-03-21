@@ -16,7 +16,24 @@
 // Designated initializer
 - (instancetype)initWithManagedObjectContext:(NSManagedObjectContext *)context managedObjectModel:(NSManagedObjectModel *)model;
 
+//TODO: switch to enum everywhere to avoid too many NSString comparisons
+enum {
+	All = 0,
+	Biggest = 1,
+	Achieve = 2,
+	Do = 3,
+	Eat = 4,
+	Learn = 5,
+	Listen = 6,
+	Purchase = 7,
+	Read = 8,
+	Travel = 9,
+	Watch = 10
+};
+typedef NSUInteger Category;
+
 @property (readonly, strong, nonatomic) NSDictionary *categories;
 @property (strong, nonatomic) NSString *currentCategory;
+
 
 @end

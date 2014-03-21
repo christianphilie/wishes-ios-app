@@ -41,7 +41,6 @@
 
 - (IBAction)requestImagePicker:(id)sender;
 - (IBAction)pastePasteboardContent:(id)sender;
-- (IBAction)requestArtworkLookup:(id)sender;
 
 - (IBAction)showDetails:(id)sender;
 

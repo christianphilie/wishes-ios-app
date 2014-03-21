@@ -156,7 +156,6 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	// Return the number of rows in the section.
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][section];
 	return [sectionInfo numberOfObjects];
-	//	return [sectionInfo numberOfObjects] + 1;
 }
 
 - (UICollectionReusableView *)collectionView:(UICollectionView *)collectionView viewForSupplementaryElementOfKind:(NSString *)kind atIndexPath:(NSIndexPath *)indexPath
