@@ -46,9 +46,7 @@
 	
 	// Download the image asynchronously
 	[self downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
-		if (succeeded) {
-			[self insertImage:artworkImg];
-		}
+		if (succeeded) [self insertImage:artworkImg];
 	}];
 }
 
