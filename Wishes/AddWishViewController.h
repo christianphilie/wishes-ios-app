@@ -28,6 +28,7 @@
 #pragma mark - Wish attributes
 
 @property (strong, nonatomic) Wish *wish;
+@property (strong, nonatomic) UIColor *color;
 
 @property (strong, nonatomic) NSString *label;
 @property (strong, nonatomic) NSNumber *rating;

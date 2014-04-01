@@ -10,6 +10,7 @@
 
 #import "HiddenTableViewCell.h"
 #import "ResultsCollectionViewController.h"
+#import "DetailTextViewController.h"
 #import <MobileCoreServices/UTCoreTypes.h>
 
 @interface AddWishViewController ()
@@ -38,7 +39,10 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.category][@"color"];
+	self.color = wishesHandler.categories[self.category][@"color"];
+	self.navigationController.navigationBar.tintColor = self.color;
+	[[UITextView appearance] setTextColor:self.color];
+	[[UITextView appearance] setTintColor:self.color];
 	
 	if (self.selectedResult != nil) {
 		[self fillFieldsWithSelectedResultData];
@@ -54,6 +58,17 @@
 		ResultsCollectionViewController *resultsCollectionViewController = (ResultsCollectionViewController *)[segue destinationViewController];
 		resultsCollectionViewController.category = self.category;
 		resultsCollectionViewController.searchInfos = [self collectSearchInfos];
+	}
+	else if ([segue.destinationViewController isKindOfClass:[DetailTextViewController class]])
+	{
+		UILabel *selectedCellLabel = [self.tableView cellForRowAtIndexPath:[self.tableView indexPathForSelectedRow]].contentView.subviews[0];
+		
+		DetailTextViewController *detailTextViewController = ((DetailTextViewController *)segue.destinationViewController);
+		[detailTextViewController setTitleText:segue.identifier];
+		[detailTextViewController setSourceLabel:selectedCellLabel];
+		
+		if (![segue.identifier isEqualToString:selectedCellLabel.text])
+			[detailTextViewController setDetailText:selectedCellLabel.text];
 	}
 }
 

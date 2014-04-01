@@ -543,7 +543,7 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <segue destination="dVY-Vz-qM0" kind="push" id="f02-sL-Nb6"/>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Quote" id="f02-sL-Nb6"/>
                                         </connections>
                                     </tableViewCell>
                                 </cells>
@@ -909,7 +909,7 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <segue destination="dVY-Vz-qM0" kind="push" id="got-ag-aFS"/>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Quote" id="got-ag-aFS"/>
                                         </connections>
                                     </tableViewCell>
                                 </cells>
@@ -2104,7 +2104,7 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <segue destination="dVY-Vz-qM0" kind="push" id="Zca-8f-5pI"/>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Quote" id="Zca-8f-5pI"/>
                                         </connections>
                                     </tableViewCell>
                                 </cells>
@@ -2190,7 +2190,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" bounces="NO" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" text="Lorem ipsum dolor sit er elit lamet, consectetaur cillium adipisicing pecu ..." translatesAutoresizingMaskIntoConstraints="NO" id="O5R-ka-Rp3">
+                            <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" bounces="NO" alwaysBounceVertical="YES" showsHorizontalScrollIndicator="NO" translatesAutoresizingMaskIntoConstraints="NO" id="O5R-ka-Rp3">
                                 <rect key="frame" x="10" y="0.0" width="300" height="480"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
@@ -2430,7 +2430,7 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <segue destination="dVY-Vz-qM0" kind="push" id="REU-ok-V4G"/>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Ingredients" id="REU-ok-V4G"/>
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" id="WNm-No-EaF">
@@ -2450,7 +2450,7 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <segue destination="dVY-Vz-qM0" kind="push" id="UHD-MQ-yxw"/>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Recipe" id="UHD-MQ-yxw"/>
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" id="bdv-pE-Mz3">
@@ -2470,7 +2470,7 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <segue destination="dVY-Vz-qM0" kind="push" id="Eh3-ML-9MG"/>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Desc" id="Eh3-ML-9MG"/>
                                         </connections>
                                     </tableViewCell>
                                 </cells>
@@ -2933,8 +2933,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="UHD-MQ-yxw"/>
-        <segue reference="HQd-Rx-BWM"/>
+        <segue reference="Eh3-ML-9MG"/>
+        <segue reference="zM6-IK-HCn"/>
         <segue reference="rVh-8G-jUI"/>
     </inferredMetricsTieBreakers>
 </document>

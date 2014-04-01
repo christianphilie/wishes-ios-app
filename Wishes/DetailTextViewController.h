@@ -12,4 +12,7 @@
 
 @property (weak, nonatomic) IBOutlet UITextView *detailTextView;
 
+@property (strong, nonatomic) NSString *detailText, *titleText;
+@property (strong, nonatomic) UILabel *sourceLabel;
+
 @end
