@@ -19,7 +19,7 @@
 @property (strong, nonatomic) NSString *category;
 @property (strong, nonatomic) NSDictionary *searchInfos;
 
-@property (strong, nonatomic) NSMutableDictionary *iTunesResults, *wikiResults, *otherResults;
-@property (strong, nonatomic) NSMutableArray *loadedResultsWithImages;
+@property (strong, nonatomic) NSMutableDictionary *iTunesResults, *wikiResults, *otherResults; //TODO: make this MutableArrays instead and input the results' dictionaries' [@"result"] arrays
+@property (strong, nonatomic) NSMutableArray *loadedResultsWithImages; //TODO: actually fill this with results instead of just images
 
 @end

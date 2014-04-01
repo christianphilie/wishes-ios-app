@@ -76,6 +76,32 @@
 }
 
 
+#pragma mark - API Search
+
+- (NSDictionary *)collectSearchInfos
+{
+	return @{
+			 @"main"		: self.mainField.text,
+			 @"artist"		: self.artistField.text,
+			 @"album"		: self.albumField.text,
+			 @"track"		: self.trackField.text,
+			 @"year"		: self.yearField.text,
+			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
+			 };
+}
+
+- (void)fillFieldsWithSelectedResultData
+{
+	NSDictionary *result = self.selectedResult;
+	self.iTunesResult = [NSMutableDictionary dictionaryWithDictionary:result];
+	
+	[self.artistField setText:result[@"artistName"]];
+	[self.albumField setText:result[@"collectionName"]];
+	//TODO: Parse release date year [self.yearField setText:result[@"releaseDate"]];
+	[self.genreField setText:result[@"primaryGenreName"]];
+}
+
+
 #pragma mark - Saving Wish
 
 - (IBAction)saveWish:(id)sender
@@ -112,19 +138,5 @@
 	[super pastePasteboardContent:sender];
 }
 
-
-#pragma mark - API Search
-
-- (NSDictionary *)collectSearchInfos
-{
-	return @{
-			 @"main"		: self.mainField.text,
-			 @"artist"		: self.artistField.text,
-			 @"album"		: self.albumField.text,
-			 @"track"		: self.trackField.text,
-			 @"year"		: self.yearField.text,
-			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
-			 };
-}
 
 @end

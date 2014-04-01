@@ -39,6 +39,11 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.category][@"color"];
+	
+	if (self.selectedResult != nil) {
+		[self fillFieldsWithSelectedResultData];
+		[self showDetails];
+	}
 }
 
 
@@ -304,6 +309,11 @@
 - (NSDictionary *)collectSearchInfos
 {
 	return [[NSDictionary alloc] init];
+}
+
+- (void)fillFieldsWithSelectedResultData
+{
+	
 }
 
 

@@ -9,6 +9,7 @@
 #import "ResultsCollectionViewController.h"
 
 #import "ResultCollectionViewCell.h"
+#import "AddWishViewController.h"
 
 @interface ResultsCollectionViewController ()
 
@@ -127,7 +128,7 @@ NSString *navigationTitle;
 - (NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView
 {
 	// Return the number of sections.
-	return 1; //TODO: set depending on result sources
+	return 1; //TODO: set depending on number of result sources
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section
@@ -158,8 +159,11 @@ NSString *navigationTitle;
 - (void)returnSelectedResult:(UITapGestureRecognizer *)gestureRecognizer
 {
 	NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:[gestureRecognizer locationInView:self.collectionView]];
-	NSLog(@"indexPath: %@", indexPath);
-	//TODO: return selected result to AddWishViewController
+	
+	AddWishViewController *addWishViewController = (AddWishViewController *)[self.navigationController viewControllers][1];
+	[addWishViewController setSelectedResult:self.iTunesResults[@"results"][indexPath.row]];
+	
+	[self.navigationController popToViewController:addWishViewController animated:YES];
 }
 
 

@@ -33,6 +33,8 @@
 @property (strong, nonatomic) NSNumber *rating;
 @property (strong, nonatomic) UIImage *image;
 
+@property (strong, nonatomic) NSMutableDictionary *selectedResult;
+
 
 #pragma mark - IBOutlets
 
@@ -78,6 +80,7 @@
 #pragma mark - API Search
 
 - (NSDictionary *)collectSearchInfos;
+- (void)fillFieldsWithSelectedResultData;
 
 
 #pragma mark - Helper functions
