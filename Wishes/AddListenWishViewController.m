@@ -92,13 +92,12 @@
 
 - (void)fillFieldsWithSelectedResultData
 {
-	NSDictionary *result = self.selectedResult;
-	self.iTunesResult = [NSMutableDictionary dictionaryWithDictionary:result];
+	[super fillFieldsWithSelectedResultData];
 	
-	[self.artistField setText:result[@"artistName"]];
-	[self.albumField setText:result[@"collectionName"]];
+	[self.artistField setText:self.iTunesResult[@"artistName"]];
+	[self.albumField setText:self.iTunesResult[@"collectionName"]];
 	//TODO: Parse release date year [self.yearField setText:result[@"releaseDate"]];
-	[self.genreField setText:result[@"primaryGenreName"]];
+	[self.genreField setText:self.iTunesResult[@"primaryGenreName"]];
 }
 
 

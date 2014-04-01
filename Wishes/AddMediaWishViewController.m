@@ -32,6 +32,26 @@
 }
 
 
+#pragma mark - API Search
+
+- (void)fillFieldsWithSelectedResultData
+{
+	[super fillFieldsWithSelectedResultData];
+	
+	self.iTunesResult = [NSMutableDictionary dictionaryWithDictionary:self.selectedResult];
+	
+	NSMutableString *artworkLocation = [NSMutableString stringWithString:self.iTunesResult[@"artworkUrl100"]];
+	[artworkLocation replaceOccurrencesOfString:@"100x100" withString:@"600x600" options:NSLiteralSearch range:NSMakeRange(0, [artworkLocation length])];
+	NSURL *artworkURL = [NSURL URLWithString:artworkLocation];
+	
+	// Download the image asynchronously
+	[self downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
+		if (succeeded) {
+			[self insertImage:artworkImg];
+		}
+	}];
+}
+
 #pragma mark - Editing
 
 - (void)textViewDidBeginEditing:(UITextView *)textView
