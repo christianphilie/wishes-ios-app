@@ -85,7 +85,7 @@
 	[super fillFieldsWithSelectedResultData];
 	
 	[self.titleField setText:self.iTunesResult[@"trackName"]];
-	[self.producerField setText:self.iTunesResult[@"artistName"]];
+	[self.directorField setText:self.iTunesResult[@"artistName"]];
 }
 
 
@@ -93,14 +93,14 @@
 
 - (IBAction)saveWish:(id)sender
 {
-	[super saveWish:sender withAdditionalAssignments:^{
+	[super saveWish:sender];
 		
-		self.wish.title = self.titleField.text;
-		self.wish.director = self.directorField.text;
-		self.wish.producer = self.producerField.text;
-		self.wish.actors = self.actorField.text;
-		
-	}];
+	self.wish.title = self.titleField.text;
+	self.wish.director = self.directorField.text;
+	self.wish.producer = self.producerField.text;
+	self.wish.actors = self.actorField.text;
+	
+	[WishesHandler saveWish:self.wish andDismissViewController:self];	
 }
 
 - (IBAction)cancel:(id)sender

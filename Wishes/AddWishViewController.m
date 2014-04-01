@@ -60,6 +60,12 @@
 
 #pragma mark - Table View layout adjustments
 
+- (void)viewDidDisappear:(BOOL)animated
+{
+	[super viewDidDisappear:animated];
+	[self.tableView deselectRowAtIndexPath:[self.tableView indexPathForSelectedRow] animated:NO];
+}
+
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
 	// Adjust row height for image
@@ -124,16 +130,6 @@
 	self.rating = [NSNumber numberWithInt:starNumber];
 }
 
-- (void)textViewDidBeginEditing:(UITextView *)textView
-{
-	
-}
-
-- (void)textViewDidEndEditing:(UITextView *)textView
-{
-	
-}
-
 - (void)insertImage:(UIImage *)pickedImage
 {
 	self.image = [self resizeImage:pickedImage];
@@ -196,16 +192,24 @@
 
 #pragma mark - Saving Wish
 
-- (void)saveWish:(id)sender withAdditionalAssignments:(void (^)(void))assignmentsBlock
+- (void)saveWish:(id)sender
 {
-	//TODO: ... or use super calls instead
+	if ([self.label isEqualToString:@""] && !saveWithoutLabel) {
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
+		[alert show];
+		return;
+	}
+	
+	// Create a new managed object
+	NSManagedObjectContext *context = [appDelegate managedObjectContext];
+	self.wish = [NSEntityDescription insertNewObjectForEntityForName:wishesHandler.categories[self.category][@"entity"] inManagedObjectContext:context];
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
-	if (buttonIndex == 1) { // If the user wants to create the wish although it has not label
+	if (buttonIndex == 1) { // If the user wants to create the wish although it has no label
 		saveWithoutLabel = true;
-		[self saveWish:self withAdditionalAssignments:nil]; //TODO: fetch additional arguments from subclass
+		[self saveWish:self];
 	}
 }
 

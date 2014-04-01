@@ -98,14 +98,12 @@
 
 - (IBAction)saveWish:(id)sender
 {
-	[super saveWish:sender withAdditionalAssignments:^{
+	[super saveWish:sender];
 		
-		self.wish.author = self.authorField.text;
-		self.wish.title = self.titleField.text;
-		
-	}];
+	self.wish.author = self.authorField.text;
+	self.wish.title = self.titleField.text;
 	
-	
+	[WishesHandler saveWish:self.wish andDismissViewController:self];
 }
 
 - (IBAction)cancel:(id)sender

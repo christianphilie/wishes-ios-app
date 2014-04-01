@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import "Wish.h"
 
 @interface WishesHandler : NSObject
 
@@ -36,6 +37,9 @@ typedef NSUInteger Category;
 @property (strong, nonatomic) NSString *currentCategory;
 
 
+#pragma mark - Helper functions
+
++ (void)saveWish:(Wish *)wish andDismissViewController:(id)sender;
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size;
 + (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
 

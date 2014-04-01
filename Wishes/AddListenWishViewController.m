@@ -32,6 +32,7 @@
     // Dispose of any resources that can be recreated.
 }
 
+
 #pragma mark - Editing
 
 - (IBAction)labelEditChanged:(id)sender
@@ -103,15 +104,14 @@
 
 - (IBAction)saveWish:(id)sender
 {
-	[super saveWish:sender withAdditionalAssignments:^{
-		
-		self.wish.artist = self.artistField.text;
-		self.wish.album = self.albumField.text;
-		self.wish.title = self.trackField.text;
-		
-	}];
+	[super saveWish:sender];
+	
+	self.wish.artist = self.artistField.text;
+	self.wish.album = self.albumField.text;
+	self.wish.title = self.trackField.text;
 	
 	
+	[WishesHandler saveWish:self.wish andDismissViewController:self];
 }
 
 - (IBAction)cancel:(id)sender

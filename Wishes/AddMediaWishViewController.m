@@ -53,43 +53,11 @@
 	[self.yearField setText:releaseYear];
 }
 
-#pragma mark - Editing
-
-- (void)textViewDidBeginEditing:(UITextView *)textView
-{
-    if ([textView.text isEqualToString:@"Quote"]) {
-		placeholderColor = textView.textColor;
-		textView.text = @"";
-		textView.textColor = wishesHandler.categories[self.category][@"color"];; //optional
-    }
-    [textView becomeFirstResponder];
-}
-
-- (void)textViewDidEndEditing:(UITextView *)textView
-{
-    if ([textView.text isEqualToString:@""]) {
-        textView.text = @"Quote";
-        textView.textColor = placeholderColor;
-    }
-    [textView resignFirstResponder];
-}
-
-
 #pragma mark - Saving Wish
 
-- (void)saveWish:(id)sender withAdditionalAssignments:(void (^)(void))assignmentsBlock
+- (void)saveWish:(id)sender
 {
-	if ([self.label isEqualToString:@""] && !saveWithoutLabel) {
-		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
-		[alert show];
-		return;
-	}
-	
-	NSManagedObjectContext *context = [appDelegate managedObjectContext];
-	//TODO: instead use wishesHandler everywhere
-	
-	// Create a new managed object of type ListenWish
-	self.wish = [NSEntityDescription insertNewObjectForEntityForName:wishesHandler.categories[self.category][@"entity"] inManagedObjectContext:context];
+	[super saveWish:sender];
 	
 	self.wish.genre = self.genreField.text;
 	self.wish.image = UIImageJPEGRepresentation(self.image, JPEGRepresentationQuality);
@@ -100,22 +68,6 @@
 	self.wish.rating = self.rating;
 	self.wish.recommendedBy = self.recommendedField.text;
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
-	
-	
-	assignmentsBlock();
-	
-	
-	NSError *error = nil;
-	if ( ![self.wish.managedObjectContext save:&error] ) {
-		//TODO: Replace this implementation with code to handle the error appropriately.
-		// abort() causes the application to generate a crash log and terminate. You should not use this function in a shipping application, although it may be useful during development.
-		NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);
-		abort();
-	}
-	[appDelegate saveContext];
-	NSLog(@"saved wish: %@", self.wish);
-	
-	[[self presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 }
 
 

@@ -48,8 +48,6 @@
 #pragma mark - Editing
 
 - (IBAction)starPressed:(id)sender;
-- (void)textViewDidBeginEditing:(UITextView *)textView;
-- (void)textViewDidEndEditing:(UITextView *)textView;
 - (void)insertImage:(UIImage *)pickedImage;
 - (void)toggleButtonsView;
 - (void)showDetails;
@@ -57,7 +55,7 @@
 
 #pragma mark - Saving Wish
 
-- (void)saveWish:(id)sender withAdditionalAssignments:(void (^)(void))assignmentsBlock;
+- (void)saveWish:(id)sender;
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex;
 - (IBAction)cancel:(id)sender;
 

@@ -57,6 +57,18 @@
 
 # pragma mark - Helper functions
 
++ (void)saveWish:(Wish *)wish andDismissViewController:(id)sender
+{
+	NSError *error = nil;
+	if ( ![wish.managedObjectContext save:&error] ) {
+		NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);
+		abort();
+	}
+	[appDelegate saveContext];
+	
+	[[sender presentingViewController] dismissViewControllerAnimated:YES completion:nil];
+}
+
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size
 {
 	NSMutableString *artworkLocation = [NSMutableString stringWithString:location];
