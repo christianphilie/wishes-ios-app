@@ -207,17 +207,21 @@
 
 #pragma mark - Saving Wish
 
-- (void)saveWish:(id)sender
+- (IBAction)saveWish:(id)sender
 {
-	if ([self.label isEqualToString:@""] && !saveWithoutLabel) {
-		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
-		[alert show];
-		return;
-	}
+//	if ([self.label isEqualToString:@""] && !saveWithoutLabel) {
+//		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
+//		[alert show];
+//	}
 	
 	// Create a new managed object
 	NSManagedObjectContext *context = [appDelegate managedObjectContext];
 	self.wish = [NSEntityDescription insertNewObjectForEntityForName:wishesHandler.categories[self.category][@"entity"] inManagedObjectContext:context];
+	
+	self.wish.rating = self.rating;
+	self.wish.image = UIImageJPEGRepresentation(self.image, JPEGRepresentationQuality);
+	
+	self.wish.recommendedBy = self.recommendedField.text;
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex

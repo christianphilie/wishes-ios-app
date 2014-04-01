@@ -56,7 +56,7 @@
 
 #pragma mark - Saving Wish
 
-- (void)saveWish:(id)sender;
+- (IBAction)saveWish:(id)sender;
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex;
 - (IBAction)cancel:(id)sender;
 

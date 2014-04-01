@@ -27,7 +27,7 @@
 
 #pragma mark - IBOutlets
 
-@property (weak, nonatomic) IBOutlet UITextView *quoteView;
+@property (weak, nonatomic) IBOutlet UILabel *quoteLabel;
 @property (weak, nonatomic) IBOutlet UITextField *yearField;
 
 

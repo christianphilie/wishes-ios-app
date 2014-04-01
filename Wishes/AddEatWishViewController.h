@@ -22,9 +22,9 @@
 
 @property (weak, nonatomic) IBOutlet UITextField *cuisineField;
 
-@property (weak, nonatomic) IBOutlet UITextView *ingredientsView;
-@property (weak, nonatomic) IBOutlet UITextView *recipeView;
-@property (weak, nonatomic) IBOutlet UITextView *notesView;
+@property (weak, nonatomic) IBOutlet UILabel *ingredientsLabel;
+@property (weak, nonatomic) IBOutlet UILabel *recipeLabel;
+@property (weak, nonatomic) IBOutlet UILabel *notesLabel;
 
 @property (weak, nonatomic) IBOutlet UITextField *recommendedField;
 

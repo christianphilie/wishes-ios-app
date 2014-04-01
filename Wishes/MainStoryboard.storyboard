@@ -966,10 +966,10 @@
             </objects>
             <point key="canvasLocation" x="464" y="-317"/>
         </scene>
-        <!--Add Listen Wish View Controller - Purchase-->
+        <!--Add Purchase Wish View Controller - Purchase-->
         <scene sceneID="6ci-M2-VsE">
             <objects>
-                <tableViewController id="KXb-iP-EEu" customClass="AddListenWishViewController" sceneMemberID="viewController">
+                <tableViewController id="KXb-iP-EEu" customClass="AddPurchaseWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="oeW-ya-rIE">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -989,13 +989,9 @@
                                                 <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Thing, Product, Article, ..." minimumFontSize="18" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="H1U-Sz-jUN">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.3803921938" green="0.86274516580000005" blue="0.87450987099999999" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="KXb-iP-EEu" eventType="editingChanged" id="sqb-y1-bxO"/>
-                                                        <action selector="labelEditEnded:" destination="KXb-iP-EEu" eventType="editingDidEnd" id="YTK-in-hfP"/>
-                                                    </connections>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -1116,6 +1112,9 @@
                                                             <state key="highlighted">
                                                                 <color key="titleShadowColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                                             </state>
+                                                            <connections>
+                                                                <action selector="pastePasteboardContent:" destination="KXb-iP-EEu" eventType="touchUpInside" id="PCp-kr-XmQ"/>
+                                                            </connections>
                                                         </button>
                                                     </subviews>
                                                 </view>
@@ -1157,16 +1156,12 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Artist" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Ny1-fX-K0B">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Retailer" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Ny1-fX-K0B">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.3803921938" green="0.86274516580000005" blue="0.87450987099999999" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="KXb-iP-EEu" eventType="editingChanged" id="xqh-18-mob"/>
-                                                        <action selector="labelEditEnded:" destination="KXb-iP-EEu" eventType="editingDidEnd" id="GfT-0X-Azh"/>
-                                                    </connections>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -1178,104 +1173,46 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Album" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Ub4-RH-JLo">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Manufacturer" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Ub4-RH-JLo">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.3803921938" green="0.86274516580000005" blue="0.87450987099999999" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="KXb-iP-EEu" eventType="editingChanged" id="ZN8-Md-C5A"/>
-                                                        <action selector="labelEditEnded:" destination="KXb-iP-EEu" eventType="editingDidEnd" id="5PL-qk-gwD"/>
-                                                    </connections>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
-                                    </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="Ad4-ts-kcN">
-                                        <rect key="frame" x="0.0" y="487" width="320" height="44"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Ad4-ts-kcN" id="K9S-9e-Sx8">
-                                            <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Track" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="w9y-y5-pGR">
-                                                    <rect key="frame" x="20" y="7" width="280" height="30"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="KXb-iP-EEu" eventType="editingChanged" id="9Q3-pO-Ae1"/>
-                                                        <action selector="labelEditEnded:" destination="KXb-iP-EEu" eventType="editingDidEnd" id="f5D-5H-7dB"/>
-                                                    </connections>
-                                                </textField>
-                                            </subviews>
-                                        </tableViewCellContentView>
-                                        <inset key="separatorInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
                             <tableViewSection id="iNO-5R-68T">
                                 <cells>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="oLo-yG-3Be">
-                                        <rect key="frame" x="0.0" y="551" width="320" height="44"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oLo-yG-3Be" id="LPY-7u-j2P">
-                                            <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" id="d4y-ps-lqI">
+                                        <rect key="frame" x="0.0" y="507" width="320" height="44"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="d4y-ps-lqI" id="9oo-bG-o0S">
+                                            <rect key="frame" x="0.0" y="0.0" width="287" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Year" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="vXr-4n-XDR">
-                                                    <rect key="frame" x="20" y="7" width="280" height="30"/>
+                                                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Description" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hMQ-O9-WzQ">
+                                                    <rect key="frame" x="20" y="11" width="267" height="21"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" keyboardType="decimalPad" returnKeyType="next"/>
-                                                </textField>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.78039222959999999" green="0.78039222959999999" blue="0.80000007149999997" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
                                             </subviews>
                                         </tableViewCellContentView>
-                                    </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="e6J-h5-9iL">
-                                        <rect key="frame" x="0.0" y="595" width="320" height="44"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="e6J-h5-9iL" id="9yo-tI-sIv">
-                                            <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Genre" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Fku-dh-G12">
-                                                    <rect key="frame" x="20" y="7" width="280" height="30"/>
-                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" returnKeyType="next"/>
-                                                </textField>
-                                            </subviews>
-                                        </tableViewCellContentView>
-                                    </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" rowHeight="105" id="u5W-vD-fk3">
-                                        <rect key="frame" x="0.0" y="639" width="320" height="105"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="u5W-vD-fk3" id="rAf-K4-ZeU">
-                                            <rect key="frame" x="0.0" y="0.0" width="320" height="104"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                            <subviews>
-                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" text="Quote" translatesAutoresizingMaskIntoConstraints="NO" id="srd-ey-5pg">
-                                                    <rect key="frame" x="15" y="0.0" width="290" height="104"/>
-                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                    <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                                    <color key="textColor" red="0.80392156859999997" green="0.80392156859999997" blue="0.82745098039999998" alpha="1" colorSpace="deviceRGB"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                                                </textView>
-                                            </subviews>
-                                        </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Description" id="EXF-fG-lZ9"/>
+                                        </connections>
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
                             <tableViewSection id="10P-v9-yha">
                                 <cells>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="Iis-ep-VI3">
-                                        <rect key="frame" x="0.0" y="764" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="571" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="Iis-ep-VI3" id="Cvh-DQ-Kco">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
@@ -1284,7 +1221,7 @@
                                                 <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Recommended By" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="a8D-rD-dJP">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.3803921938" green="0.86274516580000005" blue="0.87450987099999999" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                 </textField>
@@ -1308,16 +1245,13 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
-                        <outlet property="albumField" destination="Ub4-RH-JLo" id="Vdz-48-2ru"/>
-                        <outlet property="artistField" destination="Ny1-fX-K0B" id="gcT-UR-52r"/>
                         <outlet property="buttonsView" destination="FWT-1g-aTq" id="kiU-Ir-oKk"/>
-                        <outlet property="genreField" destination="Fku-dh-G12" id="1zN-gP-bNC"/>
+                        <outlet property="descriptionLabel" destination="hMQ-O9-WzQ" id="SXG-C4-mDj"/>
                         <outlet property="mainField" destination="H1U-Sz-jUN" id="y1q-QM-1Cl"/>
+                        <outlet property="manufacturerField" destination="Ub4-RH-JLo" id="FcQ-YW-VCQ"/>
                         <outlet property="mediaContentView" destination="A6Q-4X-WnB" id="pz2-kn-lCQ"/>
-                        <outlet property="quoteView" destination="srd-ey-5pg" id="crW-ce-0oS"/>
                         <outlet property="recommendedField" destination="a8D-rD-dJP" id="epj-sz-VSS"/>
-                        <outlet property="trackField" destination="w9y-y5-pGR" id="caX-gH-Dv2"/>
-                        <outlet property="yearField" destination="vXr-4n-XDR" id="P2q-SV-Jw8"/>
+                        <outlet property="retailerField" destination="Ny1-fX-K0B" id="azF-Aa-fk8"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="MZ7-FM-gAv" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -2209,6 +2143,37 @@
             </objects>
             <point key="canvasLocation" x="19" y="869"/>
         </scene>
+        <!--Map Selection View Controller - Select Location-->
+        <scene sceneID="LRL-Ks-CYA">
+            <objects>
+                <viewController id="AI9-3j-Xew" customClass="MapSelectionViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="04u-1Y-piA"/>
+                        <viewControllerLayoutGuide type="bottom" id="OCr-ot-SaO"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="hxw-an-Zs7">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" mapType="standard" showsUserLocation="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2U3-Bg-VXH">
+                                <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
+                                <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <connections>
+                                    <outlet property="delegate" destination="AI9-3j-Xew" id="1ll-0L-yb9"/>
+                                </connections>
+                            </mapView>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Select Location" id="zei-AX-Ugz"/>
+                    <connections>
+                        <outlet property="mapView" destination="2U3-Bg-VXH" id="5Yn-Qb-r9X"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="uzj-P4-akc" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="19" y="1474"/>
+        </scene>
         <!--Add Eat Wish View Controller - Eat-->
         <scene sceneID="LF6-cn-inY">
             <objects>
@@ -2487,7 +2452,7 @@
                                                 <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Recommended By" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Cu9-AR-H2o">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.58431375029999999" green="0.1411764771" blue="0.90196084980000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                 </textField>
@@ -2513,8 +2478,11 @@
                     <connections>
                         <outlet property="buttonsView" destination="x1X-74-dWj" id="Fg9-7C-k3g"/>
                         <outlet property="cuisineField" destination="G8x-Ka-xM0" id="IBT-G3-WQa"/>
+                        <outlet property="ingredientsLabel" destination="KI9-64-hFQ" id="b7P-H6-MIp"/>
                         <outlet property="mainField" destination="eIf-xI-dpV" id="RB8-3K-WJF"/>
                         <outlet property="mediaContentView" destination="bbJ-3w-fMG" id="wbT-bm-FIP"/>
+                        <outlet property="notesLabel" destination="5gI-GB-IqM" id="WDR-QD-OW0"/>
+                        <outlet property="recipeLabel" destination="Pc7-QG-sYF" id="s6e-Ze-XY3"/>
                         <outlet property="recommendedField" destination="Cu9-AR-H2o" id="fIF-Uc-FjH"/>
                     </connections>
                 </tableViewController>
@@ -2522,10 +2490,10 @@
             </objects>
             <point key="canvasLocation" x="464" y="869"/>
         </scene>
-        <!--Add Listen Wish View Controller - Travel-->
+        <!--Add Travel Wish View Controller - Travel-->
         <scene sceneID="F7o-Rc-NW1">
             <objects>
-                <tableViewController id="Ht0-8T-dwV" customClass="AddListenWishViewController" sceneMemberID="viewController">
+                <tableViewController id="Ht0-8T-dwV" customClass="AddTravelWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="XmC-Wn-f3C">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2542,16 +2510,12 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Place, Country, POI, ..." minimumFontSize="18" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="pE1-ac-lAp">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Place, Country, POI, Region ..." minimumFontSize="18" clearButtonMode="whileEditing" translatesAutoresizingMaskIntoConstraints="NO" id="pE1-ac-lAp">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="Ht0-8T-dwV" eventType="editingChanged" id="oK3-Tu-gUs"/>
-                                                        <action selector="labelEditEnded:" destination="Ht0-8T-dwV" eventType="editingDidEnd" id="1Xo-qe-MDY"/>
-                                                    </connections>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -2649,12 +2613,12 @@
                                                         <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="CpK-if-Ae6">
                                                             <rect key="frame" x="30" y="30" width="61" height="61"/>
                                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                            <state key="normal" image="ButtonCamera"/>
+                                                            <state key="normal" image="ButtonMap"/>
                                                             <state key="highlighted">
                                                                 <color key="titleShadowColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                                             </state>
                                                             <connections>
-                                                                <action selector="requestImagePicker:" destination="Ht0-8T-dwV" eventType="touchUpInside" id="9kc-cg-T2p"/>
+                                                                <segue destination="AI9-3j-Xew" kind="push" id="3sn-dH-fcs"/>
                                                             </connections>
                                                         </button>
                                                         <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="d5i-wE-Or2">
@@ -2668,10 +2632,13 @@
                                                         <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jGn-fF-w7E">
                                                             <rect key="frame" x="230" y="30" width="61" height="61"/>
                                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                            <state key="normal" image="ButtonMicrophone"/>
+                                                            <state key="normal" image="ButtonClipboard"/>
                                                             <state key="highlighted">
                                                                 <color key="titleShadowColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                                             </state>
+                                                            <connections>
+                                                                <action selector="pastePasteboardContent:" destination="Ht0-8T-dwV" eventType="touchUpInside" id="xPk-Z0-Tci"/>
+                                                            </connections>
                                                         </button>
                                                     </subviews>
                                                 </view>
@@ -2713,16 +2680,12 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Artist" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="iKa-fg-owp">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Continent" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="iKa-fg-owp">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="Ht0-8T-dwV" eventType="editingChanged" id="NAt-0Q-n2M"/>
-                                                        <action selector="labelEditEnded:" destination="Ht0-8T-dwV" eventType="editingDidEnd" id="8PU-95-gDY"/>
-                                                    </connections>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -2734,16 +2697,12 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Album" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="LFV-c0-Trb">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Country" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="LFV-c0-Trb">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="Ht0-8T-dwV" eventType="editingChanged" id="4PL-Ag-486"/>
-                                                        <action selector="labelEditEnded:" destination="Ht0-8T-dwV" eventType="editingDidEnd" id="cTd-OS-IQm"/>
-                                                    </connections>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -2755,16 +2714,12 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Track" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="CTf-yQ-5PN">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="State" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="CTf-yQ-5PN">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
-                                                    <connections>
-                                                        <action selector="labelEditChanged:" destination="Ht0-8T-dwV" eventType="editingChanged" id="2LL-Z3-AFs"/>
-                                                        <action selector="labelEditEnded:" destination="Ht0-8T-dwV" eventType="editingDidEnd" id="Rzu-3O-4og"/>
-                                                    </connections>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
@@ -2781,48 +2736,47 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Year" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Cka-Lw-s08">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Region" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Cka-Lw-s08">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" keyboardType="decimalPad" returnKeyType="next"/>
+                                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="4M8-sa-DXs">
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="nGx-wS-6Xn">
                                         <rect key="frame" x="0.0" y="595" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="4M8-sa-DXs" id="TA9-U7-2QU">
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="nGx-wS-6Xn" id="Fm7-6V-CnY">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Genre" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="Kzb-mD-8RS">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Point of Interest" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="x9O-WL-597">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" returnKeyType="next"/>
+                                                    <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="next"/>
                                                 </textField>
                                             </subviews>
                                         </tableViewCellContentView>
                                     </tableViewCell>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" rowHeight="105" id="tcs-a1-3Dk">
-                                        <rect key="frame" x="0.0" y="639" width="320" height="105"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="tcs-a1-3Dk" id="jxj-U5-NR8">
-                                            <rect key="frame" x="0.0" y="0.0" width="320" height="104"/>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" id="JN0-jH-EHG">
+                                        <rect key="frame" x="0.0" y="639" width="320" height="44"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="JN0-jH-EHG" id="sOx-q1-zaa">
+                                            <rect key="frame" x="0.0" y="0.0" width="287" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" text="Quote" translatesAutoresizingMaskIntoConstraints="NO" id="yRa-gZ-Ueu">
-                                                    <rect key="frame" x="15" y="0.0" width="290" height="104"/>
-                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                    <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="calibratedRGB"/>
-                                                    <color key="textColor" red="0.80392156859999997" green="0.80392156859999997" blue="0.82745098039999998" alpha="1" colorSpace="deviceRGB"/>
-                                                    <fontDescription key="fontDescription" type="system" pointSize="18"/>
-                                                    <textInputTraits key="textInputTraits" autocapitalizationType="sentences"/>
-                                                </textView>
+                                                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Address" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hc6-Cm-iDu">
+                                                    <rect key="frame" x="20" y="11" width="267" height="21"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.78039222959999999" green="0.78039222959999999" blue="0.80000007149999997" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
                                             </subviews>
                                         </tableViewCellContentView>
                                     </tableViewCell>
@@ -2830,17 +2784,38 @@
                             </tableViewSection>
                             <tableViewSection id="chV-86-z4n">
                                 <cells>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="pf3-vi-z1h">
-                                        <rect key="frame" x="0.0" y="764" width="320" height="44"/>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" id="vP7-aN-HU8">
+                                        <rect key="frame" x="0.0" y="703" width="320" height="44"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="vP7-aN-HU8" id="Uza-Jm-Sry">
+                                            <rect key="frame" x="0.0" y="0.0" width="287" height="43"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Description" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="NsA-AP-JhY">
+                                                    <rect key="frame" x="20" y="11" width="267" height="21"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                    <color key="textColor" red="0.78039222959999999" green="0.78039222959999999" blue="0.80000007149999997" alpha="1" colorSpace="deviceRGB"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
+                                            </subviews>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </cells>
+                            </tableViewSection>
+                            <tableViewSection id="Yzj-sB-u3Z">
+                                <cells>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="BgR-n4-BJh">
+                                        <rect key="frame" x="0.0" y="767" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="pf3-vi-z1h" id="CEW-xH-1l0">
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="BgR-n4-BJh" id="Jo4-Nw-Ulu">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="43"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Recommended By" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="G0G-0P-xGc">
+                                                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Recommended By" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="FAR-ls-GIg">
                                                     <rect key="frame" x="20" y="7" width="280" height="30"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <color key="textColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                                    <color key="textColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                 </textField>
@@ -2864,16 +2839,17 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
-                        <outlet property="albumField" destination="LFV-c0-Trb" id="eGd-cd-Qpy"/>
-                        <outlet property="artistField" destination="iKa-fg-owp" id="OQe-Ac-bga"/>
+                        <outlet property="addressLabel" destination="hc6-Cm-iDu" id="c7Q-Ia-jfY"/>
                         <outlet property="buttonsView" destination="AmL-j4-2Wn" id="OVf-oX-Bml"/>
-                        <outlet property="genreField" destination="Kzb-mD-8RS" id="pXP-iK-RpK"/>
+                        <outlet property="continentField" destination="iKa-fg-owp" id="o0I-QN-rQR"/>
+                        <outlet property="countryField" destination="LFV-c0-Trb" id="aRu-nc-ynN"/>
+                        <outlet property="descriptionLabel" destination="NsA-AP-JhY" id="E3I-a7-jjo"/>
                         <outlet property="mainField" destination="pE1-ac-lAp" id="EFV-xo-1mR"/>
                         <outlet property="mediaContentView" destination="GLu-U5-dui" id="tOT-Qd-vxV"/>
-                        <outlet property="quoteView" destination="yRa-gZ-Ueu" id="jYI-P1-vVg"/>
-                        <outlet property="recommendedField" destination="G0G-0P-xGc" id="zl5-Vk-9cD"/>
-                        <outlet property="trackField" destination="CTf-yQ-5PN" id="gDO-Yg-hhb"/>
-                        <outlet property="yearField" destination="Cka-Lw-s08" id="813-NK-ize"/>
+                        <outlet property="poiField" destination="x9O-WL-597" id="lN9-BG-qe7"/>
+                        <outlet property="recommendedField" destination="FAR-ls-GIg" id="CXD-FZ-2zu"/>
+                        <outlet property="regionField" destination="Cka-Lw-s08" id="pad-1a-szb"/>
+                        <outlet property="stateField" destination="CTf-yQ-5PN" id="B0T-wS-dtS"/>
                     </connections>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="tF8-cH-6XY" userLabel="First Responder" sceneMemberID="firstResponder"/>
@@ -2896,6 +2872,7 @@
         <image name="ButtonLearnH" width="93" height="93"/>
         <image name="ButtonListen" width="93" height="93"/>
         <image name="ButtonListenH" width="93" height="93"/>
+        <image name="ButtonMap" width="61" height="61"/>
         <image name="ButtonMicrophone" width="61" height="61"/>
         <image name="ButtonPurchase" width="93" height="93"/>
         <image name="ButtonPurchaseH" width="93" height="93"/>
@@ -2933,8 +2910,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="Eh3-ML-9MG"/>
-        <segue reference="zM6-IK-HCn"/>
+        <segue reference="EXF-fG-lZ9"/>
+        <segue reference="HQd-Rx-BWM"/>
         <segue reference="rVh-8G-jUI"/>
     </inferredMetricsTieBreakers>
 </document>

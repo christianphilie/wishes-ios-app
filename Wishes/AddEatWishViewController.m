@@ -64,9 +64,9 @@
 	[super saveWish:sender];
 		
 	self.wish.label = self.mainField.text;
-	self.wish.ingredients = self.ingredientsView.text;
-	self.wish.recipe = self.recipeView.text;
-	self.wish.desc = self.notesView.text;
+	self.wish.ingredients = self.ingredientsLabel.text;
+	self.wish.recipe = self.recipeLabel.text;
+	self.wish.desc = self.notesLabel.text;
 	
 	[WishesHandler saveWish:self.wish andDismissViewController:self];
 }

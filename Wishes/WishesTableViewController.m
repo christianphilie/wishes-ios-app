@@ -50,8 +50,8 @@
 	self.navigationItem.titleView = self.titleButton;
 	
 	// Add floating button
-	floatingButtonYPosition = [UIScreen mainScreen].bounds.size.height - 80.0;
 	self.floatingAddButton = [UIButton buttonWithType:UIButtonTypeCustom];
+	floatingButtonYPosition = [UIScreen mainScreen].bounds.size.height - 80.0;
     self.floatingAddButton.frame = CGRectMake(132.0, floatingButtonYPosition, 56.0, 56.0);
     self.floatingAddButton.backgroundColor = [UIColor clearColor];
     [self.floatingAddButton setImage:[UIImage imageNamed:@"AddCircleButton"] forState:UIControlStateNormal];
@@ -162,6 +162,8 @@
 
     // Background color
     // header.contentView.backgroundColor = ...;
+	
+	[self.view bringSubviewToFront:self.floatingAddButton];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -176,6 +178,8 @@
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	cell.textLabel.text = wish.label;
 	cell.imageView.image = [UIImage imageWithData:wish.image];
+	
+	[self.view bringSubviewToFront:self.floatingAddButton];
 }
 
 

@@ -26,8 +26,6 @@
 		[[NSUserDefaults standardUserDefaults] setValue:@"DE" forKey:@"itunes_store_country"];
 		self.iTunesStoreCountry = @"DE"; //TODO: change this default assignment
 	}
-	
-	self.quoteView.delegate = self;
 }
 
 
@@ -59,13 +57,10 @@
 	[super saveWish:sender];
 	
 	self.wish.genre = self.genreField.text;
-	self.wish.image = UIImageJPEGRepresentation(self.image, JPEGRepresentationQuality);
 	self.wish.iTunesResult = self.iTunesResult;
 	self.wish.label = self.label;
 	self.wish.link = self.iTunesResult[@"collectionViewUrl"]; //TODO: use affiliate link
-	self.wish.quote = [self.quoteView.text isEqualToString:@"Quote"] ? @"" : self.quoteView.text;
-	self.wish.rating = self.rating;
-	self.wish.recommendedBy = self.recommendedField.text;
+	self.wish.quote = [self.quoteLabel.text isEqualToString:@"Quote"] ? @"" : self.quoteLabel.text;
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
 }
 

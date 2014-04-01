@@ -29,6 +29,7 @@
         <attribute name="continent" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="country" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="location" optional="YES" attributeType="Transformable" syncable="YES"/>
+        <attribute name="poi" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="region" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="state" optional="YES" attributeType="String" syncable="YES"/>
     </entity>
@@ -63,7 +64,7 @@
         <element name="MediaWish" positionX="421" positionY="-135" width="128" height="88"/>
         <element name="PurchaseWish" positionX="79" positionY="146" width="128" height="73"/>
         <element name="ReadWish" positionX="567" positionY="-18" width="128" height="73"/>
-        <element name="TravelWish" positionX="-63" positionY="144" width="128" height="133"/>
+        <element name="TravelWish" positionX="-63" positionY="144" width="128" height="150"/>
         <element name="WatchWish" positionX="423" positionY="-18" width="128" height="103"/>
         <element name="Wish" positionX="79" positionY="-190" width="128" height="240"/>
     </elements>
