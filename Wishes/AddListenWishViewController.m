@@ -96,10 +96,6 @@
 	
 	[self.artistField setText:self.iTunesResult[@"artistName"]];
 	[self.albumField setText:self.iTunesResult[@"collectionName"]];
-	[self.genreField setText:self.iTunesResult[@"primaryGenreName"]];
-	
-	NSString *releaseYear = [(NSString *)self.iTunesResult[@"releaseDate"] substringToIndex:4];
-	[self.yearField setText:releaseYear];
 }
 
 

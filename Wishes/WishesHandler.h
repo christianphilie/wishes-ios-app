@@ -36,4 +36,7 @@ typedef NSUInteger Category;
 @property (strong, nonatomic) NSString *currentCategory;
 
 
++ (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size;
++ (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
+
 @end

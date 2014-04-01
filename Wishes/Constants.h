@@ -9,4 +9,6 @@
 #ifndef Wishes_Constants_h
 #define Wishes_Constants_h
 
+#define iTunesMovieSearchString XYZ
+
 #endif

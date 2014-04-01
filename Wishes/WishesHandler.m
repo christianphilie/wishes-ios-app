@@ -55,5 +55,27 @@
 }
 
 
+# pragma mark - Helper functions
+
++ (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size
+{
+	NSMutableString *artworkLocation = [NSMutableString stringWithString:location];
+	[artworkLocation replaceOccurrencesOfString:@"100x100" withString:[NSString stringWithFormat:@"%dx%d", size, size] options:NSLiteralSearch range:NSMakeRange(0, [artworkLocation length])];
+	return [NSURL URLWithString:artworkLocation];
+}
+
++ (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock
+{
+    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
+	[NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *error) {
+		if ( !error ) {
+			UIImage *image = [[UIImage alloc] initWithData:data];
+			completionBlock(YES,image);
+		} else {
+			completionBlock(NO,nil);
+		}
+	}];
+}
+
 
 @end

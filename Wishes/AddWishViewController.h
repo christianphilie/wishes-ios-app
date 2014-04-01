@@ -85,7 +85,6 @@
 
 #pragma mark - Helper functions
 
-- (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
 - (UIImage *)resizeImage:(UIImage *)imageToResize;
 
 @end

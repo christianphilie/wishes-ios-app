@@ -198,7 +198,7 @@
 
 - (void)saveWish:(id)sender withAdditionalAssignments:(void (^)(void))assignmentsBlock
 {
-	//TODO: ...
+	//TODO: ... or use super calls instead
 }
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
@@ -318,21 +318,6 @@
 
 
 #pragma mark - Helper functions
-
-//TODO: put these into WishesHandler
-
-- (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock
-{
-    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
-	[NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *error) {
-		if ( !error ) {
-			UIImage *image = [[UIImage alloc] initWithData:data];
-			completionBlock(YES,image);
-		} else {
-			completionBlock(NO,nil);
-		}
-	}];
-}
 
 - (UIImage *)resizeImage:(UIImage *)imageToResize
 {

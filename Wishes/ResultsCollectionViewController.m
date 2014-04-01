@@ -104,14 +104,11 @@ NSString *navigationTitle;
 			for (int i = 0; i < [jsonData[@"resultCount"] intValue] && i < maxResultsToLoad; i++)
 			{
 				self.iTunesResults[i] = [NSMutableDictionary dictionaryWithDictionary:jsonData[@"results"][i]];
-				
-				NSMutableString *artworkLocation = [NSMutableString stringWithString:self.iTunesResults[i][@"artworkUrl100"]];
-				[artworkLocation replaceOccurrencesOfString:@"100x100" withString:@"200x200" options:NSLiteralSearch range:NSMakeRange(0, [artworkLocation length])];
-				NSURL *artworkURL = [NSURL URLWithString:artworkLocation];
-				
+								
+				NSURL *artworkURL = [WishesHandler iTunesArtworkURLFromLocation:self.iTunesResults[i][@"artworkUrl100"] withSize:200];
 				
 				// Download the image asynchronously
-				[self downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
+				[WishesHandler downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
 					if (succeeded) {
 						[(NSMutableDictionary *)(self.iTunesResults[i]) setObject:artworkImg forKey:@"artworkImg"];
 						
@@ -172,36 +169,5 @@ NSString *navigationTitle;
 	[self.navigationController popToViewController:addWishViewController animated:YES];
 }
 
-
-#pragma mark - Helper functions
-
-//TODO: put these into WishesHandler
-
-- (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock
-{
-    NSMutableURLRequest *request = [NSMutableURLRequest requestWithURL:url];
-	[NSURLConnection sendAsynchronousRequest:request queue:[NSOperationQueue mainQueue] completionHandler:^(NSURLResponse *response, NSData *data, NSError *error) {
-		if ( !error ) {
-			UIImage *image = [[UIImage alloc] initWithData:data];
-			completionBlock(YES,image);
-		} else {
-			completionBlock(NO,nil);
-		}
-	}];
-}
-
-- (UIImage *)resizeImage:(UIImage *)imageToResize
-{
-	imgHeight = ((imgWidth / imageToResize.size.width) * imageToResize.size.height);
-	CGSize newSize = CGSizeMake(imgWidth *2, imgHeight *2);
-	CGRect newRectangle = CGRectMake(0, 0, imgWidth *2, imgHeight *2);
-	
-	UIGraphicsBeginImageContext(newSize);
-	[imageToResize drawInRect:newRectangle];
-	UIImage *resizedImage = UIGraphicsGetImageFromCurrentImageContext();
-	UIGraphicsEndImageContext();
-	
-	return resizedImage;
-}
 
 @end

@@ -39,15 +39,18 @@
 	[super fillFieldsWithSelectedResultData];
 	
 	self.iTunesResult = [NSMutableDictionary dictionaryWithDictionary:self.selectedResult];
-	
-	NSMutableString *artworkLocation = [NSMutableString stringWithString:self.iTunesResult[@"artworkUrl100"]];
-	[artworkLocation replaceOccurrencesOfString:@"100x100" withString:@"600x600" options:NSLiteralSearch range:NSMakeRange(0, [artworkLocation length])];
-	NSURL *artworkURL = [NSURL URLWithString:artworkLocation];
+
+	NSURL *artworkURL = [WishesHandler iTunesArtworkURLFromLocation:self.iTunesResult[@"artworkUrl100"] withSize:600];
 	
 	// Download the image asynchronously
-	[self downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
+	[WishesHandler downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
 		if (succeeded) [self insertImage:artworkImg];
 	}];
+	
+	[self.genreField setText:self.iTunesResult[@"primaryGenreName"]];
+	
+	NSString *releaseYear = [(NSString *)self.iTunesResult[@"releaseDate"] substringToIndex:4];
+	[self.yearField setText:releaseYear];
 }
 
 #pragma mark - Editing
