@@ -9,6 +9,7 @@
 #import "WishesTableViewController.h"
 
 #import "ListenWishDetailViewController.h"
+#import "WishesTableViewCell.h"
 #import "SelectListViewController.h"
 #import "Wish.h"
 
@@ -168,7 +169,7 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	UITableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
+	WishesTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
 	[self configureCell:cell atIndexPath:indexPath];
 	return cell;
 }
@@ -176,10 +177,12 @@
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
 {
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
-	cell.textLabel.text = wish.label;
-	cell.imageView.image = [UIImage imageWithData:wish.image];
+	((WishesTableViewCell *)cell).titleLabel.text = wish.label;
+	((WishesTableViewCell *)cell).cellImageView.image = [UIImage imageWithData:wish.image];
 	
-	[self.view bringSubviewToFront:self.floatingAddButton];
+	[((WishesTableViewCell *)cell).cellImageView.layer setShadowOffset:CGSizeMake(0, 0)];
+	[((WishesTableViewCell *)cell).cellImageView.layer setShadowRadius:1.0];
+	[((WishesTableViewCell *)cell).cellImageView.layer setShadowOpacity:0.25];
 }
 
 

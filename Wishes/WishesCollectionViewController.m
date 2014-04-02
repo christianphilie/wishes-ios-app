@@ -175,6 +175,10 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	cell.imageView.image = [UIImage imageWithData:wish.image];
+	
+	[cell.imageView.layer setShadowOffset:CGSizeMake(0, 0)];
+	[cell.imageView.layer setShadowRadius:1.0];
+	[cell.imageView.layer setShadowOpacity:0.25];
 
 	return cell;
 }
