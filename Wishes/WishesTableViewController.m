@@ -9,8 +9,11 @@
 #import "WishesTableViewController.h"
 
 #import "ListenWishDetailViewController.h"
-#import "WishesTableViewCell.h"
 #import "SelectListViewController.h"
+
+#import "WishesTableViewCell.h"
+#import "DTCustomColoredAccessory.h"
+
 #import "Wish.h"
 
 @interface WishesTableViewController () {
@@ -156,14 +159,15 @@
 
 - (void)tableView:(UITableView *)tableView willDisplayHeaderView:(UIView *)view forSection:(NSInteger)section
 {
-    // Text Color
-    UITableViewHeaderFooterView *header = (UITableViewHeaderFooterView *)view;
+	UITableViewHeaderFooterView *header = (UITableViewHeaderFooterView *)view;
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][section];
+    
+	// Text Color
     header.textLabel.textColor = wishesHandler.categories[sectionInfo.name][@"color"];
 
     // Background color
-    // header.contentView.backgroundColor = ...;
-	
+    // header.contentView.backgroundColor = wishesHandler.categories[sectionInfo.name][@"color"];
+
 	[self.view bringSubviewToFront:self.floatingAddButton];
 }
 
@@ -183,6 +187,11 @@
 	[((WishesTableViewCell *)cell).cellImageView.layer setShadowOffset:CGSizeMake(0, 0)];
 	[((WishesTableViewCell *)cell).cellImageView.layer setShadowRadius:1.0];
 	[((WishesTableViewCell *)cell).cellImageView.layer setShadowOpacity:0.25];
+	
+	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][indexPath.section];
+	UIColor *accessoryColor = [wishesHandler.categories[sectionInfo.name][@"color"] colorWithAlphaComponent:0.85];
+	DTCustomColoredAccessory *accessory = [DTCustomColoredAccessory accessoryWithColor:accessoryColor];
+	cell.accessoryView = accessory;
 }
 
 

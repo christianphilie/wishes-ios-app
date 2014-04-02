@@ -172,7 +172,7 @@
                     </view>
                     <extendedEdge key="edgesForExtendedLayout"/>
                     <navigationItem key="navigationItem" title="Add Wish" id="z9q-XA-ppg">
-                        <barButtonItem key="backBarButtonItem" title="Back" id="Tma-LD-3Ol"/>
+                        <barButtonItem key="backBarButtonItem" title="Categories" id="Tma-LD-3Ol"/>
                         <barButtonItem key="leftBarButtonItem" systemItem="cancel" id="qvx-yE-tkf">
                             <color key="tintColor" cocoaTouchSystemColor="darkTextColor"/>
                             <connections>
@@ -2918,8 +2918,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="EXF-fG-lZ9"/>
+        <segue reference="1RE-qt-ykl"/>
         <segue reference="WE4-Pi-Rw0"/>
-        <segue reference="rVh-8G-jUI"/>
+        <segue reference="EXF-fG-lZ9"/>
     </inferredMetricsTieBreakers>
 </document>
