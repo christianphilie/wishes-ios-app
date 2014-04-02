@@ -42,5 +42,6 @@ typedef NSUInteger Category;
 + (void)saveWish:(Wish *)wish andDismissViewController:(id)sender;
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size;
 + (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
++ (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth;
 
 @end

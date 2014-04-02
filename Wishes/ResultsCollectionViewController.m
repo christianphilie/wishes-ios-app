@@ -26,9 +26,7 @@ NSString *navigationTitle;
     // Do any additional setup after loading the view.
 	
 	self.iTunesResults = [NSMutableArray array];
-	
-	navigationTitle = self.navigationItem.title;
-	self.navigationItem.title = @"Loading ...";
+	self.wikimediaImages = [NSMutableArray array];
 	
 	// Options
 	maxResultsToLoad = 24;
@@ -58,46 +56,57 @@ NSString *navigationTitle;
 {
 	NSString *searchTerm, *searchString;
 	
+	navigationTitle = self.navigationItem.title;
+	self.navigationItem.title = @"Loading ...";
+	
 	//TODO: simplify this
 	
 	if ([self.category isEqualToString:@"Listen"])
 	{
 		//TODO: use specific term attributes if search shows no results
 		searchTerm = [NSString stringWithFormat:@"%@ %@ %@ %@", self.searchInfos[@"main"], self.searchInfos[@"artist"], self.searchInfos[@"album"], self.searchInfos[@"track"]];
-		searchString = [NSString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&entity=%@&limit=%d", [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"album", maxResultsToLoad ];
+		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"album", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else if ([self.category isEqualToString:@"Watch"])
 	{
 		searchTerm = [NSString stringWithFormat:@"%@ %@ %@ %@ %@", self.searchInfos[@"main"], self.searchInfos[@"title"], self.searchInfos[@"director"], self.searchInfos[@"producer"], self.searchInfos[@"actor"]];
-		searchString = [NSString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&entity=%@&limit=%d", [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"movie", maxResultsToLoad ];
+		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"movie", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else if ([self.category isEqualToString:@"Read"])
 	{
 		searchTerm = [NSString stringWithFormat:@"%@ %@ %@", self.searchInfos[@"main"], self.searchInfos[@"author"], self.searchInfos[@"title"]];
-		searchString = [NSString stringWithFormat:@"https://itunes.apple.com/search?country=%@&term=%@&media=%@&entity=%@&limit=%d", [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"ebook", maxResultsToLoad ];
+		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"ebook", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
+	}
+	else if ([self.category isEqualToString:@"Purchase"] || [self.category isEqualToString:@"Eat"] || [self.category isEqualToString:@"Travel"])
+	{
+		searchString = [NSString stringWithFormat:wikimediaSearchString, @"en", self.searchInfos[@"main"]];
+		//TODO: replace with designated wikipedia country in userDefaults
+		
+		[self loadSearchResultsWithString:searchString fromSource:@"Wikimedia"];
 	}
 }
 
 - (void)loadSearchResultsWithString:(NSString *)searchString fromSource:(NSString *)source
 {
-	//TODO: use enum instead of strings
-	if ([source isEqualToString:@"iTunes"]) {
+	// Build search string
+	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
 	
-		// Build search string
-		NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
-
-		// Load JSON data from iTunes API
-		NSData *searchData = [NSData dataWithContentsOfURL:searchURL];
+	// Load JSON data from API
+	NSData *searchData = [NSData dataWithContentsOfURL:searchURL];
+	
+	NSError *error;
+	NSDictionary *jsonData, *imgJsonData;
+	
+	
+	if ([source isEqualToString:@"iTunes"]) { //TODO: use enum instead of strings
 
 		// Parse received JSON data
-		NSError *error;
-		NSDictionary *jsonData;
 		if ((jsonData = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
 			[jsonData[@"resultCount"] intValue] > 0) {
 			
@@ -118,9 +127,55 @@ NSString *navigationTitle;
 				}];
 			}
 		}
+		else {
+			self.navigationItem.title = @"No Results";
+		}
+		
 	}
 	else if ([source isEqualToString:@"Wikimedia"]) {
-		//TODO: implement Wikimedia search
+		
+		// Parse received JSON data
+		if (searchData != nil && (jsonData = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
+			jsonData[@"query"][@"pages"]) {
+			
+			NSArray *allKeys = [jsonData[@"query"][@"pages"] allKeys];
+			
+			for (int i = 0; i < [jsonData[@"query"][@"pages"] count] && i < maxResultsToLoad; i++)
+			{
+				NSString *imgTitle = jsonData[@"query"][@"pages"][allKeys[i]][@"title"];
+				NSURL *imgQueryURL = [NSURL URLWithString:[[NSString stringWithFormat:wikimediaImageQueryString, @"en", imgTitle] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+								 //TODO: replace with designated wikipedia country in userDefaults
+				
+				NSLog(@"imgQueryURL #%d: %@", i, imgQueryURL);
+				
+				NSData *imgQueryData = [NSData dataWithContentsOfURL:imgQueryURL];
+				
+				if (imgQueryData != nil && (imgJsonData = [NSJSONSerialization JSONObjectWithData:imgQueryData options:NSJSONReadingMutableLeaves error:&error]) &&
+					imgJsonData[@"query"][@"pages"]) {
+					
+					NSURL *imgURL = [NSURL URLWithString:imgJsonData[@"query"][@"pages"][@"-1"][@"imageinfo"][0][@"url"]];
+					NSLog(@"imgURL #%d: %@", i, imgURL);
+					
+					// Download the image asynchronously
+					[WishesHandler downloadImageWithURL:imgURL completionBlock:^(BOOL succeeded, UIImage *img) {
+						if (succeeded) {
+							if (img){
+								[self.wikimediaImages addObject:[WishesHandler resizeImage:img toWidth:400]];
+								// TODO: input resizedimages
+								
+								[self.collectionView reloadData];
+								self.navigationItem.title = navigationTitle;
+							}
+						}
+					}];
+					
+				}
+			}
+			
+		}
+		else {
+			self.navigationItem.title = @"No Results";
+		}
 	}
 }
 
@@ -129,28 +184,49 @@ NSString *navigationTitle;
 - (NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView
 {
 	// Return the number of sections.
-	return 1; //TODO: set depending on number of result sources
+	return 1;
 }
 
 - (NSInteger)collectionView:(UICollectionView *)collectionView numberOfItemsInSection:(NSInteger)section
 {
 	// Return the number of rows in the section.
-	return [self.iTunesResults count]; //TODO: set depending on source
+	if ([self.iTunesResults count] > 0)
+		return [self.iTunesResults count];
+	else if ([self.wikimediaImages count] > 0)
+		return [self.wikimediaImages count];
+	
+	return 0;
 }
 
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
 	ResultCollectionViewCell *cell = (ResultCollectionViewCell *)[self.collectionView dequeueReusableCellWithReuseIdentifier:@"ResultCollectionViewCell" forIndexPath:indexPath];
 	
-	if (self.iTunesResults[indexPath.row][@"artworkImg"]){
-		UIImage *resultImage = self.iTunesResults[indexPath.row][@"artworkImg"];
-		cell.imageView.image = resultImage;
-		
-		// Resize and reposition imageView frame according to actual downloaded image's size
-		CGRect imageFrame = cell.imageView.frame;
-		imageFrame.size.height = cell.imageView.frame.size.width * (resultImage.size.height / resultImage.size.width);
-		imageFrame.origin.y += (cell.imageView.frame.size.height - imageFrame.size.height) / 2.0;
-		cell.imageView.frame = imageFrame;
+	UIImage *resultImage;
+	
+	if ([self.iTunesResults count] > 0)
+	{
+		if ((resultImage = self.iTunesResults[indexPath.row][@"artworkImg"])){
+			cell.imageView.image = resultImage;
+			
+			// Resize and reposition imageView frame according to actual downloaded image's size
+			CGRect imageFrame = cell.imageView.frame;
+			imageFrame.size.height = cell.imageView.frame.size.width * (resultImage.size.height / resultImage.size.width);
+			imageFrame.origin.y += (cell.imageView.frame.size.height - imageFrame.size.height) / 2.0;
+			cell.imageView.frame = imageFrame;
+		}
+	}
+	else if ([self.wikimediaImages count] > 0)
+	{
+		if ((resultImage = self.wikimediaImages[indexPath.row])) {
+			cell.imageView.image = resultImage;
+			
+			// Resize and reposition imageView frame according to actual downloaded image's size
+			CGRect imageFrame = cell.imageView.frame;
+			imageFrame.size.height = cell.imageView.frame.size.width * (resultImage.size.height / resultImage.size.width);
+			imageFrame.origin.y += (cell.imageView.frame.size.height - imageFrame.size.height) / 2.0;
+			cell.imageView.frame = imageFrame;
+		}
 	}
 
 	return cell;
@@ -164,7 +240,14 @@ NSString *navigationTitle;
 	NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:[gestureRecognizer locationInView:self.collectionView]];
 	
 	AddWishViewController *addWishViewController = (AddWishViewController *)[self.navigationController viewControllers][1];
-	[addWishViewController setSelectedResult:self.iTunesResults[indexPath.row]];
+	
+	if ([self.iTunesResults count] > 0) {
+		[addWishViewController setSelectedResult:self.iTunesResults[indexPath.row]];
+	} else if ([self.wikimediaImages count] > 0) {
+		[addWishViewController setSelectedResultImage:self.wikimediaImages[indexPath.row]];
+	}
+	
+	
 	
 	[self.navigationController popToViewController:addWishViewController animated:YES];
 }

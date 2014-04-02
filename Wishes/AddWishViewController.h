@@ -35,6 +35,7 @@
 @property (strong, nonatomic) UIImage *image;
 
 @property (strong, nonatomic) NSMutableDictionary *selectedResult;
+@property (strong, nonatomic) UIImage *selectedResultImage;
 
 
 #pragma mark - IBOutlets

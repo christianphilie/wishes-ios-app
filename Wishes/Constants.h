@@ -9,6 +9,8 @@
 #ifndef Wishes_Constants_h
 #define Wishes_Constants_h
 
-#define iTunesMovieSearchString XYZ
+#define iTunesSearchString @"https://itunes.apple.com/search?country=%@&term=%@&media=%@&entity=%@&limit=%d"
+#define wikimediaSearchString @"http://%@.wikipedia.org/w/api.php?format=json&action=query&generator=images&titles=%@"
+#define wikimediaImageQueryString @"http://%@.wikipedia.org/w/api.php?format=json&action=query&titles=%@&prop=imageinfo&iiprop=url"
 
 #endif

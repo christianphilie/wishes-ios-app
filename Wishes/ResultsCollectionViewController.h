@@ -19,6 +19,6 @@
 @property (strong, nonatomic) NSString *category;
 @property (strong, nonatomic) NSDictionary *searchInfos;
 
-@property (strong, nonatomic) NSMutableArray *iTunesResults, *wikiResults, *otherResults;
+@property (strong, nonatomic) NSMutableArray *iTunesResults, *wikimediaImages, *otherResults;
 
 @end

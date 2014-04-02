@@ -48,12 +48,16 @@
 		[self fillFieldsWithSelectedResultData];
 		[self showDetails];
 	}
+	
+	if (self.selectedResultImage != nil) {
+		[self insertImage:self.selectedResultImage];
+	}
 }
 
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
-	if ([segue.identifier isEqualToString:@"searchAPIs"])
+	if ([segue.destinationViewController isKindOfClass:[ResultsCollectionViewController class]])
 	{
 		ResultsCollectionViewController *resultsCollectionViewController = (ResultsCollectionViewController *)[segue destinationViewController];
 		resultsCollectionViewController.category = self.category;

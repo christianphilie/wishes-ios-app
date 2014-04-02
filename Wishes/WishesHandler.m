@@ -89,5 +89,19 @@
 	}];
 }
 
++ (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth
+{
+	int imgHeight = ((imgWidth / imageToResize.size.width) * imageToResize.size.height);
+	CGSize newSize = CGSizeMake(imgWidth *2, imgHeight *2);
+	CGRect newRectangle = CGRectMake(0, 0, imgWidth *2, imgHeight *2);
+	
+	UIGraphicsBeginImageContext(newSize);
+	[imageToResize drawInRect:newRectangle];
+	UIImage *resizedImage = UIGraphicsGetImageFromCurrentImageContext();
+	UIGraphicsEndImageContext();
+	
+	return resizedImage;
+}
+
 
 @end
