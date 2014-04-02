@@ -28,6 +28,9 @@ NSString *navigationTitle;
 	self.iTunesResults = [NSMutableArray array];
 	self.wikimediaImages = [NSMutableArray array];
 	
+	navigationTitle = self.navigationItem.title;
+	self.navigationItem.title = @"Loading ...";
+	
 	// Options
 	maxResultsToLoad = 24;
 }
@@ -56,11 +59,7 @@ NSString *navigationTitle;
 {
 	NSString *searchTerm, *searchString;
 	
-	navigationTitle = self.navigationItem.title;
-	self.navigationItem.title = @"Loading ...";
-	
 	//TODO: simplify this
-	
 	if ([self.category isEqualToString:@"Listen"])
 	{
 		//TODO: use specific term attributes if search shows no results
@@ -103,79 +102,83 @@ NSString *navigationTitle;
 	NSError *error;
 	NSDictionary *jsonData, *imgJsonData;
 	
-	
-	if ([source isEqualToString:@"iTunes"]) { //TODO: use enum instead of strings
+	if (searchData) {
+		if ([source isEqualToString:@"iTunes"]) { //TODO: use enum instead of strings
 
-		// Parse received JSON data
-		if ((jsonData = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
-			[jsonData[@"resultCount"] intValue] > 0) {
-			
-			for (int i = 0; i < [jsonData[@"resultCount"] intValue] && i < maxResultsToLoad; i++)
-			{
-				self.iTunesResults[i] = [NSMutableDictionary dictionaryWithDictionary:jsonData[@"results"][i]];
-								
-				NSURL *artworkURL = [WishesHandler iTunesArtworkURLFromLocation:self.iTunesResults[i][@"artworkUrl100"] withSize:200];
+			// Parse received JSON data
+			if ((jsonData = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
+				[jsonData[@"resultCount"] intValue] > 0) {
 				
-				// Download the image asynchronously
-				[WishesHandler downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
-					if (succeeded) {
-						[(NSMutableDictionary *)(self.iTunesResults[i]) setObject:artworkImg forKey:@"artworkImg"];
-						
-						[self.collectionView reloadData];
-						self.navigationItem.title = navigationTitle;
-					}
-				}];
-			}
-		}
-		else {
-			self.navigationItem.title = @"No Results";
-		}
-		
-	}
-	else if ([source isEqualToString:@"Wikimedia"]) {
-		
-		// Parse received JSON data
-		if (searchData != nil && (jsonData = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
-			jsonData[@"query"][@"pages"]) {
-			
-			NSArray *allKeys = [jsonData[@"query"][@"pages"] allKeys];
-			
-			for (int i = 0; i < [jsonData[@"query"][@"pages"] count] && i < maxResultsToLoad; i++)
-			{
-				NSString *imgTitle = jsonData[@"query"][@"pages"][allKeys[i]][@"title"];
-				NSURL *imgQueryURL = [NSURL URLWithString:[[NSString stringWithFormat:wikimediaImageQueryString, @"en", imgTitle] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
-								 //TODO: replace with designated wikipedia country in userDefaults
-				
-				NSLog(@"imgQueryURL #%d: %@", i, imgQueryURL);
-				
-				NSData *imgQueryData = [NSData dataWithContentsOfURL:imgQueryURL];
-				
-				if (imgQueryData != nil && (imgJsonData = [NSJSONSerialization JSONObjectWithData:imgQueryData options:NSJSONReadingMutableLeaves error:&error]) &&
-					imgJsonData[@"query"][@"pages"]) {
-					
-					NSURL *imgURL = [NSURL URLWithString:imgJsonData[@"query"][@"pages"][@"-1"][@"imageinfo"][0][@"url"]];
-					NSLog(@"imgURL #%d: %@", i, imgURL);
+				for (int i = 0; i < [jsonData[@"resultCount"] intValue] && i < maxResultsToLoad; i++)
+				{
+					self.iTunesResults[i] = [NSMutableDictionary dictionaryWithDictionary:jsonData[@"results"][i]];
+									
+					NSURL *artworkURL = [WishesHandler iTunesArtworkURLFromLocation:self.iTunesResults[i][@"artworkUrl100"] withSize:200];
 					
 					// Download the image asynchronously
-					[WishesHandler downloadImageWithURL:imgURL completionBlock:^(BOOL succeeded, UIImage *img) {
+					[WishesHandler downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
 						if (succeeded) {
-							if (img){
-								[self.wikimediaImages addObject:[WishesHandler resizeImage:img toWidth:400]];
-								// TODO: input resizedimages
-								
-								[self.collectionView reloadData];
-								self.navigationItem.title = navigationTitle;
-							}
+							[(NSMutableDictionary *)(self.iTunesResults[i]) setObject:artworkImg forKey:@"artworkImg"];
+							
+							[self.collectionView reloadData];
+							self.navigationItem.title = navigationTitle;
 						}
 					}];
-					
 				}
+			}
+			else {
+				self.navigationItem.title = @"No Results";
 			}
 			
 		}
-		else {
-			self.navigationItem.title = @"No Results";
+		else if ([source isEqualToString:@"Wikimedia"]) {
+			
+			// Parse received JSON data
+			if (searchData != nil && (jsonData = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) && [jsonData isKindOfClass:[NSDictionary class]] && jsonData[@"query"][@"pages"]) {
+				
+				NSArray *allKeys = [jsonData[@"query"][@"pages"] allKeys];
+				
+				for (int i = 0; i < [jsonData[@"query"][@"pages"] count] && i < maxResultsToLoad; i++)
+				{
+					NSString *imgTitle = jsonData[@"query"][@"pages"][allKeys[i]][@"title"];
+					NSURL *imgQueryURL = [NSURL URLWithString:[[NSString stringWithFormat:wikimediaImageQueryString, @"en", imgTitle] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+									 //TODO: replace with designated wikipedia country in userDefaults
+					
+					NSData *imgQueryData = [NSData dataWithContentsOfURL:imgQueryURL];
+					
+					if (imgQueryData != nil && (imgJsonData = [NSJSONSerialization JSONObjectWithData:imgQueryData options:NSJSONReadingMutableLeaves error:&error]) &&
+						imgJsonData[@"query"][@"pages"]) {
+						
+						NSURL *imgURL = [NSURL URLWithString:imgJsonData[@"query"][@"pages"][@"-1"][@"imageinfo"][0][@"url"]];
+						
+						// Download the image asynchronously
+						[WishesHandler downloadImageWithURL:imgURL completionBlock:^(BOOL succeeded, UIImage *img) {
+							if (succeeded) {
+								if (img){
+									[self.wikimediaImages addObject:[WishesHandler resizeImage:img toWidth:400]];
+									// TODO: input resizedimages
+									
+									[self.collectionView reloadData];
+									self.navigationItem.title = navigationTitle;
+								}
+							}
+						}];
+						
+					}
+				}
+				
+			}
+			else {
+				self.navigationItem.title = @"No Results";
+			}
 		}
+	}
+	else {
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oh my!" message:@"You need to have a data connection to search for images!" delegate:nil cancelButtonTitle:@"Ok" otherButtonTitles:nil];
+		[alert show];
+		
+		AddWishViewController *addWishViewController = (AddWishViewController *)[self.navigationController viewControllers][1];
+		[self.navigationController popToViewController:addWishViewController animated:YES];
 	}
 }
 
@@ -208,24 +211,12 @@ NSString *navigationTitle;
 	{
 		if ((resultImage = self.iTunesResults[indexPath.row][@"artworkImg"])){
 			cell.imageView.image = resultImage;
-			
-			// Resize and reposition imageView frame according to actual downloaded image's size
-			CGRect imageFrame = cell.imageView.frame;
-			imageFrame.size.height = cell.imageView.frame.size.width * (resultImage.size.height / resultImage.size.width);
-			imageFrame.origin.y += (cell.imageView.frame.size.height - imageFrame.size.height) / 2.0;
-			cell.imageView.frame = imageFrame;
 		}
 	}
 	else if ([self.wikimediaImages count] > 0)
 	{
 		if ((resultImage = self.wikimediaImages[indexPath.row])) {
 			cell.imageView.image = resultImage;
-			
-			// Resize and reposition imageView frame according to actual downloaded image's size
-			CGRect imageFrame = cell.imageView.frame;
-			imageFrame.size.height = cell.imageView.frame.size.width * (resultImage.size.height / resultImage.size.width);
-			imageFrame.origin.y += (cell.imageView.frame.size.height - imageFrame.size.height) / 2.0;
-			cell.imageView.frame = imageFrame;
 		}
 	}
 

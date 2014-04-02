@@ -2,13 +2,12 @@
   "images" : [
     {
       "idiom" : "universal",
-      "scale" : "1x",
-      "filename" : "ButtonListen.png"
+      "scale" : "1x"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "ButtonListen@2x.png"
+      "filename" : "ButtonListen-1.png"
     }
   ],
   "info" : {

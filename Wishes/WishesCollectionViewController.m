@@ -97,7 +97,6 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
 }
 
-
 #pragma mark - Navigation
 
 // In a storyboard-based application, you will often want to do a little preparation before navigation
@@ -143,7 +142,6 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	
 	[self performFetchForEntity:wishesHandler.categories[category][@"entity"]];
 }
-
 
 
 #pragma mark - Collection View data source

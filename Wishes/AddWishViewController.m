@@ -296,8 +296,12 @@
 	
     // Handle a still image capture
     if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
-        editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage];
-		[self insertImage:editedImage];
+        if ((editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage])) {
+			[self insertImage:editedImage];
+		} else {
+			[self insertImage:(UIImage *)[info objectForKey:UIImagePickerControllerOriginalImage]];
+		}
+		
     }
 	
 	/*

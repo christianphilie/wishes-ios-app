@@ -80,6 +80,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 	[super viewWillAppear:animated];
+	[self.tableView reloadData];
 	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
 }
@@ -313,7 +314,7 @@
 {
 	if (![searchString isEqualToString:@""]) {
 		// Set filter for search string
-		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@)", searchString];
+		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@ OR sublabel CONTAINS[c] %@ OR title CONTAINS[c] %@ OR desc CONTAINS[c] %@)", searchString, searchString, searchString, searchString]; //TODO: does this already work?
 		[self.fetchedResultsController.fetchRequest setPredicate:predicate];
 	} else {
 		[self.fetchedResultsController.fetchRequest setPredicate:nil];
