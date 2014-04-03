@@ -17,6 +17,10 @@
 	float imgWidth, imgHeight, JPEGRepresentationQuality;
 	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing;
 	
+	UIEdgeInsets defaultInsets;
+	CGPoint scrollOffset;
+	BOOL keyboardVisible;
+	
 	UIColor *placeholderColor;
 }
 

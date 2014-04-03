@@ -35,6 +35,18 @@
 	
 	self.label = @"";
 	self.rating = @1;
+	
+	// Prevent keyboard from hiding input fields
+	defaultInsets = self.tableView.contentInset;
+	[[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(keyboardWillShow:)
+                                                 name:UIKeyboardWillShowNotification
+                                               object:nil];
+	
+    [[NSNotificationCenter defaultCenter] addObserver:self
+                                             selector:@selector(keyboardWillHide:)
+                                                 name:UIKeyboardWillHideNotification
+                                               object:nil];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -74,6 +86,29 @@
 		if (![segue.identifier isEqualToString:selectedCellLabel.text])
 			[detailTextViewController setDetailText:selectedCellLabel.text];
 	}
+}
+
+
+#pragma mark - Keyboard scrolling
+
+- (void)keyboardWillShow:(NSNotification *)notification
+{
+    CGSize keyboardSize = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue].size;
+	CGFloat topHeight = self.navigationController.navigationBar.frame.size.height + self.tableView.sectionHeaderHeight + self.tableView.sectionFooterHeight;
+	
+    UIEdgeInsets contentInsets = UIEdgeInsetsMake(topHeight, 0.0, (keyboardSize.height) + 4.0, 0.0);
+	
+	self.tableView.contentInset = contentInsets;
+	self.tableView.scrollIndicatorInsets = contentInsets;
+	[self.tableView scrollToRowAtIndexPath:[self.tableView indexPathForSelectedRow] atScrollPosition:UITableViewScrollPositionTop animated:YES];
+}
+
+- (void)keyboardWillHide:(NSNotification *)notification
+{
+	CGFloat topHeight = self.navigationController.navigationBar.frame.size.height + self.tableView.sectionHeaderHeight + self.tableView.sectionFooterHeight;
+	
+    self.tableView.contentInset = UIEdgeInsetsMake(topHeight, 0.0, 0.0, 0.0);
+    self.tableView.scrollIndicatorInsets = UIEdgeInsetsMake(topHeight, 0.0, 0.0, 0.0);
 }
 
 
