@@ -16,6 +16,7 @@
 @property (nonatomic, retain) NSDate * dateAdded;
 @property (nonatomic, retain) NSDate * dateModified;
 @property (nonatomic, retain) NSData * image;
+@property (nonatomic, retain) NSData * thumbnail;
 @property (nonatomic, retain) NSString * label;
 @property (nonatomic, retain) NSString * link;
 @property (nonatomic, retain) NSNumber * rating;

@@ -52,6 +52,7 @@
         <attribute name="rating" attributeType="Integer 16" minValueString="0" maxValueString="6" defaultValueString="1" syncable="YES"/>
         <attribute name="recommendedBy" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="sublabel" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="thumbnail" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES" syncable="YES"/>
         <attribute name="title" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
     </entity>
     <fetchRequest name="Biggest" entity="Wish" predicateString="rating == 6"/>
@@ -66,6 +67,6 @@
         <element name="ReadWish" positionX="567" positionY="-18" width="128" height="73"/>
         <element name="TravelWish" positionX="-63" positionY="144" width="128" height="150"/>
         <element name="WatchWish" positionX="423" positionY="-18" width="128" height="103"/>
-        <element name="Wish" positionX="79" positionY="-190" width="128" height="240"/>
+        <element name="Wish" positionX="79" positionY="-190" width="128" height="255"/>
     </elements>
 </model>

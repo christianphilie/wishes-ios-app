@@ -234,7 +234,7 @@
         <!--Add Watch Wish View Controller - Watch-->
         <scene sceneID="3a2-Ub-MfJ">
             <objects>
-                <tableViewController id="N66-E5-fdf" customClass="AddWatchWishViewController" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="AddWatchWishViewController" id="N66-E5-fdf" customClass="AddWatchWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="LRA-Gu-zMu">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -628,7 +628,7 @@
         <!--Add Listen Wish View Controller - Listen-->
         <scene sceneID="CCC-VP-WKP">
             <objects>
-                <tableViewController id="qBw-31-ear" customClass="AddListenWishViewController" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="AddListenWishViewController" id="qBw-31-ear" customClass="AddListenWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="GdX-8k-NeQ">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1004,7 +1004,7 @@
         <!--Add Purchase Wish View Controller - Purchase-->
         <scene sceneID="6ci-M2-VsE">
             <objects>
-                <tableViewController id="KXb-iP-EEu" customClass="AddPurchaseWishViewController" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="AddPurchaseWishViewController" id="KXb-iP-EEu" customClass="AddPurchaseWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="oeW-ya-rIE">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1804,7 +1804,7 @@
         <!--Add Read Wish View Controller - Read-->
         <scene sceneID="Z2d-3M-Ufo">
             <objects>
-                <tableViewController id="RxW-EB-8Mw" customClass="AddReadWishViewController" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="AddReadWishViewController" id="RxW-EB-8Mw" customClass="AddReadWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="uRa-Vd-hkQ">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2238,7 +2238,7 @@
         <!--Add Eat Wish View Controller - Eat-->
         <scene sceneID="LF6-cn-inY">
             <objects>
-                <tableViewController id="3ze-6U-2IS" customClass="AddEatWishViewController" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="AddEatWishViewController" id="3ze-6U-2IS" customClass="AddEatWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="bhQ-1K-iM5">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2566,7 +2566,7 @@
         <!--Add Travel Wish View Controller - Travel-->
         <scene sceneID="F7o-Rc-NW1">
             <objects>
-                <tableViewController id="Ht0-8T-dwV" customClass="AddTravelWishViewController" sceneMemberID="viewController">
+                <tableViewController storyboardIdentifier="AddTravelWishViewController" id="Ht0-8T-dwV" customClass="AddTravelWishViewController" sceneMemberID="viewController">
                     <tableView key="view" opaque="NO" clipsSubviews="YES" clearsContextBeforeDrawing="NO" contentMode="scaleToFill" alwaysBounceVertical="YES" keyboardDismissMode="onDrag" dataMode="static" style="grouped" separatorStyle="default" rowHeight="44" sectionHeaderHeight="10" sectionFooterHeight="10" id="XmC-Wn-f3C">
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -3007,8 +3007,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="1RE-qt-ykl"/>
-        <segue reference="WE4-Pi-Rw0"/>
-        <segue reference="EXF-fG-lZ9"/>
+        <segue reference="rVh-8G-jUI"/>
+        <segue reference="EwR-7k-nNM"/>
+        <segue reference="UHD-MQ-yxw"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -15,6 +15,7 @@
 @dynamic dateAdded;
 @dynamic dateModified;
 @dynamic image;
+@dynamic thumbnail;
 @dynamic label;
 @dynamic link;
 @dynamic rating;

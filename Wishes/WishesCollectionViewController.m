@@ -64,9 +64,9 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	// Add floating button
 	floatingButtonYPosition = [UIScreen mainScreen].bounds.size.height - 80.0;
 	self.floatingAddButton = [UIButton buttonWithType:UIButtonTypeCustom];
-    self.floatingAddButton.frame = CGRectMake(132.0, floatingButtonYPosition, 56.0, 56.0);
+    self.floatingAddButton.frame = CGRectMake(118.0, floatingButtonYPosition, 89.0, 89.0);
     self.floatingAddButton.backgroundColor = [UIColor clearColor];
-    [self.floatingAddButton setImage:[UIImage imageNamed:@"AddCircleButton"] forState:UIControlStateNormal];
+    [self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
     [self.floatingAddButton addTarget:self action:@selector(showAddNavigationController) forControlEvents:UIControlEventTouchDown];
     [self.view insertSubview:self.floatingAddButton aboveSubview:self.view];
 	
@@ -94,7 +94,9 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 {
 	[super viewWillAppear:animated];
 	
+	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
+	
 }
 
 #pragma mark - Navigation
@@ -140,6 +142,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[category][@"title"]] forState:UIControlStateNormal];
 	[[UINavigationBar appearance] setTintColor:wishesHandler.categories[category][@"color"]];
 	
+	if (! ([category isEqualToString:@"All"] || [category isEqualToString:@"Biggest"]) )
+		[self.floatingAddButton setImage:[UIImage imageNamed:[NSString stringWithFormat:@"AddButton%@", category]] forState:UIControlStateNormal];
+	else
+		[self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
+	
 	[self performFetchForEntity:wishesHandler.categories[category][@"entity"]];
 }
 
@@ -175,7 +182,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	WishCollectionViewCell *cell = (WishCollectionViewCell *)[self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionViewCell" forIndexPath:indexPath];
 
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
-	cell.imageView.image = [UIImage imageWithData:wish.image];
+	cell.imageView.image = [UIImage imageWithData:wish.thumbnail];
 	
 	[cell.imageView.layer setShadowOffset:CGSizeMake(0, 0)];
 	[cell.imageView.layer setShadowRadius:1.0];

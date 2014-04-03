@@ -59,6 +59,7 @@
 
 + (void)saveWish:(Wish *)wish andDismissViewController:(id)sender
 {
+	
 	NSError *error = nil;
 	if ( ![wish.managedObjectContext save:&error] ) {
 		NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);

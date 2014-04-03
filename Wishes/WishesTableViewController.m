@@ -56,9 +56,9 @@
 	// Add floating button
 	self.floatingAddButton = [UIButton buttonWithType:UIButtonTypeCustom];
 	floatingButtonYPosition = [UIScreen mainScreen].bounds.size.height - 80.0;
-    self.floatingAddButton.frame = CGRectMake(132.0, floatingButtonYPosition, 56.0, 56.0);
+    self.floatingAddButton.frame = CGRectMake(118.0, floatingButtonYPosition, 89.0, 89.0);
     self.floatingAddButton.backgroundColor = [UIColor clearColor];
-    [self.floatingAddButton setImage:[UIImage imageNamed:@"AddCircleButton"] forState:UIControlStateNormal];
+    [self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
     [self.floatingAddButton addTarget:self action:@selector(showAddNavigationController) forControlEvents:UIControlEventTouchDown];
     [self.view insertSubview:self.floatingAddButton aboveSubview:self.view];
 	
@@ -133,6 +133,11 @@
 	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[category][@"title"]] forState:UIControlStateNormal];
 	[[UINavigationBar appearance] setTintColor:wishesHandler.categories[category][@"color"]];
 	
+	if (! ([category isEqualToString:@"All"] || [category isEqualToString:@"Biggest"]) )
+		[self.floatingAddButton setImage:[UIImage imageNamed:[NSString stringWithFormat:@"AddButton%@", category]] forState:UIControlStateNormal];
+	else
+		[self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
+	
 	[self performFetchForEntity:wishesHandler.categories[category][@"entity"]];
 }
 
@@ -183,7 +188,7 @@
 {
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	((WishesTableViewCell *)cell).titleLabel.text = wish.label;
-	((WishesTableViewCell *)cell).cellImageView.image = [UIImage imageWithData:wish.image];
+	((WishesTableViewCell *)cell).cellImageView.image = [UIImage imageWithData:wish.thumbnail];
 	
 	[((WishesTableViewCell *)cell).cellImageView.layer setShadowOffset:CGSizeMake(0, 0)];
 	[((WishesTableViewCell *)cell).cellImageView.layer setShadowRadius:1.0];

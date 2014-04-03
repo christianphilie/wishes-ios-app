@@ -17,7 +17,13 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
+    
+	NSString *category = wishesHandler.currentCategory;
+	if (! ([category isEqualToString:@"All"] || [category isEqualToString:@"Biggest"]) )
+	{
+		UIViewController *addWishViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:[NSString stringWithFormat:@"Add%@WishViewController", category]];
+		[self.navigationController pushViewController:addWishViewController animated:YES];
+	}
 }
 
 - (void)viewWillAppear:(BOOL)animated

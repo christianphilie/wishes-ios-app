@@ -25,8 +25,9 @@
 	
 	detailsShown = NO;
 	
-	imgWidth = imgHeight = 320.0;
-	JPEGRepresentationQuality = 0.5; //TODO: find perfect value
+	imgWidth = 320.0;
+	imageRepresentationQuality = 0.5; //TODO: find perfect value
+	thumbnailRepresentationQuality = 0.5;
 	
 	imageInserted = NO;
     buttonsViewShown = NO;
@@ -123,7 +124,7 @@
 {
 	// Adjust row height for image
 	if (imageInserted && indexPath.section == 1 && indexPath.row == 0) {
-		return imgHeight;
+		return self.image.size.height / 2.0;
 	}
 	
 	// Hide detail cells
@@ -185,7 +186,7 @@
 
 - (void)insertImage:(UIImage *)pickedImage
 {
-	self.image = [self resizeImage:pickedImage];
+	self.image = [WishesHandler resizeImage:pickedImage toWidth:imgWidth];
 	
 	// Create ImageView in mediaContentView
 	UIImageView *imgView = [[UIImageView alloc] initWithFrame:self.mediaContentView.frame];
@@ -206,7 +207,7 @@
 	// Insert image animated
 	imgView.alpha = 0.0;
 	CGRect newFrame = imgView.frame;
-	newFrame.size.height = imgHeight;
+	newFrame.size.height = self.image.size.height / 2.0;
 	imgView.frame = newFrame;
 	[self.mediaContentView addSubview:imgView];
 	[UIView animateWithDuration:0.5 animations:^{
@@ -272,7 +273,8 @@
 	self.wish = [NSEntityDescription insertNewObjectForEntityForName:wishesHandler.categories[self.category][@"entity"] inManagedObjectContext:context];
 	
 	self.wish.rating = self.rating;
-	self.wish.image = UIImageJPEGRepresentation(self.image, JPEGRepresentationQuality);
+	self.wish.image = UIImageJPEGRepresentation(self.image, imageRepresentationQuality);
+	self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:92], thumbnailRepresentationQuality);
 	
 	self.wish.recommendedBy = self.recommendedField.text;
 }
@@ -394,23 +396,6 @@
 - (void)fillFieldsWithSelectedResultData
 {
 	
-}
-
-
-#pragma mark - Helper functions
-
-- (UIImage *)resizeImage:(UIImage *)imageToResize
-{
-	imgHeight = ((imgWidth / imageToResize.size.width) * imageToResize.size.height);
-	CGSize newSize = CGSizeMake(imgWidth *2, imgHeight *2);
-	CGRect newRectangle = CGRectMake(0, 0, imgWidth *2, imgHeight *2);
-	
-	UIGraphicsBeginImageContext(newSize);
-	[imageToResize drawInRect:newRectangle];
-	UIImage *resizedImage = UIGraphicsGetImageFromCurrentImageContext();
-	UIGraphicsEndImageContext();
-	
-	return resizedImage;
 }
 
 

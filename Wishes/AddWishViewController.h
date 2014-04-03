@@ -14,7 +14,7 @@
 	
 	#pragma mark - Helper variables
 	
-	float imgWidth, imgHeight, JPEGRepresentationQuality;
+	float imgWidth, imageRepresentationQuality, thumbnailRepresentationQuality;
 	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing;
 }
 
@@ -82,9 +82,5 @@
 - (NSDictionary *)collectSearchInfos;
 - (void)fillFieldsWithSelectedResultData;
 
-
-#pragma mark - Helper functions
-
-- (UIImage *)resizeImage:(UIImage *)imageToResize;
 
 @end
