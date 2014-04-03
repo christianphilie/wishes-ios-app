@@ -51,10 +51,17 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
+	[super viewWillAppear:animated];
+	
 	self.color = wishesHandler.categories[self.category][@"color"];
 	self.navigationController.navigationBar.tintColor = self.color;
 	[[UITextView appearance] setTextColor:self.color];
 	[[UITextView appearance] setTintColor:self.color];
+	
+	if (self.wishToEdit) {
+		self.navigationItem.rightBarButtonItem = nil;
+		[self loadWishToEdit];
+	}
 	
 	if (self.selectedResult != nil) {
 		[self fillFieldsWithSelectedResultData];
@@ -63,6 +70,16 @@
 	
 	if (self.selectedResultImage != nil) {
 		[self insertImage:self.selectedResultImage];
+	}
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	[super viewWillDisappear:animated];
+	
+	if (self.wishToEdit)
+	{
+		//TODO: save (or update) wish
 	}
 }
 
@@ -86,6 +103,14 @@
 		if (![segue.identifier isEqualToString:selectedCellLabel.text])
 			[detailTextViewController setDetailText:selectedCellLabel.text];
 	}
+}
+
+
+#pragma mark - Editing of already stored with
+
+- (void)loadWishToEdit
+{
+	self.wish = self.wishToEdit;
 }
 
 

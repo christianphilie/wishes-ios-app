@@ -7,7 +7,9 @@
 //
 
 #import "WishDetailViewController.h"
-#import "MediaWish.h"
+#import "Wish.h"
+
+#import "AddWishViewController.h"
 
 @interface WishDetailViewController ()
 
@@ -42,9 +44,16 @@
 	self.imageView.image = [UIImage imageWithData:self.wish.image];
 }
 
+- (IBAction)edit:(id)sender
+{
+	AddWishViewController *addWishViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:[NSString stringWithFormat:@"Add%@WishViewController", self.wish.category]];
+	addWishViewController.wishToEdit = self.wish;
+	[self.navigationController pushViewController:addWishViewController animated:YES];
+}
+
 - (IBAction)buyButtonPressed:(id)sender
 {
-	MediaWish *wish = (MediaWish *)(self.wish);
+	Wish *wish = self.wish;
 	
 	//TODO: Use affiliate link
 	NSMutableString *location = [NSMutableString stringWithString:wish.link];

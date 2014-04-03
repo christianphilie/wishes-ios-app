@@ -82,6 +82,8 @@
 	[super viewWillAppear:animated];
 	[self.tableView reloadData];
 	
+	[self.navigationController setToolbarHidden:YES animated:NO];
+	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
 }
 
