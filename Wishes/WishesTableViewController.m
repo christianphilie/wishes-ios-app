@@ -187,12 +187,31 @@
 - (void)configureCell:(UITableViewCell *)cell atIndexPath:(NSIndexPath *)indexPath
 {
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
-	((WishesTableViewCell *)cell).titleLabel.text = wish.label;
-	((WishesTableViewCell *)cell).cellImageView.image = [UIImage imageWithData:wish.thumbnail];
 	
-	[((WishesTableViewCell *)cell).cellImageView.layer setShadowOffset:CGSizeMake(0, 0)];
-	[((WishesTableViewCell *)cell).cellImageView.layer setShadowRadius:1.0];
-	[((WishesTableViewCell *)cell).cellImageView.layer setShadowOpacity:0.25];
+	((WishesTableViewCell *)cell).titleLabel.text = wish.label;
+	//TODO: fill subLabel
+	
+	UIView *view;
+	
+	if (wish.thumbnail) {
+		((WishesTableViewCell *)cell).altView.hidden = YES;
+		view = ((WishesTableViewCell *)cell).cellImageView;
+		
+		((WishesTableViewCell *)cell).cellImageView.image = [UIImage imageWithData:wish.thumbnail];
+	}
+	else
+	{
+		((WishesTableViewCell *)cell).imageView.hidden = YES;
+		view = ((WishesTableViewCell *)cell).altView;
+		
+		((WishesTableViewCell *)cell).altView.backgroundColor = wishesHandler.categories[wish.category][@"color"]; // acting as border
+		((WishesTableViewCell *)cell).altImageView.image = [UIImage imageNamed:wish.category];
+	}
+	
+	[view.layer setShadowOffset:CGSizeMake(0, 0)];
+	[view.layer setShadowRadius:1.0];
+	[view.layer setShadowOpacity:0.25];
+	
 	
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][indexPath.section];
 	UIColor *accessoryColor = [wishesHandler.categories[sectionInfo.name][@"color"] colorWithAlphaComponent:0.85];

@@ -79,9 +79,9 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	self.rightBarButtonItems = self.navigationItem.rightBarButtonItems;
 	
 	// Set LongPressGestureRecognizer to display delete buttons
-	UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(displayDeleteButton:)];
-    longPressGestureRecognizer.minimumPressDuration = 1.0;
-    [self.collectionView addGestureRecognizer:longPressGestureRecognizer];
+//	UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(displayDeleteButton:)];
+//    longPressGestureRecognizer.minimumPressDuration = 1.0;
+//    [self.collectionView addGestureRecognizer:longPressGestureRecognizer];
 }
 
 - (void)didReceiveMemoryWarning
@@ -180,14 +180,33 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
 	WishCollectionViewCell *cell = (WishCollectionViewCell *)[self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionViewCell" forIndexPath:indexPath];
-
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
-	cell.imageView.image = [UIImage imageWithData:wish.thumbnail];
 	
-	[cell.imageView.layer setShadowOffset:CGSizeMake(0, 0)];
-	[cell.imageView.layer setShadowRadius:1.0];
-	[cell.imageView.layer setShadowOpacity:0.25];
-
+	UIView *view;
+	
+	if (wish.thumbnail) {
+		cell.altView.hidden = YES;
+		view = cell.imageView;
+		
+		((UIImageView *)view).image = [UIImage imageWithData:wish.thumbnail];
+	}
+	else
+	{
+		cell.imageView.hidden = YES;
+		view = cell.altView;
+		
+		cell.altView.backgroundColor = wishesHandler.categories[wish.category][@"color"]; // acting as border
+		
+		cell.altImageView.image = [UIImage imageNamed:wish.category];
+		
+		cell.altLabel.text = wish.label;
+		cell.altLabel.textColor = wishesHandler.categories[wish.category][@"color"];
+	}
+	
+	[view.layer setShadowOffset:CGSizeMake(0, 0)];
+	[view.layer setShadowRadius:1.0];
+	[view.layer setShadowOpacity:0.25];
+	
 	return cell;
 }
 
