@@ -64,9 +64,10 @@
 	[super saveWish:sender];
 	
 	self.wish.label = self.mainField.text;
+	self.wish.place = self.placeField.text;
+	self.wish.city = self.cityField.text;
+	self.wish.stateOrCountry = self.stateOrcountryField.text;
 	self.wish.continent = self.continentField.text;
-	self.wish.country = self.countryField.text;
-	self.wish.state = self.stateField.text;
 	self.wish.region = self.regionField.text;
 	self.wish.poi = self.poiField.text;
 	self.wish.address = self.addressLabel.text;

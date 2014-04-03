@@ -1,19 +1,19 @@
 //
-//  DDViewWishViewController.m
+//  WishDetailViewController.m
 //  Wishes
 //
 //  Created by Christian Hoffmann on 25.02.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "ListenWishDetailViewController.h"
+#import "WishDetailViewController.h"
 #import "MediaWish.h"
 
-@interface ListenWishDetailViewController ()
+@interface WishDetailViewController ()
 
 @end
 
-@implementation ListenWishDetailViewController
+@implementation WishDetailViewController
 
 - (void)viewDidLoad
 {

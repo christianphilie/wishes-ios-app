@@ -18,9 +18,10 @@
 @property (weak, nonatomic) IBOutlet UIView *mediaContentView;
 @property (weak, nonatomic) IBOutlet UIView *buttonsView;
 
+@property (weak, nonatomic) IBOutlet UITextField *placeField;
+@property (weak, nonatomic) IBOutlet UITextField *cityField;
+@property (weak, nonatomic) IBOutlet UITextField *stateOrcountryField;
 @property (weak, nonatomic) IBOutlet UITextField *continentField;
-@property (weak, nonatomic) IBOutlet UITextField *countryField;
-@property (weak, nonatomic) IBOutlet UITextField *stateField;
 
 @property (weak, nonatomic) IBOutlet UITextField *regionField;
 @property (weak, nonatomic) IBOutlet UITextField *poiField;

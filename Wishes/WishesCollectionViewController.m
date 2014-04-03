@@ -8,7 +8,7 @@
 
 #import "WishesCollectionViewController.h"
 
-#import "ListenWishDetailViewController.h"
+#import "WishDetailViewController.h"
 #import "SelectListViewController.h"
 
 #import "WishCollectionViewCell.h"
@@ -107,11 +107,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
 
-	if ([segue.identifier isEqualToString:@"showDetailView"]) {
+	if ([segue.destinationViewController isKindOfClass:[WishDetailViewController class]]) {
 		NSIndexPath *selectedIndexPath = [[self.collectionView indexPathsForSelectedItems] lastObject];
 		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
 
-		ListenWishDetailViewController *dvc = (ListenWishDetailViewController *)[segue destinationViewController];
+		WishDetailViewController *dvc = (WishDetailViewController *)[segue destinationViewController];
 		dvc.wish = selectedWish;
 	}
 }

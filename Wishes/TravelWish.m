@@ -2,7 +2,7 @@
 //  TravelWish.m
 //  Wishes
 //
-//  Created by Christian Hoffmann on 02.04.14.
+//  Created by Christian Hoffmann on 04.04.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
@@ -13,10 +13,11 @@
 
 @dynamic address;
 @dynamic continent;
-@dynamic country;
 @dynamic location;
-@dynamic region;
-@dynamic state;
 @dynamic poi;
+@dynamic region;
+@dynamic stateOrCountry;
+@dynamic place;
+@dynamic city;
 
 @end

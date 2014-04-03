@@ -8,7 +8,7 @@
 
 #import "WishesTableViewController.h"
 
-#import "ListenWishDetailViewController.h"
+#import "WishDetailViewController.h"
 #import "SelectListViewController.h"
 
 #import "WishesTableViewCell.h"
@@ -97,11 +97,11 @@
     // Get the new view controller using [segue destinationViewController].
     // Pass the selected object to the new view controller.
 
-	if ([segue.identifier isEqualToString:@"showDetailView"]) {
+	if ([segue.destinationViewController isKindOfClass:[WishDetailViewController class]]) {
 		NSIndexPath *selectedIndexPath = [self.tableView indexPathForSelectedRow];
 		Wish *selectedWish = [self.fetchedResultsController objectAtIndexPath:selectedIndexPath];
 
-		ListenWishDetailViewController *dvc = (ListenWishDetailViewController *)[segue destinationViewController];
+		WishDetailViewController *dvc = (WishDetailViewController *)[segue destinationViewController];
 		dvc.wish = selectedWish;
 	}
 }

@@ -1,5 +1,5 @@
 //
-//  DDViewWishViewController.h
+//  WishDetailViewController.h
 //  Wishes
 //
 //  Created by Christian Hoffmann on 25.02.14.
@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "Wish.h"
 
-@interface ListenWishDetailViewController : UIViewController
+@interface WishDetailViewController : UIViewController
 
 @property (weak, nonatomic) IBOutlet UIImageView *imageView;
 @property (weak, nonatomic) IBOutlet UILabel *label;
