@@ -37,7 +37,6 @@
 	self.rating = @1;
 	
 	// Prevent keyboard from hiding input fields
-	defaultInsets = self.tableView.contentInset;
 	[[NSNotificationCenter defaultCenter] addObserver:self
                                              selector:@selector(keyboardWillShow:)
                                                  name:UIKeyboardWillShowNotification
@@ -241,6 +240,21 @@
 	[self.tableView beginUpdates];
 	[self.tableView endUpdates];
 	[self.tableView reloadData];
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+	[textField resignFirstResponder];
+	
+	if (textField == self.mainField)
+	{
+		ResultsCollectionViewController *resultsCollectionViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:@"ResultsCollectionViewController"];
+		resultsCollectionViewController.category = self.category;
+		resultsCollectionViewController.searchInfos = [self collectSearchInfos];
+		[self.navigationController pushViewController:resultsCollectionViewController animated:YES];
+	}
+	
+	return YES;
 }
 
 

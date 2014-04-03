@@ -10,18 +10,12 @@
 
 #import "Wish.h"
 
-@interface AddWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate> {
+@interface AddWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate, UITextFieldDelegate> {
 	
 	#pragma mark - Helper variables
 	
 	float imgWidth, imgHeight, JPEGRepresentationQuality;
 	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing;
-	
-	UIEdgeInsets defaultInsets;
-	CGPoint scrollOffset;
-	BOOL keyboardVisible;
-	
-	UIColor *placeholderColor;
 }
 
 #pragma mark - Options
@@ -43,6 +37,8 @@
 
 
 #pragma mark - IBOutlets
+
+@property (weak, nonatomic) IBOutlet UITextField *mainField;
 
 @property (weak, nonatomic) IBOutlet UIView *mediaContentView;
 @property (weak, nonatomic) IBOutlet UIView *buttonsView;

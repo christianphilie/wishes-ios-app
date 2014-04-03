@@ -15,8 +15,6 @@
 
 #pragma mark - IBOutlets
 
-@property (weak, nonatomic) IBOutlet UITextField *mainField;
-
 @property (weak, nonatomic) IBOutlet UIView *mediaContentView;
 @property (weak, nonatomic) IBOutlet UIView *buttonsView;
 
