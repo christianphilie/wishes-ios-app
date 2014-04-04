@@ -31,9 +31,7 @@ WishesHandler * wishesHandler = nil;
 	//TODO: Set iTunes Store Country on first launch
 	// NSString *localeIdentifier = [[NSLocale currentLocale] localeIdentifier];
 
-	
 	wishesHandler.currentCategory = @"All";
-	
 	
 	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
 	self.window.rootViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateInitialViewController];

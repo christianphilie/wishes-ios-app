@@ -144,7 +144,7 @@
 }
 
 
-#pragma mark - Table View data source
+#pragma mark - Table View data source & delegate
 
 - (NSInteger)numberOfSectionsInTableView:(UITableView *)tableView
 {

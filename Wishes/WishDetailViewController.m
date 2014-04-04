@@ -7,9 +7,19 @@
 //
 
 #import "WishDetailViewController.h"
-#import "Wish.h"
-
 #import "AddWishViewController.h"
+#import "WishDetailCell.h"
+
+#import "Wish.h"
+#import "ListenWish.h"
+#import "WatchWish.h"
+#import "ReadWish.h"
+#import "AchieveWish.h"
+#import "DoWish.h"
+#import "LearnWish.h"
+#import "EatWish.h"
+#import "PurchaseWish.h"
+#import "TravelWish.h"
 
 @interface WishDetailViewController ()
 
@@ -22,7 +32,10 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view.
 
-	[self loadDetails];
+	self.navigationItem.title = self.wish.category;
+	self.imageView.image = [UIImage imageWithData:self.wish.image];
+	
+	self.tableView.backgroundColor = [UIColor clearColor];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -38,11 +51,53 @@
     // Dispose of any resources that can be recreated.
 }
 
-- (void)loadDetails
+- (NSArray *)parameters
 {
-	self.label.text = self.wish.label;
-	self.imageView.image = [UIImage imageWithData:self.wish.image];
+	if (_parameters != nil) {
+        return _parameters;
+    }
+	
+	//TODO: use enum instead
+	if ([self.wish.category isEqualToString:@"Listen"])
+	{
+		ListenWish *wish = (ListenWish *)self.wish;
+		self.parameters = @[@[@"Artist", wish.artist] ,
+							@[@"Album", wish.album] ,
+							@[@"Track", wish.title] ,
+							@[@"Genre", wish.genre] ,
+							@[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
+							@[@"Quote", wish.quote] ,
+							@[@"Recommended By", wish.recommendedBy]
+							  ];
+	}
+	
+	return _parameters;
 }
+
+
+#pragma mark - Table View data source
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+    // Return the number of rows in the section.
+	return [self.parameters count];
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	NSArray *parameter = self.parameters[indexPath.row];
+	
+	WishDetailCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
+	cell.title.text = parameter[0];
+	cell.label.text = parameter[1];
+	
+	cell.backgroundColor = [UIColor clearColor];
+	
+	return cell;
+}
+
+
+#pragma mark - IBActions
 
 - (IBAction)edit:(id)sender
 {

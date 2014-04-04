@@ -151,7 +151,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 }
 
 
-#pragma mark - Collection View data source
+#pragma mark - Collection View data source & delegate
 
 - (NSInteger)numberOfSectionsInCollectionView:(UICollectionView *)collectionView
 {

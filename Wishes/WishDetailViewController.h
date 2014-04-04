@@ -9,12 +9,13 @@
 #import <UIKit/UIKit.h>
 #import "Wish.h"
 
-@interface WishDetailViewController : UIViewController
+@interface WishDetailViewController : UIViewController <UITableViewDataSource>
 
 @property (weak, nonatomic) IBOutlet UIImageView *imageView;
-@property (weak, nonatomic) IBOutlet UILabel *label;
+@property (weak, nonatomic) IBOutlet UITableView *tableView;
 
 @property (strong, nonatomic) Wish *wish;
+@property (strong, nonatomic) NSArray *parameters;
 
 - (IBAction)edit:(id)sender;
 - (IBAction)buyButtonPressed:(id)sender;
