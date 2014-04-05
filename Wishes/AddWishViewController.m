@@ -36,17 +36,6 @@
 	
 	self.label = @"";
 	self.rating = @1;
-	
-	// Prevent keyboard from hiding input fields
-	[[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(keyboardWillShow:)
-                                                 name:UIKeyboardWillShowNotification
-                                               object:nil];
-	
-    [[NSNotificationCenter defaultCenter] addObserver:self
-                                             selector:@selector(keyboardWillHide:)
-                                                 name:UIKeyboardWillHideNotification
-                                               object:nil];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -83,7 +72,6 @@
 	}
 }
 
-
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
 	if ([segue.destinationViewController isKindOfClass:[ResultsCollectionViewController class]])
@@ -116,24 +104,10 @@
 
 #pragma mark - Keyboard scrolling
 
-- (void)keyboardWillShow:(NSNotification *)notification
+- (void)textFieldDidBeginEditing:(UITextField *)textField
 {
-    CGSize keyboardSize = [[[notification userInfo] objectForKey:UIKeyboardFrameBeginUserInfoKey] CGRectValue].size;
-	CGFloat topHeight = self.navigationController.navigationBar.frame.size.height + self.tableView.sectionHeaderHeight + self.tableView.sectionFooterHeight;
-	
-    UIEdgeInsets contentInsets = UIEdgeInsetsMake(topHeight, 0.0, (keyboardSize.height) + 4.0, 0.0);
-	
-	self.tableView.contentInset = contentInsets;
-	self.tableView.scrollIndicatorInsets = contentInsets;
-	[self.tableView scrollToRowAtIndexPath:[self.tableView indexPathForSelectedRow] atScrollPosition:UITableViewScrollPositionTop animated:YES];
-}
-
-- (void)keyboardWillHide:(NSNotification *)notification
-{
-	CGFloat topHeight = self.navigationController.navigationBar.frame.size.height + self.tableView.sectionHeaderHeight + self.tableView.sectionFooterHeight;
-	
-    self.tableView.contentInset = UIEdgeInsetsMake(topHeight, 0.0, 0.0, 0.0);
-    self.tableView.scrollIndicatorInsets = UIEdgeInsetsMake(topHeight, 0.0, 0.0, 0.0);
+	UITableViewCell *cell = (UITableViewCell *) textField.superview.superview.superview;
+	[self.tableView scrollToRowAtIndexPath:[self.tableView indexPathForCell:cell] atScrollPosition:UITableViewScrollPositionNone animated:YES];
 }
 
 
@@ -224,12 +198,11 @@
     [imgView addGestureRecognizer:imgTapRecognizer];
 	buttonsViewShown = NO;
 	
-	// Resize cell for image
+	// Insert image animated
 	imageInserted = YES;
 	[self.tableView beginUpdates];
     [self.tableView endUpdates];
 	
-	// Insert image animated
 	imgView.alpha = 0.0;
 	CGRect newFrame = imgView.frame;
 	newFrame.size.height = self.image.size.height / 2.0;

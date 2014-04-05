@@ -54,7 +54,6 @@
 - (void)toggleButtonsView;
 - (void)showDetails;
 
-
 #pragma mark - Saving Wish
 
 - (IBAction)saveWish:(id)sender;

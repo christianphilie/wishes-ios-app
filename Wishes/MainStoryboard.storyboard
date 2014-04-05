@@ -1870,7 +1870,14 @@
                             <outlet property="delegate" destination="zxC-Od-Qqc" id="4oT-Y4-5um"/>
                         </connections>
                     </tableView>
-                    <navigationItem key="navigationItem" title="Wish Lists" id="ijr-W2-zcu"/>
+                    <navigationItem key="navigationItem" title="Wish Lists" id="ijr-W2-zcu">
+                        <barButtonItem key="leftBarButtonItem" title="Settings" id="M5j-Qk-cdX"/>
+                        <barButtonItem key="rightBarButtonItem" systemItem="done" id="c48-Ak-JcE">
+                            <connections>
+                                <action selector="done:" destination="zxC-Od-Qqc" id="aVC-Vi-4zZ"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                 </tableViewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="rMH-ib-VLM" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
