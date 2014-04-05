@@ -49,6 +49,8 @@
 		AAD4E29F18DC4CDD00B4937C /* ResultCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD4E29E18DC4CDD00B4937C /* ResultCollectionViewCell.m */; };
 		AAD6367F18EE17F500F20D01 /* TravelWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD6367E18EE17F500F20D01 /* TravelWish.m */; };
 		AAD6368218EE380B00F20D01 /* WishDetailCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD6368118EE380B00F20D01 /* WishDetailCell.m */; };
+		AAD6368818F0B86000F20D01 /* UIImage+StackBlur.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD6368718F0B86000F20D01 /* UIImage+StackBlur.m */; };
+		AAD6368B18F0BEA600F20D01 /* WishImageCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD6368A18F0BEA600F20D01 /* WishImageCell.m */; };
 		AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFF718D9C22400181AEF /* WishesHandler.m */; };
 		AAE7AFFB18D9CD0000181AEF /* MediaWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFA18D9CD0000181AEF /* MediaWish.m */; };
 		AAE7AFFE18D9CD0100181AEF /* AchieveWish.m in Sources */ = {isa = PBXBuildFile; fileRef = AAE7AFFD18D9CD0100181AEF /* AchieveWish.m */; };
@@ -145,6 +147,10 @@
 		AAD6367E18EE17F500F20D01 /* TravelWish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TravelWish.m; sourceTree = "<group>"; };
 		AAD6368018EE380B00F20D01 /* WishDetailCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishDetailCell.h; sourceTree = "<group>"; };
 		AAD6368118EE380B00F20D01 /* WishDetailCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishDetailCell.m; sourceTree = "<group>"; };
+		AAD6368618F0B86000F20D01 /* UIImage+StackBlur.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIImage+StackBlur.h"; sourceTree = "<group>"; };
+		AAD6368718F0B86000F20D01 /* UIImage+StackBlur.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIImage+StackBlur.m"; sourceTree = "<group>"; };
+		AAD6368918F0BEA600F20D01 /* WishImageCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishImageCell.h; sourceTree = "<group>"; };
+		AAD6368A18F0BEA600F20D01 /* WishImageCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishImageCell.m; sourceTree = "<group>"; };
 		AAE7AFF618D9C22400181AEF /* WishesHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishesHandler.h; sourceTree = "<group>"; };
 		AAE7AFF718D9C22400181AEF /* WishesHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishesHandler.m; sourceTree = "<group>"; };
 		AAE7AFF918D9CD0000181AEF /* MediaWish.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MediaWish.h; sourceTree = "<group>"; };
@@ -366,8 +372,9 @@
 			children = (
 				AA8BAF1718BD3FD400D8FE23 /* WishDetailViewController.h */,
 				AA8BAF1818BD3FD400D8FE23 /* WishDetailViewController.m */,
-				AAD6368018EE380B00F20D01 /* WishDetailCell.h */,
-				AAD6368118EE380B00F20D01 /* WishDetailCell.m */,
+				AAD6369218F0C9A100F20D01 /* Cells */,
+				AAD6368618F0B86000F20D01 /* UIImage+StackBlur.h */,
+				AAD6368718F0B86000F20D01 /* UIImage+StackBlur.m */,
 			);
 			name = "Detail View";
 			sourceTree = "<group>";
@@ -409,6 +416,17 @@
 				AAD4E29718DBB90900B4937C /* ResultsCollectionViewController.m */,
 			);
 			name = "API Search";
+			sourceTree = "<group>";
+		};
+		AAD6369218F0C9A100F20D01 /* Cells */ = {
+			isa = PBXGroup;
+			children = (
+				AAD6368018EE380B00F20D01 /* WishDetailCell.h */,
+				AAD6368118EE380B00F20D01 /* WishDetailCell.m */,
+				AAD6368918F0BEA600F20D01 /* WishImageCell.h */,
+				AAD6368A18F0BEA600F20D01 /* WishImageCell.m */,
+			);
+			name = Cells;
 			sourceTree = "<group>";
 		};
 		AAED01D618BE024000EF0495 /* List Select */ = {
@@ -529,6 +547,7 @@
 				AAD4E29518DB4A6100B4937C /* HiddenTableViewCell.m in Sources */,
 				AA89861B18A7C33200F788D1 /* AppDelegate.m in Sources */,
 				AACD1EBA18EB1C5900F710CA /* AddEatWishViewController.m in Sources */,
+				AAD6368B18F0BEA600F20D01 /* WishImageCell.m in Sources */,
 				AAA98E6B18DA458700186C6F /* AddReadWishViewController.m in Sources */,
 				AAE7B01018D9CD0100181AEF /* PurchaseWish.m in Sources */,
 				AACD1ECA18EB740600F710CA /* MapSelectionViewController.m in Sources */,
@@ -551,6 +570,7 @@
 				AAD4E29818DBB90900B4937C /* ResultsCollectionViewController.m in Sources */,
 				AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */,
 				AAE7B00718D9CD0100181AEF /* LearnWish.m in Sources */,
+				AAD6368818F0B86000F20D01 /* UIImage+StackBlur.m in Sources */,
 				AA89861718A7C33200F788D1 /* main.m in Sources */,
 				AA89861E18A7C33200F788D1 /* Wishes.xcdatamodeld in Sources */,
 				AA248DF518BA9AB700543093 /* AddListenWishViewController.m in Sources */,

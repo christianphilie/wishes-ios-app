@@ -11,11 +11,11 @@
 
 @interface WishDetailViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
-@property (weak, nonatomic) IBOutlet UIImageView *imageView;
 @property (weak, nonatomic) IBOutlet UITableView *tableView;
 
 @property (strong, nonatomic) Wish *wish;
 @property (strong, nonatomic) NSMutableArray *parameters;
+@property (strong, nonatomic) UIImage *image;
 
 - (IBAction)edit:(id)sender;
 - (IBAction)buyButtonPressed:(id)sender;

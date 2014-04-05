@@ -8,7 +8,11 @@
 
 #import "WishDetailViewController.h"
 #import "AddWishViewController.h"
+
 #import "WishDetailCell.h"
+#import "WishImageCell.h"
+
+#import "UIImage+StackBlur.h"
 
 #import "Wish.h"
 #import "ListenWish.h"
@@ -33,16 +37,38 @@
     // Do any additional setup after loading the view.
 
 	self.navigationItem.title = self.wish.category;
-	self.imageView.image = [UIImage imageWithData:self.wish.image];
+	self.image = [UIImage imageWithData:self.wish.image];
 	
-	self.tableView.backgroundColor = [UIColor clearColor];
+	// self.tableView.backgroundView = [[UIToolbar alloc] init];
+	
+	// build blurred background
+	UIView *blurredView = [[UIView alloc] init];
+	
+	CGRect contentFrame = self.tableView.frame;
+	contentFrame.origin = CGPointMake(0.0, 0.0);
+	
+	UIView *whiteOverlay = [[UIView alloc] initWithFrame:contentFrame];
+	[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:1.0 alpha:0.5]];
+	[blurredView addSubview:whiteOverlay];
+	
+	UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
+	blurImageView.image = [self.image stackBlur:50.0];
+	blurImageView.contentMode = UIViewContentModeScaleAspectFill;
+	[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
+	
+	self.tableView.backgroundView = blurredView;
 }
 
 - (void)viewWillAppear:(BOOL)animated
 {
 	[super viewWillAppear:animated];
 	
-	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	self.navigationController.navigationBar.tintColor = [UIBarButtonItem appearance].tintColor = wishesHandler.categories[self.wish.category][@"color"];
+
+	// create margin at TableView's bottom
+	UIEdgeInsets tableInsets = self.tableView.contentInset;
+	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight * 1.5, tableInsets.right); //TODO: use self.toolbar's height
+	self.tableView.contentInset = tableInsets;
 }
 
 - (void)didReceiveMemoryWarning
@@ -63,13 +89,51 @@
 		ListenWish *wish = (ListenWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Artist", wish.artist] ,
-							@[@"Album", wish.album] ,
-							@[@"Track", wish.title] ,
-							@[@"Genre", wish.genre] ,
-							@[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
-							@[@"Quote", wish.quote] ,
-							@[@"Recommended By", wish.recommendedBy]
-							  ]];
+														   @[@"Album", wish.album] ,
+														   @[@"Track", wish.title] ,
+														   @[@"Genre", wish.genre] ,
+														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
+														   @[@"Quote", wish.quote] ,
+														   @[@"Recommended By", wish.recommendedBy] //TODO: move redundant fields out of if-blocks
+														   ]];
+	}
+	else if ([self.wish.category isEqualToString:@"Watch"])
+	{
+		WatchWish *wish = (WatchWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.title] ,
+														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
+														   @[@"Director", wish.director] ,
+														   @[@"Producer", wish.producer] ,
+														   @[@"Actors", wish.actors] ,
+														   @[@"Genre", wish.genre] ,
+														   @[@"Quote", wish.quote] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
+	}
+	else if ([self.wish.category isEqualToString:@"Read"])
+	{
+		ReadWish *wish = (ReadWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Author", wish.author] ,
+														   @[@"Title", wish.title] ,
+														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
+														   @[@"Genre", wish.genre] ,
+														   @[@"Quote", wish.quote] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
+	}
+	else if ([self.wish.category isEqualToString:@"Read"])
+	{
+		ReadWish *wish = (ReadWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Author", wish.author] ,
+														   @[@"Title", wish.title] ,
+														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
+														   @[@"Genre", wish.genre] ,
+														   @[@"Quote", wish.quote] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
 	}
 	
 	// remove empty parameters
@@ -93,30 +157,38 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
-	
-	if (indexPath.row == 0 || indexPath.row > [self.parameters count])
+	if (indexPath.row == 0)
 	{
-		cell.label.text = cell.title.text = @"";
+		WishImageCell *cell = (WishImageCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishImageCell" forIndexPath:indexPath];
+		
+		cell.image.image = self.image;
+		[cell.image.layer setShadowOffset:CGSizeMake(0, 0)];
+		[cell.image.layer setShadowRadius:1.0];
+		[cell.image.layer setShadowOpacity:0.25];
+		
 		cell.backgroundColor = [UIColor clearColor];
+		return cell;
 	}
 	else
 	{
+		WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
+		
 		NSArray *parameter = self.parameters[indexPath.row - 1];
 		
 		cell.title.text = parameter[0];
 		cell.label.text = parameter[1];
 		
-		cell.backgroundView = [[UIToolbar alloc] init];
+		// cell.title.textColor = wishesHandler.categories[self.wish.category][@"color"];
+		
+		cell.backgroundColor = [UIColor clearColor];
+		return cell;
 	}
-	
-	return cell;
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
 	if (indexPath.row == 0)
-		return self.imageView.frame.size.height; //TODO: max value
+		return 288.0;
 	
 	return self.tableView.rowHeight;
 }
