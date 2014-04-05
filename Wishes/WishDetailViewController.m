@@ -61,41 +61,65 @@
 	if ([self.wish.category isEqualToString:@"Listen"])
 	{
 		ListenWish *wish = (ListenWish *)self.wish;
-		self.parameters = @[@[@"Artist", wish.artist] ,
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Artist", wish.artist] ,
 							@[@"Album", wish.album] ,
 							@[@"Track", wish.title] ,
 							@[@"Genre", wish.genre] ,
 							@[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
 							@[@"Quote", wish.quote] ,
 							@[@"Recommended By", wish.recommendedBy]
-							  ];
+							  ]];
 	}
+	
+	// remove empty parameters
+	NSMutableArray *discardedParameters = [[NSMutableArray alloc] init];
+	for (NSArray *parameter in self.parameters) {
+		if ([parameter[1] isEqualToString:@""])
+			[discardedParameters addObject:parameter];
+	}
+	[self.parameters removeObjectsInArray:discardedParameters];
 	
 	return _parameters;
 }
 
 
-#pragma mark - Table View data source
+#pragma mark - Table View data source & delegate
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-    // Return the number of rows in the section.
-	return [self.parameters count];
+	return 1 + [self.parameters count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	NSArray *parameter = self.parameters[indexPath.row];
+	WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
 	
-	WishDetailCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
-	cell.title.text = parameter[0];
-	cell.label.text = parameter[1];
-	
-	cell.backgroundColor = [UIColor clearColor];
+	if (indexPath.row == 0 || indexPath.row > [self.parameters count])
+	{
+		cell.label.text = cell.title.text = @"";
+		cell.backgroundColor = [UIColor clearColor];
+	}
+	else
+	{
+		NSArray *parameter = self.parameters[indexPath.row - 1];
+		
+		cell.title.text = parameter[0];
+		cell.label.text = parameter[1];
+		
+		cell.backgroundView = [[UIToolbar alloc] init];
+	}
 	
 	return cell;
 }
 
+- (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	if (indexPath.row == 0)
+		return self.imageView.frame.size.height; //TODO: max value
+	
+	return self.tableView.rowHeight;
+}
 
 #pragma mark - IBActions
 

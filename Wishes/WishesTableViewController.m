@@ -226,7 +226,7 @@
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	return 66.0;
+	return self.tableView.rowHeight;
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView
