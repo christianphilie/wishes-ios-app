@@ -109,6 +109,7 @@
                     </navigationItem>
                     <connections>
                         <outlet property="tableView" destination="Zvh-89-Gxs" id="D17-tP-NLs"/>
+                        <outlet property="toolbar" destination="c6g-yn-srU" id="SCx-Jf-plF"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="NN0-hh-qmp" userLabel="First Responder" sceneMemberID="firstResponder"/>

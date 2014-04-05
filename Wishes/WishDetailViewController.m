@@ -63,11 +63,14 @@
 {
 	[super viewWillAppear:animated];
 	
-	self.navigationController.navigationBar.tintColor = [UIBarButtonItem appearance].tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	for (UIBarButtonItem *item in self.toolbar.items) {
+		item.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	}
 
 	// create margin at TableView's bottom
 	UIEdgeInsets tableInsets = self.tableView.contentInset;
-	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight * 1.5, tableInsets.right); //TODO: use self.toolbar's height
+	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight + self.toolbar.frame.size.height, tableInsets.right);
 	self.tableView.contentInset = tableInsets;
 }
 
