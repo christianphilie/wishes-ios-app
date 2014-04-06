@@ -29,6 +29,10 @@
 {
 	self.dateAdded = [NSDate date];
 	self.dateModified = [NSDate date];
+	
+	self.label = @"";
+	self.rating = @1;
+	
 	self.link = @""; //TODO: implement
 	
 	NSMutableString *categoryString = [NSMutableString stringWithString:NSStringFromClass([self class])];

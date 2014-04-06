@@ -681,6 +681,7 @@
                         <outlet property="mediaContentView" destination="TTO-jI-rtO" id="MgP-Yp-aDn"/>
                         <outlet property="producerField" destination="9pn-cv-0OM" id="Ljo-EG-Jg2"/>
                         <outlet property="quoteLabel" destination="3OV-Jk-71N" id="phK-Nc-TnJ"/>
+                        <outlet property="ratingView" destination="xu8-se-AhM" id="EQQ-fm-CPU"/>
                         <outlet property="recommendedField" destination="iIV-WG-ViU" id="ZxH-nQ-Pqw"/>
                         <outlet property="titleField" destination="8ZZ-f9-7Jm" id="fHq-hi-ZEw"/>
                         <outlet property="yearField" destination="jLo-BQ-bmE" id="XGu-9h-16D"/>
@@ -1057,6 +1058,7 @@
                         <outlet property="mainField" destination="YxZ-Gv-BIk" id="MyY-Bg-CdN"/>
                         <outlet property="mediaContentView" destination="G7G-ad-rPj" id="QzU-dP-NSM"/>
                         <outlet property="quoteLabel" destination="ZTk-6H-9JY" id="fkj-i5-gdX"/>
+                        <outlet property="ratingView" destination="975-1m-mDk" id="0PJ-UJ-tUO"/>
                         <outlet property="recommendedField" destination="O1S-NM-aUi" id="STO-lQ-7wz"/>
                         <outlet property="trackField" destination="zjF-tl-Ei2" id="ma1-wZ-q5Z"/>
                         <outlet property="yearField" destination="g78-pu-Nb6" id="uyj-VU-SnO"/>
@@ -1365,6 +1367,7 @@
                         <outlet property="mainField" destination="H1U-Sz-jUN" id="y1q-QM-1Cl"/>
                         <outlet property="manufacturerField" destination="Ub4-RH-JLo" id="FcQ-YW-VCQ"/>
                         <outlet property="mediaContentView" destination="A6Q-4X-WnB" id="pz2-kn-lCQ"/>
+                        <outlet property="ratingView" destination="yr3-Pn-akb" id="tH2-em-vbx"/>
                         <outlet property="recommendedField" destination="a8D-rD-dJP" id="epj-sz-VSS"/>
                         <outlet property="retailerField" destination="Ny1-fX-K0B" id="azF-Aa-fk8"/>
                     </connections>
@@ -2267,6 +2270,7 @@
                         <outlet property="mainField" destination="ZMn-dZ-Br0" id="AuO-94-T1h"/>
                         <outlet property="mediaContentView" destination="EcK-c3-pew" id="wKS-4X-ecc"/>
                         <outlet property="quoteLabel" destination="xhe-Vh-RrW" id="YC1-WH-XLi"/>
+                        <outlet property="ratingView" destination="xpL-Dy-mtl" id="KZB-yY-L0s"/>
                         <outlet property="recommendedField" destination="XsT-c0-8G1" id="M2c-hd-9Dz"/>
                         <outlet property="titleField" destination="3o1-ij-aS3" id="w8r-cX-XUw"/>
                         <outlet property="yearField" destination="wbc-h5-6RR" id="Fql-4t-uSU"/>
@@ -2676,6 +2680,7 @@
                         <outlet property="mainField" destination="eIf-xI-dpV" id="RB8-3K-WJF"/>
                         <outlet property="mediaContentView" destination="bbJ-3w-fMG" id="wbT-bm-FIP"/>
                         <outlet property="notesLabel" destination="5gI-GB-IqM" id="WDR-QD-OW0"/>
+                        <outlet property="ratingView" destination="LxY-CN-hFu" id="tmh-xT-PnZ"/>
                         <outlet property="recipeLabel" destination="Pc7-QG-sYF" id="s6e-Ze-XY3"/>
                         <outlet property="recommendedField" destination="Cu9-AR-H2o" id="fIF-Uc-FjH"/>
                     </connections>
@@ -3087,6 +3092,7 @@
                         <outlet property="mediaContentView" destination="GLu-U5-dui" id="tOT-Qd-vxV"/>
                         <outlet property="placeField" destination="aAi-6g-fST" id="wS0-rN-UBo"/>
                         <outlet property="poiField" destination="x9O-WL-597" id="lN9-BG-qe7"/>
+                        <outlet property="ratingView" destination="I2u-4H-VsI" id="0by-Q1-NI1"/>
                         <outlet property="recommendedField" destination="FAR-ls-GIg" id="CXD-FZ-2zu"/>
                         <outlet property="regionField" destination="Cka-Lw-s08" id="pad-1a-szb"/>
                         <outlet property="stateOrcountryField" destination="LFV-c0-Trb" id="QWj-dU-WMR"/>
@@ -3150,8 +3156,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="got-ag-aFS"/>
-        <segue reference="l6u-xf-1QU"/>
+        <segue reference="EXF-fG-lZ9"/>
+        <segue reference="WE4-Pi-Rw0"/>
         <segue reference="l4P-1G-c4D"/>
     </inferredMetricsTieBreakers>
 </document>

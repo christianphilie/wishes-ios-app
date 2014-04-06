@@ -24,9 +24,12 @@
 
 @property (strong, nonatomic) MediaWish *wish;
 
+- (void)loadWishToEdit;
+
 
 #pragma mark - IBOutlets
 
+@property (weak, nonatomic) IBOutlet UITextField *genreField;
 @property (weak, nonatomic) IBOutlet UILabel *quoteLabel;
 @property (weak, nonatomic) IBOutlet UITextField *yearField;
 

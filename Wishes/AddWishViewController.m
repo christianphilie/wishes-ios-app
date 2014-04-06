@@ -33,9 +33,6 @@
     buttonsViewShown = NO;
 	
 	saveWithoutLabel = NO;
-	
-	self.label = @"";
-	self.rating = @1;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -58,7 +55,7 @@
 	}
 	
 	if (self.selectedResultImage != nil) {
-		[self insertImage:self.selectedResultImage];
+		[self insertImage:self.selectedResultImage animated:YES];
 	}
 }
 
@@ -99,6 +96,12 @@
 - (void)loadWishToEdit
 {
 	self.wish = self.wishToEdit;
+	
+	self.mainField.text = self.wish.label;
+	self.recommendedField.text = self.wish.recommendedBy;
+	
+	[self insertImage:[UIImage imageWithData:self.wish.image] animated:NO];
+	[self setRating:self.wish.rating];
 }
 
 
@@ -161,29 +164,28 @@
 
 - (IBAction)starPressed:(id)sender
 {
-	UIButton *starButton = (UIButton *)sender;
-	int starNumber = (int)starButton.tag;
-	UIView *superView = [sender superview];
-	
-	for (int i = 1; i <= starNumber; i++) {
-		UIButton *button = (UIButton *)[superView viewWithTag:i];
-		[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@", self.category]] forState:UIControlStateNormal]; //TODO: build dynamically from Category string
+	self.rating = [NSNumber numberWithInt:(int)((UIButton *)sender).tag];
+}
+
+- (void)setRating:(NSNumber *)rating
+{
+	for (int i = 1; i <= [rating intValue]; i++) {
+		UIButton *button = (UIButton *)[self.ratingView viewWithTag:i];
+		[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@", self.category]] forState:UIControlStateNormal];
 		if (i == 6) {
 			[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@Big", self.category]] forState:UIControlStateNormal];
 		}
 	}
-	for (int i = starNumber + 1; i <= 6; i++) {
-		UIButton *button = (UIButton *)[superView viewWithTag:i];
+	for (int i = [rating intValue] + 1; i <= 6; i++) {
+		UIButton *button = (UIButton *)[self.ratingView viewWithTag:i];
 		[button setImage:[UIImage imageNamed:@"Dot"] forState:UIControlStateNormal];
 		if (i == 6) {
 			[button setImage:[UIImage imageNamed:@"DotBig"] forState:UIControlStateNormal];
 		}
 	}
-	
-	self.rating = [NSNumber numberWithInt:starNumber];
 }
 
-- (void)insertImage:(UIImage *)pickedImage
+- (void)insertImage:(UIImage *)pickedImage animated:(BOOL)animated
 {
 	self.image = [WishesHandler resizeImage:pickedImage toWidth:imgWidth];
 	
@@ -198,19 +200,29 @@
     [imgView addGestureRecognizer:imgTapRecognizer];
 	buttonsViewShown = NO;
 	
-	// Insert image animated
-	imageInserted = YES;
+	// Insert image
 	[self.tableView beginUpdates];
-    [self.tableView endUpdates];
+	[self.tableView endUpdates];
+	if (animated)
+	{
+		imgView.alpha = 0.0;
+		CGRect newFrame = imgView.frame;
+		newFrame.size.height = self.image.size.height / 2.0;
+		imgView.frame = newFrame;
+		[self.mediaContentView addSubview:imgView];
+		[UIView animateWithDuration:0.5 animations:^{
+			imgView.alpha = 1.0;
+		}];
+	}
+	else
+	{
+		CGRect newFrame = imgView.frame;
+		newFrame.size.height = self.image.size.height / 2.0;
+		imgView.frame = newFrame;
+		[self.mediaContentView addSubview:imgView];
+	}
+	imageInserted = YES;
 	
-	imgView.alpha = 0.0;
-	CGRect newFrame = imgView.frame;
-	newFrame.size.height = self.image.size.height / 2.0;
-	imgView.frame = newFrame;
-	[self.mediaContentView addSubview:imgView];
-	[UIView animateWithDuration:0.5 animations:^{
-		imgView.alpha = 1.0;
-	}];
 	
 }
 
@@ -346,9 +358,9 @@
     // Handle a still image capture
     if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
         if ((editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage])) {
-			[self insertImage:editedImage];
+			[self insertImage:editedImage animated:YES];
 		} else {
-			[self insertImage:(UIImage *)[info objectForKey:UIImagePickerControllerOriginalImage]];
+			[self insertImage:(UIImage *)[info objectForKey:UIImagePickerControllerOriginalImage] animated:YES];
 		}
 		
     }
@@ -377,7 +389,7 @@
 {
 	UIPasteboard *pasteboard = [UIPasteboard generalPasteboard];
 	if ([pasteboard containsPasteboardTypes:UIPasteboardTypeListImage] && pasteboard.image != nil) {
-		[self insertImage:pasteboard.image];
+		[self insertImage:pasteboard.image animated:YES];
 	} else {
 		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"There is no image in your clipboard... Try to copy an image first to paste it here!" delegate:self cancelButtonTitle:nil otherButtonTitles:@"Got it!", nil];
 		[alert show];

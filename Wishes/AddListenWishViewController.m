@@ -33,6 +33,20 @@
 }
 
 
+#pragma mark - Editing of already stored with
+
+- (void)loadWishToEdit
+{
+	[super loadWishToEdit];
+	
+	self.wish = (ListenWish *)self.wishToEdit;
+	
+	self.artistField.text = self.wish.artist;
+	self.albumField.text = self.wish.album;
+	self.trackField.text = self.wish.title;
+}
+
+
 #pragma mark - Editing
 
 - (IBAction)labelEditChanged:(id)sender

@@ -57,6 +57,11 @@
 	[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
 	
 	self.tableView.backgroundView = blurredView;
+	
+	// create margin at TableView's bottom
+	UIEdgeInsets tableInsets = self.tableView.contentInset;
+	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight + self.toolbar.frame.size.height, tableInsets.right);
+	self.tableView.contentInset = tableInsets;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -65,13 +70,8 @@
 	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 	for (UIBarButtonItem *item in self.toolbar.items) {
-		item.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+		item.tintColor = wishesHandler.categories[self.wish.category][@"color"]; //TODO: something overwrites this
 	}
-
-	// create margin at TableView's bottom
-	UIEdgeInsets tableInsets = self.tableView.contentInset;
-	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight + self.toolbar.frame.size.height, tableInsets.right);
-	self.tableView.contentInset = tableInsets;
 }
 
 - (void)didReceiveMemoryWarning
@@ -142,7 +142,7 @@
 	{
 		EatWish *wish = (EatWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] , //TODO: why does this not work?
 														   @[@"Cuisine", wish.genre] ,
 														   @[@"Ingredients", wish.ingredients] ,
 														   @[@"Recipe", wish.recipe] ,
@@ -239,6 +239,8 @@
 
 - (IBAction)edit:(id)sender
 {
+	//TODO: don't push here! like in Contacts app
+	
 	AddWishViewController *addWishViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:[NSString stringWithFormat:@"Add%@WishViewController", self.wish.category]];
 	addWishViewController.wishToEdit = self.wish;
 	[self.navigationController pushViewController:addWishViewController animated:YES];

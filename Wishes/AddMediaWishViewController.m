@@ -29,6 +29,22 @@
 }
 
 
+#pragma mark - Editing of already stored with
+
+- (void)loadWishToEdit
+{
+	[super loadWishToEdit];
+	
+	self.wish = (MediaWish *)self.wishToEdit;
+	
+	self.yearField.text = [NSString stringWithFormat:@"%@", self.wish.year];
+	self.genreField.text = self.wish.genre;
+	
+	if (![self.wish.quote isEqualToString:@""])
+		self.quoteLabel.text = self.wish.quote;
+}
+
+
 #pragma mark - API Search
 
 - (void)fillFieldsWithSelectedResultData
@@ -41,7 +57,7 @@
 	
 	// Download the image asynchronously
 	[WishesHandler downloadImageWithURL:artworkURL completionBlock:^(BOOL succeeded, UIImage *artworkImg) {
-		if (succeeded) [self insertImage:artworkImg];
+		if (succeeded) [self insertImage:artworkImg animated:YES];
 	}];
 	
 	[self.genreField setText:self.iTunesResult[@"primaryGenreName"]];

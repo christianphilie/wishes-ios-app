@@ -43,16 +43,21 @@
 @property (weak, nonatomic) IBOutlet UIView *mediaContentView;
 @property (weak, nonatomic) IBOutlet UIView *buttonsView;
 
-@property (weak, nonatomic) IBOutlet UITextField *genreField;
 @property (weak, nonatomic) IBOutlet UITextField *recommendedField;
 
 
 #pragma mark - Editing
 
+- (void)loadWishToEdit;
+
 - (IBAction)starPressed:(id)sender;
-- (void)insertImage:(UIImage *)pickedImage;
+@property (weak, nonatomic) IBOutlet UIView *ratingView;
+
+- (void)insertImage:(UIImage *)pickedImage animated:(BOOL)animated;
 - (void)toggleButtonsView;
+
 - (void)showDetails;
+
 
 #pragma mark - Saving Wish
 
