@@ -138,6 +138,45 @@
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
+	else if ([self.wish.category isEqualToString:@"Eat"])
+	{
+		EatWish *wish = (EatWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@"Cuisine", wish.genre] ,
+														   @[@"Ingredients", wish.ingredients] ,
+														   @[@"Recipe", wish.recipe] ,
+														   @[@"Notes", wish.desc] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
+	}
+	else if ([self.wish.category isEqualToString:@"Purchase"])
+	{
+		PurchaseWish *wish = (PurchaseWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@"Manufacturer", wish.manufacturer] ,
+														   @[@"Retailer", wish.retailer] ,
+														   @[@"Description", wish.desc] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
+	}
+	else if ([self.wish.category isEqualToString:@"Travel"])
+	{
+		TravelWish *wish = (TravelWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@"Place", wish.place] ,
+														   @[@"Point of Interest", wish.poi] ,
+														   @[@"City", wish.city] ,
+														   @[@"Region", wish.region] ,
+														   @[@"State / Country", wish.stateOrCountry] ,
+														   @[@"Continent", wish.continent] ,
+														   @[@"Address", wish.address] ,
+														   @[@"Description", wish.desc] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
+	}
 	
 	// remove empty parameters
 	NSMutableArray *discardedParameters = [[NSMutableArray alloc] init];
