@@ -169,6 +169,8 @@
 
 - (void)setRating:(NSNumber *)rating
 {
+	_rating = rating;
+	
 	for (int i = 1; i <= [rating intValue]; i++) {
 		UIButton *button = (UIButton *)[self.ratingView viewWithTag:i];
 		[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@", self.category]] forState:UIControlStateNormal];
@@ -201,6 +203,7 @@
 	buttonsViewShown = NO;
 	
 	// Insert image
+	imageInserted = YES;
 	[self.tableView beginUpdates];
 	[self.tableView endUpdates];
 	if (animated)
@@ -221,7 +224,7 @@
 		imgView.frame = newFrame;
 		[self.mediaContentView addSubview:imgView];
 	}
-	imageInserted = YES;
+	
 	
 	
 }
