@@ -47,13 +47,6 @@
     return _categories;
 }
 
-- (NSString *)stringForCategory:(Category)category
-{
-	switch (category) {
-	} //TODO:...
-	return @"";
-}
-
 
 # pragma mark - Helper functions
 
