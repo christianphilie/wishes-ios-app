@@ -1500,27 +1500,20 @@
                                             <rect key="frame" x="6" y="6" width="94" height="94"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         </imageView>
-                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Tdo-dV-52u">
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jRs-aW-pOB">
                                             <rect key="frame" x="7" y="7" width="92" height="92"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jRs-aW-pOB">
-                                                    <rect key="frame" x="1" y="1" width="90" height="90"/>
+                                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aij-c9-8MM">
+                                                    <rect key="frame" x="29" y="20" width="34" height="34"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                </imageView>
+                                                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="8" adjustsLetterSpacingToFitWidth="YES" preferredMaxLayoutWidth="82" translatesAutoresizingMaskIntoConstraints="NO" id="aUC-iF-Dkv">
+                                                    <rect key="frame" x="4" y="55" width="82" height="31"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                    <subviews>
-                                                        <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aij-c9-8MM">
-                                                            <rect key="frame" x="29" y="20" width="32" height="32"/>
-                                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                        </imageView>
-                                                        <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" textAlignment="center" lineBreakMode="wordWrap" numberOfLines="2" baselineAdjustment="alignBaselines" minimumFontSize="8" adjustsLetterSpacingToFitWidth="YES" preferredMaxLayoutWidth="82" translatesAutoresizingMaskIntoConstraints="NO" id="aUC-iF-Dkv">
-                                                            <rect key="frame" x="4" y="55" width="82" height="31"/>
-                                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                                            <fontDescription key="fontDescription" type="system" pointSize="10"/>
-                                                            <nil key="highlightedColor"/>
-                                                        </label>
-                                                    </subviews>
-                                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                                                </view>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="10"/>
+                                                    <nil key="highlightedColor"/>
+                                                </label>
                                             </subviews>
                                             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                                         </view>
@@ -1528,10 +1521,9 @@
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                 </view>
                                 <connections>
-                                    <outlet property="altContentView" destination="jRs-aW-pOB" id="6Np-Bj-i6P"/>
                                     <outlet property="altImageView" destination="aij-c9-8MM" id="Atb-bW-jm2"/>
                                     <outlet property="altLabel" destination="aUC-iF-Dkv" id="ci3-S1-tMJ"/>
-                                    <outlet property="altView" destination="Tdo-dV-52u" id="aU1-ce-Ww9"/>
+                                    <outlet property="altView" destination="jRs-aW-pOB" id="sT1-P8-PhQ"/>
                                     <outlet property="imageView" destination="HQx-wR-sm5" id="fC8-XT-IGr"/>
                                     <segue destination="a89-FY-OFG" kind="push" id="Xjo-FR-AQR"/>
                                 </connections>
@@ -1598,21 +1590,14 @@
                                             <rect key="frame" x="8" y="4" width="57" height="57"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         </imageView>
-                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="pxw-tO-JNe">
-                                            <rect key="frame" x="8" y="4" width="57" height="57"/>
-                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XGC-YF-4tU">
+                                            <rect key="frame" x="9" y="5" width="55" height="55"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                             <subviews>
-                                                <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XGC-YF-4tU">
-                                                    <rect key="frame" x="1" y="1" width="55" height="55"/>
+                                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="QrM-Pm-EM0">
+                                                    <rect key="frame" x="15" y="16" width="24" height="24"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                    <subviews>
-                                                        <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="QrM-Pm-EM0">
-                                                            <rect key="frame" x="15" y="16" width="24" height="24"/>
-                                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                        </imageView>
-                                                    </subviews>
-                                                    <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                                                </view>
+                                                </imageView>
                                             </subviews>
                                             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                                         </view>
@@ -1632,9 +1617,8 @@
                                     </subviews>
                                 </tableViewCellContentView>
                                 <connections>
-                                    <outlet property="altContentView" destination="XGC-YF-4tU" id="ex7-yy-SPl"/>
                                     <outlet property="altImageView" destination="QrM-Pm-EM0" id="RPI-Gt-arG"/>
-                                    <outlet property="altView" destination="pxw-tO-JNe" id="l8j-QN-SQU"/>
+                                    <outlet property="altView" destination="XGC-YF-4tU" id="AYd-ZP-gqb"/>
                                     <outlet property="cellImageView" destination="hs9-9A-r1l" id="WNZ-pq-AAP"/>
                                     <outlet property="detailLabel" destination="A2a-zA-SiP" id="x0f-xZ-KiA"/>
                                     <outlet property="titleLabel" destination="rKH-ce-yE6" id="ujL-yn-ZmU"/>
@@ -3248,6 +3232,6 @@
     <inferredMetricsTieBreakers>
         <segue reference="EwR-7k-nNM"/>
         <segue reference="UHD-MQ-yxw"/>
-        <segue reference="Xjo-FR-AQR"/>
+        <segue reference="l4P-1G-c4D"/>
     </inferredMetricsTieBreakers>
 </document>

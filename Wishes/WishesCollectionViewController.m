@@ -182,6 +182,8 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	
 	if (wish.thumbnail) {
 		cell.altView.hidden = YES;
+		cell.imageView.hidden = NO;
+		
 		view = cell.imageView;
 		
 		((UIImageView *)view).image = [UIImage imageWithData:wish.thumbnail];
@@ -189,9 +191,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	else
 	{
 		cell.imageView.hidden = YES;
-		view = cell.altView;
+		cell.altView.hidden = NO;
 		
-		cell.altView.backgroundColor = wishesHandler.categories[wish.category][@"color"]; // acting as border
+		view = cell.altView;
+		view.layer.borderWidth = 1.0;
+		view.layer.borderColor = [wishesHandler.categories[wish.category][@"color"] CGColor];
 		
 		cell.altImageView.image = [UIImage imageNamed:wish.category];
 		

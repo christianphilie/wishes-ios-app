@@ -213,6 +213,9 @@
 		[cell.image.layer setShadowRadius:1.0];
 		[cell.image.layer setShadowOpacity:0.25];
 		
+		cell.image.layer.borderWidth = 0.5;
+		cell.image.layer.borderColor = [[UIColor whiteColor] CGColor];
+		
 		cell.backgroundColor = [UIColor clearColor];
 		return cell;
 	}

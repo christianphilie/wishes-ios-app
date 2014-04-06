@@ -211,6 +211,8 @@
 	
 	if (wish.thumbnail) {
 		((WishesTableViewCell *)cell).altView.hidden = YES;
+		((WishesTableViewCell *)cell).imageView.hidden = NO;
+		
 		view = ((WishesTableViewCell *)cell).cellImageView;
 		
 		((WishesTableViewCell *)cell).cellImageView.image = [UIImage imageWithData:wish.thumbnail];
@@ -218,9 +220,12 @@
 	else
 	{
 		((WishesTableViewCell *)cell).imageView.hidden = YES;
-		view = ((WishesTableViewCell *)cell).altView;
+		((WishesTableViewCell *)cell).altView.hidden = NO;
 		
-		((WishesTableViewCell *)cell).altView.backgroundColor = wishesHandler.categories[wish.category][@"color"]; // acting as border
+		view = ((WishesTableViewCell *)cell).altView;
+		view.layer.borderWidth = 1.0;
+		view.layer.borderColor = [wishesHandler.categories[wish.category][@"color"] CGColor];
+		
 		((WishesTableViewCell *)cell).altImageView.image = [UIImage imageNamed:wish.category];
 	}
 	

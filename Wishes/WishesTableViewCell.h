@@ -13,7 +13,6 @@
 @property (weak, nonatomic) IBOutlet UIImageView *cellImageView;
 
 @property (weak, nonatomic) IBOutlet UIView *altView;
-@property (weak, nonatomic) IBOutlet UIView *altContentView;
 @property (weak, nonatomic) IBOutlet UIImageView *altImageView;
 
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
