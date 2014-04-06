@@ -81,7 +81,7 @@ NSString *navigationTitle;
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
-	else if ([self.category isEqualToString:@"Purchase"] || [self.category isEqualToString:@"Eat"] || [self.category isEqualToString:@"Travel"])
+	else 
 	{
 		searchString = [NSString stringWithFormat:wikimediaSearchString, @"en", self.searchQuery];
 		//TODO: replace with designated wikipedia country in userDefaults

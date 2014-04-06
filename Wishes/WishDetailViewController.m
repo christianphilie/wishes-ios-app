@@ -131,15 +131,34 @@
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
-	else if ([self.wish.category isEqualToString:@"Read"])
+	else if ([self.wish.category isEqualToString:@"Achieve"])
 	{
-		ReadWish *wish = (ReadWish *)self.wish;
+		AchieveWish *wish = (AchieveWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Author", wish.author] ,
-														   @[@"Title", wish.title] ,
-														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
-														   @[@"Genre", wish.genre] ,
-														   @[@"Quote", wish.quote] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@"Category", wish.genre] ,
+														   @[@"Notes", wish.notes] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
+	}
+	else if ([self.wish.category isEqualToString:@"Do"])
+	{
+		DoWish *wish = (DoWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@"Category", wish.genre] ,
+														   @[@"Description", wish.desc] ,
+														   @[@"Notes", wish.notes] ,
+														   @[@"Recommended By", wish.recommendedBy]
+														   ]];
+	}
+	else if ([self.wish.category isEqualToString:@"Learn"])
+	{
+		LearnWish *wish = (LearnWish *)self.wish;
+		
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@"Category", wish.genre] ,
+														   @[@"Notes", wish.notes] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
