@@ -29,6 +29,28 @@
 }
 
 
+#pragma mark - Editing of already stored with
+
+- (void)loadWishToEdit
+{
+	[super loadWishToEdit];
+	
+	self.wish = (TravelWish *)self.wishToEdit;
+	
+	self.placeField.text = self.wish.place;
+	self.poiField.text = self.wish.poi;
+	self.cityField.text = self.wish.city;
+	self.regionField.text = self.wish.region;
+	self.stateOrcountryField.text = self.wish.stateOrCountry;
+	self.continentField.text = self.wish.continent;
+	
+	if (![self.wish.address isEqualToString:@""])
+		self.addressLabel.text = self.wish.address;
+	if (![self.wish.desc isEqualToString:@""])
+		self.descriptionLabel.text = self.wish.desc;
+}
+
+
 #pragma mark - Editing
 
 - (IBAction)starPressed:(id)sender
@@ -54,9 +76,14 @@
 
 #pragma mark - Saving Wish
 
-- (IBAction)saveWish:(id)sender
+- (IBAction)savePressed:(id)sender
 {
-	[super saveWish:sender];
+	[super savePressed:sender];
+}
+
+- (void)prepareWishForSave
+{
+	[super prepareWishForSave];
 	
 	self.wish.label = self.mainField.text;
 	self.wish.place = self.placeField.text;
@@ -67,13 +94,6 @@
 	self.wish.poi = self.poiField.text;
 	self.wish.address = self.addressLabel.text;
 	self.wish.desc = self.descriptionLabel.text;
-	
-	[WishesHandler saveWish:self.wish andDismissViewController:self];
-}
-
-- (IBAction)cancel:(id)sender
-{
-	[super cancel:sender];
 }
 
 

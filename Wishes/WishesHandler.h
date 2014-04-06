@@ -39,7 +39,7 @@ typedef NSUInteger Category;
 
 #pragma mark - Helper functions
 
-+ (void)saveWish:(Wish *)wish andDismissViewController:(id)sender;
++ (void)saveWish:(Wish *)wish edited:(BOOL)edited sender:(id)sender;
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size;
 + (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
 + (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth;

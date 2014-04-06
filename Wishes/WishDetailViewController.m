@@ -72,6 +72,8 @@
 	for (UIBarButtonItem *item in self.toolbar.items) {
 		item.tintColor = wishesHandler.categories[self.wish.category][@"color"]; //TODO: something overwrites this
 	}
+	
+	//TODO: make edited changes visible!
 }
 
 - (void)didReceiveMemoryWarning

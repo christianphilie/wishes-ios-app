@@ -103,21 +103,18 @@
 
 #pragma mark - Saving Wish
 
-- (IBAction)saveWish:(id)sender
+- (IBAction)savePressed:(id)sender
 {
-	[super saveWish:sender];
+	[super savePressed:sender];
+}
+
+- (void)prepareWishForSave
+{
+	[super prepareWishForSave];
 	
 	self.wish.artist = self.artistField.text;
 	self.wish.album = self.albumField.text;
 	self.wish.title = self.trackField.text;
-	
-	
-	[WishesHandler saveWish:self.wish andDismissViewController:self];
-}
-
-- (IBAction)cancel:(id)sender
-{
-	[super cancel:sender];
 }
 
 

@@ -57,17 +57,25 @@
 
 # pragma mark - Helper functions
 
-+ (void)saveWish:(Wish *)wish andDismissViewController:(id)sender
++ (void)saveWish:(Wish *)wish edited:(BOOL)edited sender:(id)sender
 {
-	
-	NSError *error = nil;
-	if ( ![wish.managedObjectContext save:&error] ) {
-		NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);
-		abort();
+	if (edited)
+	{
+		[wish.managedObjectContext refreshObject:wish mergeChanges:YES];
+		[appDelegate saveContext];
 	}
-	[appDelegate saveContext];
+	else
+	{
+		NSError *error = nil;
+		if ( ![wish.managedObjectContext save:&error] ) {
+			NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);
+			abort();
+		}
+		[appDelegate saveContext];
+		
+		[[sender presentingViewController] dismissViewControllerAnimated:YES completion:nil];
+	}
 	
-	[[sender presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 	
 }
 

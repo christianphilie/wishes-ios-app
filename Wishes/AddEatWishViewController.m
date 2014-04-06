@@ -29,6 +29,25 @@
 }
 
 
+#pragma mark - Editing of already stored with
+
+- (void)loadWishToEdit
+{
+	[super loadWishToEdit];
+	
+	self.wish = (EatWish *)self.wishToEdit;
+	
+	self.cuisineField.text = self.wish.genre;
+	if (![self.wish.ingredients isEqualToString:@""])
+		self.ingredientsLabel.text = self.wish.ingredients;
+	if (![self.wish.recipe isEqualToString:@""])
+		self.recipeLabel.text = self.wish.recipe;
+	if (![self.wish.desc isEqualToString:@""])
+		self.notesLabel.text = self.wish.desc;
+}
+
+
+
 #pragma mark - Editing
 
 - (IBAction)starPressed:(id)sender
@@ -54,21 +73,19 @@
 
 #pragma mark - Saving Wish
 
-- (IBAction)saveWish:(id)sender
+- (IBAction)savePressed:(id)sender
 {
-	[super saveWish:sender];
-		
+	[super savePressed:sender];
+}
+
+- (void)prepareWishForSave
+{
+	[super prepareWishForSave];
+	
 	self.wish.label = self.mainField.text;
 	self.wish.ingredients = self.ingredientsLabel.text;
 	self.wish.recipe = self.recipeLabel.text;
 	self.wish.desc = self.notesLabel.text;
-	
-	[WishesHandler saveWish:self.wish andDismissViewController:self];
-}
-
-- (IBAction)cancel:(id)sender
-{
-	[super cancel:sender];
 }
 
 

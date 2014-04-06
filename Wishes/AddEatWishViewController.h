@@ -31,8 +31,7 @@
 
 - (IBAction)starPressed:(id)sender;
 
-- (IBAction)saveWish:(id)sender;
-- (IBAction)cancel:(id)sender;
+- (IBAction)savePressed:(id)sender;
 
 - (IBAction)requestImagePicker:(id)sender;
 - (IBAction)pastePasteboardContent:(id)sender;

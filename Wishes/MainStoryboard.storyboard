@@ -667,7 +667,7 @@
                         <barButtonItem key="backBarButtonItem" title="Back" id="Wf1-80-pAu"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="fJd-4q-OHU">
                             <connections>
-                                <action selector="saveWish:" destination="N66-E5-fdf" id="t9W-1h-58t"/>
+                                <action selector="savePressed:" destination="N66-E5-fdf" id="545-Xd-83A"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -1046,7 +1046,7 @@
                         <barButtonItem key="backBarButtonItem" title="Back" id="iL9-Ud-CT1"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="X13-vQ-Rtj">
                             <connections>
-                                <action selector="saveWish:" destination="qBw-31-ear" id="WUX-hD-UxV"/>
+                                <action selector="savePressed:" destination="qBw-31-ear" id="dfN-Ux-WNf"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -1357,7 +1357,7 @@
                         <barButtonItem key="backBarButtonItem" title="Back" id="pYm-Tk-kGL"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="636-RH-Iln">
                             <connections>
-                                <action selector="saveWish:" destination="KXb-iP-EEu" id="CWK-te-iJU"/>
+                                <action selector="savePressed:" destination="KXb-iP-EEu" id="hKU-E3-z0U"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -2259,7 +2259,7 @@
                         <barButtonItem key="backBarButtonItem" title="Back" id="bHp-Fo-Djh"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="dhb-vk-mE0">
                             <connections>
-                                <action selector="saveWish:" destination="RxW-EB-8Mw" id="hRg-Qd-YoP"/>
+                                <action selector="savePressed:" destination="RxW-EB-8Mw" id="WZQ-CF-t18"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -2669,7 +2669,7 @@
                         <barButtonItem key="backBarButtonItem" title="Back" id="W4a-OD-t2k"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="4IN-mg-MQM">
                             <connections>
-                                <action selector="saveWish:" destination="3ze-6U-2IS" id="cib-ff-HaT"/>
+                                <action selector="savePressed:" destination="3ze-6U-2IS" id="m57-ws-3Zl"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -3078,7 +3078,7 @@
                         <barButtonItem key="backBarButtonItem" title="Back" id="ivF-f4-XKF"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="save" id="ISQ-U5-bTr">
                             <connections>
-                                <action selector="saveWish:" destination="Ht0-8T-dwV" id="uHK-WY-fLq"/>
+                                <action selector="savePressed:" destination="Ht0-8T-dwV" id="i2O-Tr-cmv"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>

@@ -29,6 +29,21 @@
 }
 
 
+#pragma mark - Editing of already stored with
+
+- (void)loadWishToEdit
+{
+	[super loadWishToEdit];
+	
+	self.wish = (PurchaseWish *)self.wishToEdit;
+	
+	self.manufacturerField.text = self.wish.manufacturer;
+	self.retailerField.text = self.wish.retailer;
+	if (![self.wish.desc isEqualToString:@""])
+		self.descriptionLabel.text = self.wish.desc;
+}
+
+
 #pragma mark - Editing
 
 - (IBAction)starPressed:(id)sender
@@ -54,21 +69,19 @@
 
 #pragma mark - Saving Wish
 
-- (IBAction)saveWish:(id)sender
+- (IBAction)savePressed:(id)sender
 {
-	[super saveWish:sender];
+	[super savePressed:sender];
+}
+
+- (void)prepareWishForSave
+{
+	[super prepareWishForSave];
 	
 	self.wish.label = self.mainField.text;
 	self.wish.retailer = self.retailerField.text;
 	self.wish.manufacturer = self.manufacturerField.text;
 	self.wish.desc = self.descriptionLabel.text;
-	
-	[WishesHandler saveWish:self.wish andDismissViewController:self];
-}
-
-- (IBAction)cancel:(id)sender
-{
-	[super cancel:sender];
 }
 
 

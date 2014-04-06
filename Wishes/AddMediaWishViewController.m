@@ -68,16 +68,21 @@
 
 #pragma mark - Saving Wish
 
-- (void)saveWish:(id)sender
+- (void)savePressed:(id)sender
 {
-	[super saveWish:sender];
+	[super savePressed:sender];
+}
+
+- (void)prepareWishForSave
+{
+	[super prepareWishForSave];
 	
-	self.wish.genre = self.genreField.text;
 	self.wish.iTunesResult = self.iTunesResult;
-	self.wish.label = self.label;
 	self.wish.link = self.iTunesResult[@"collectionViewUrl"]; //TODO: use affiliate link
-	self.wish.quote = [self.quoteLabel.text isEqualToString:@"Quote"] ? @"" : self.quoteLabel.text;
+	
 	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
+	self.wish.genre = self.genreField.text;
+	self.wish.quote = [self.quoteLabel.text isEqualToString:@"Quote"] ? @"" : self.quoteLabel.text;
 }
 
 

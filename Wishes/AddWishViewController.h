@@ -15,7 +15,7 @@
 	#pragma mark - Helper variables
 	
 	float imgWidth, imageRepresentationQuality, thumbnailRepresentationQuality;
-	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing, editMode;
+	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing, editing, imageChanged;
 }
 
 #pragma mark - Options
@@ -61,9 +61,9 @@
 
 #pragma mark - Saving Wish
 
-- (IBAction)saveWish:(id)sender;
+- (IBAction)savePressed:(id)sender;
+- (void)prepareWishForSave;
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex;
-- (IBAction)cancel:(id)sender;
 
 
 #pragma mark - Image Picker

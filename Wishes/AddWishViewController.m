@@ -28,7 +28,7 @@
 	// Helper variables
 	imgWidth = 320.0;
 	imageRepresentationQuality = thumbnailRepresentationQuality =0.5; //TODO: find perfect value
-	editMode = imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = NO;
+	imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = editing = imageChanged = NO;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -46,7 +46,7 @@
 		[self loadWishToEdit];
 		[self showDetails];
 		
-		editMode = YES;
+		editing = YES;
 		self.wishToEdit = nil;
 	}
 	
@@ -64,10 +64,9 @@
 {
 	[super viewWillDisappear:animated];
 	
-	if (editMode)
+	if (editing)
 	{
-		self.wish.rating = self.rating;
-		[self.wish.managedObjectContext refreshObject:self.wish mergeChanges:YES];
+		[self prepareWishForSave];
 	}
 }
 
@@ -103,6 +102,7 @@
 	self.recommendedField.text = self.wish.recommendedBy;
 	
 	[self insertImage:[UIImage imageWithData:self.wish.image] animated:NO];
+	imageChanged = NO;
 	[self setRating:self.wish.rating];
 }
 
@@ -192,6 +192,7 @@
 - (void)insertImage:(UIImage *)pickedImage animated:(BOOL)animated
 {
 	self.image = [WishesHandler resizeImage:pickedImage toWidth:imgWidth];
+	imageChanged = YES;
 	
 	// Create ImageView in mediaContentView
 	UIImageView *imgView = [[UIImageView alloc] initWithFrame:self.mediaContentView.frame];
@@ -276,21 +277,36 @@
 
 #pragma mark - Saving Wish
 
-- (IBAction)saveWish:(id)sender
+- (IBAction)savePressed:(id)sender
 {
+	//TODO:
+	
 //	if ([self.label isEqualToString:@""] && !saveWithoutLabel) {
 //		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
 //		[alert show];
 //	}
-// TODO: use another method that the IBAction calls to solve this!
 	
-	// Create a new managed object
-	NSManagedObjectContext *context = [appDelegate managedObjectContext];
-	self.wish = [NSEntityDescription insertNewObjectForEntityForName:wishesHandler.categories[self.category][@"entity"] inManagedObjectContext:context];
+	[self prepareWishForSave];
+	[WishesHandler saveWish:self.wish edited:editing sender:self];
+}
+
+- (void)prepareWishForSave
+{
+	if (!editing)
+	{
+		// Create a new managed object
+		NSManagedObjectContext *context = [appDelegate managedObjectContext];
+		self.wish = [NSEntityDescription insertNewObjectForEntityForName:wishesHandler.categories[self.category][@"entity"] inManagedObjectContext:context];
+	}
 	
+	self.wish.label = self.mainField.text;
 	self.wish.rating = self.rating;
-	self.wish.image = UIImageJPEGRepresentation(self.image, imageRepresentationQuality);
-	self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:92], thumbnailRepresentationQuality);
+	
+	if (imageChanged) {
+		NSLog(@"imageChanged!");
+		self.wish.image = UIImageJPEGRepresentation(self.image, imageRepresentationQuality);
+		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:92], thumbnailRepresentationQuality);
+	}
 	
 	self.wish.recommendedBy = self.recommendedField.text;
 }
@@ -299,13 +315,8 @@
 {
 	if (buttonIndex == 1) { // If the user wants to create the wish although it has no label
 		saveWithoutLabel = true;
-		[self saveWish:self];
+		[self savePressed:self];
 	}
-}
-
-- (IBAction)cancel:(id)sender
-{
-	[self dismissViewControllerAnimated:YES completion:nil];
 }
 
 
@@ -372,7 +383,7 @@
     }
 	
 	/*
-	 // Handle a movie capture
+	 //TODO: Handle a movie capture
 	 if (mediaType isEqualToString:(NSString *)kUTTypeMovie) {
 	 
 	 NSString *moviePath = [[info objectForKey:

@@ -31,6 +31,22 @@
     // Dispose of any resources that can be recreated.
 }
 
+
+#pragma mark - Editing of already stored with
+
+- (void)loadWishToEdit
+{
+	[super loadWishToEdit];
+	
+	self.wish = (WatchWish *)self.wishToEdit;
+	
+	self.titleField.text = self.wish.title;
+	self.directorField.text = self.wish.director;
+	self.producerField.text = self.wish.producer;
+	self.actorField.text = self.wish.actors;
+}
+
+
 #pragma mark - Editing
 
 - (IBAction)labelEditChanged:(id)sender
@@ -77,21 +93,19 @@
 
 #pragma mark - Saving Wish
 
-- (IBAction)saveWish:(id)sender
+- (IBAction)savePressed:(id)sender
 {
-	[super saveWish:sender];
-		
+	[super savePressed:sender];
+}
+
+- (void)prepareWishForSave
+{
+	[super prepareWishForSave];
+	
 	self.wish.title = self.titleField.text;
 	self.wish.director = self.directorField.text;
 	self.wish.producer = self.producerField.text;
 	self.wish.actors = self.actorField.text;
-	
-	[WishesHandler saveWish:self.wish andDismissViewController:self];	
-}
-
-- (IBAction)cancel:(id)sender
-{
-	[super cancel:sender];
 }
 
 
