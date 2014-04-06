@@ -203,6 +203,8 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		cell.altLabel.textColor = wishesHandler.categories[wish.category][@"color"];
 	}
 	
+	cell.deleteButton.alpha = 0.0;
+	
 	[view.layer setShadowOffset:CGSizeMake(0, 0)];
 	[view.layer setShadowRadius:1.0];
 	[view.layer setShadowOpacity:0.25];
@@ -215,12 +217,28 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 - (void)displayDeleteButton:(UILongPressGestureRecognizer *)gestureRecognizer
 {
-	//TODO: just display delete button at first
-	
-	if (gestureRecognizer.state == UIGestureRecognizerStateBegan) {
+	if (gestureRecognizer.state == UIGestureRecognizerStateBegan)
+	{
 		NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:[gestureRecognizer locationInView:self.collectionView]];
-		[self.managedObjectContext deleteObject:[self.fetchedResultsController objectAtIndexPath:indexPath]];
+		
+		WishCollectionViewCell *cell = ((WishCollectionViewCell *)[self.collectionView cellForItemAtIndexPath:indexPath]);
+		[UIView animateWithDuration:0.2 animations:^{
+			self.currentDeleteButton.alpha = 0.0;
+			cell.deleteButton.alpha = 1.0;
+		}];
+		
+		self.currentDeleteButton = cell.deleteButton;
+		self.indexPathToDelete = indexPath;
+		
+		[cell.deleteButton addTarget:self action:@selector(deleteCell) forControlEvents:UIControlEventTouchUpInside];
 	}
+	
+	
+}
+
+- (void)deleteCell
+{
+	[self.managedObjectContext deleteObject:[self.fetchedResultsController objectAtIndexPath:self.indexPathToDelete]];
 }
 
 

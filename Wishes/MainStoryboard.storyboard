@@ -16,21 +16,21 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" showsSelectionImmediatelyOnTouchBegin="NO" rowHeight="44" sectionHeaderHeight="22" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="Zvh-89-Gxs">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" showsSelectionImmediatelyOnTouchBegin="NO" rowHeight="44" sectionHeaderHeight="1" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="Zvh-89-Gxs">
                                 <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" white="1" alpha="0.0" colorSpace="calibratedWhite"/>
                                 <color key="separatorColor" cocoaTouchSystemColor="groupTableViewBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" shouldIndentWhileEditing="NO" reuseIdentifier="WishImageCell" rowHeight="288" id="oI1-Ba-3co" customClass="WishImageCell">
-                                        <rect key="frame" x="0.0" y="86" width="320" height="288"/>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" shouldIndentWhileEditing="NO" reuseIdentifier="WishImageCell" rowHeight="370" id="oI1-Ba-3co" customClass="WishImageCell">
+                                        <rect key="frame" x="0.0" y="65" width="320" height="370"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="oI1-Ba-3co" id="dZr-bm-sEz">
-                                            <rect key="frame" x="0.0" y="0.0" width="320" height="288"/>
+                                            <rect key="frame" x="0.0" y="0.0" width="320" height="370"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ql7-6X-IlC">
-                                                    <rect key="frame" x="36" y="20" width="248" height="248"/>
+                                                    <rect key="frame" x="36" y="20" width="248" height="330"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 </imageView>
                                             </subviews>
@@ -40,7 +40,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" shouldIndentWhileEditing="NO" reuseIdentifier="WishRatingCell" rowHeight="64" id="yHR-5v-YBR" customClass="WishRatingCell">
-                                        <rect key="frame" x="0.0" y="374" width="320" height="64"/>
+                                        <rect key="frame" x="0.0" y="435" width="320" height="64"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="yHR-5v-YBR" id="a8j-r0-JXr">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="64"/>
@@ -118,7 +118,7 @@
                                         </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" shouldIndentWhileEditing="NO" reuseIdentifier="WishDetailCell" textLabel="fxN-Kl-tva" detailTextLabel="CTF-V2-EEd" style="IBUITableViewCellStyleValue2" id="qkb-vv-Bw7" customClass="WishDetailCell">
-                                        <rect key="frame" x="0.0" y="438" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="499" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="qkb-vv-Bw7" id="QRu-N6-g8R">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -131,7 +131,7 @@
                                                     <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Detail" lineBreakMode="wordWrap" numberOfLines="10" baselineAdjustment="alignBaselines" adjustsLetterSpacingToFitWidth="YES" adjustsFontSizeToFit="NO" preferredMaxLayoutWidth="43" id="CTF-V2-EEd">
+                                                <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Detail" lineBreakMode="wordWrap" numberOfLines="100" baselineAdjustment="alignBaselines" adjustsLetterSpacingToFitWidth="YES" adjustsFontSizeToFit="NO" preferredMaxLayoutWidth="43" id="CTF-V2-EEd">
                                                     <rect key="frame" x="112" y="12" width="43" height="20"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
@@ -1526,6 +1526,13 @@
                                             </subviews>
                                             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                                         </view>
+                                        <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EEf-AU-Ydz">
+                                            <rect key="frame" x="84" y="0.0" width="22" height="22"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <state key="normal" image="ButtonDelete">
+                                                <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                            </state>
+                                        </button>
                                     </subviews>
                                     <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="calibratedWhite"/>
                                 </view>
@@ -1533,6 +1540,7 @@
                                     <outlet property="altImageView" destination="aij-c9-8MM" id="Atb-bW-jm2"/>
                                     <outlet property="altLabel" destination="aUC-iF-Dkv" id="ci3-S1-tMJ"/>
                                     <outlet property="altView" destination="jRs-aW-pOB" id="sT1-P8-PhQ"/>
+                                    <outlet property="deleteButton" destination="EEf-AU-Ydz" id="09G-hp-1fP"/>
                                     <outlet property="imageView" destination="HQx-wR-sm5" id="fC8-XT-IGr"/>
                                     <segue destination="a89-FY-OFG" kind="push" id="Xjo-FR-AQR"/>
                                 </connections>
@@ -4058,6 +4066,7 @@
         <image name="ButtonAchieveH" width="93" height="93"/>
         <image name="ButtonCamera" width="61" height="61"/>
         <image name="ButtonClipboard" width="61" height="61"/>
+        <image name="ButtonDelete" width="23" height="23"/>
         <image name="ButtonDo" width="93" height="93"/>
         <image name="ButtonDoH" width="93" height="93"/>
         <image name="ButtonEat" width="93" height="93"/>
@@ -4111,6 +4120,6 @@
     <inferredMetricsTieBreakers>
         <segue reference="dIX-yO-6Nq"/>
         <segue reference="cyk-uj-ZOG"/>
-        <segue reference="l4P-1G-c4D"/>
+        <segue reference="Xjo-FR-AQR"/>
     </inferredMetricsTieBreakers>
 </document>

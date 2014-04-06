@@ -30,6 +30,7 @@
 
 @property (strong, nonatomic) NSString *label;
 @property (strong, nonatomic) NSNumber *rating;
+@property (strong, nonatomic) UIImageView *imageView;
 @property (strong, nonatomic) UIImage *image;
 
 @property (strong, nonatomic) NSMutableDictionary *selectedResult;

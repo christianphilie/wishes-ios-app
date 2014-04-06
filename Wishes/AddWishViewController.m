@@ -200,18 +200,23 @@
 
 - (void)insertImage:(UIImage *)pickedImage animated:(BOOL)animated
 {
+	if (imageInserted) // remove former image
+	{
+		[self.imageView removeFromSuperview];
+	}
+	
 	self.image = [WishesHandler resizeImage:pickedImage toWidth:imgWidth];
 	imageChanged = YES;
 	
 	// Create ImageView in mediaContentView
-	UIImageView *imgView = [[UIImageView alloc] initWithFrame:self.mediaContentView.frame];
-	imgView.image = self.image;
+	self.imageView = [[UIImageView alloc] initWithFrame:self.mediaContentView.frame];
+	self.imageView.image = self.image;
 	
 	// Set TapGestureRecognizer to display buttons above image
 	UITapGestureRecognizer *imgTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleButtonsView)];
     imgTapRecognizer.numberOfTapsRequired = 1;
-    imgView.userInteractionEnabled = YES;
-    [imgView addGestureRecognizer:imgTapRecognizer];
+    self.imageView.userInteractionEnabled = YES;
+    [self.imageView addGestureRecognizer:imgTapRecognizer];
 	buttonsViewShown = NO;
 	
 	// Insert image
@@ -220,25 +225,22 @@
 	[self.tableView endUpdates];
 	if (animated)
 	{
-		imgView.alpha = 0.0;
-		CGRect newFrame = imgView.frame;
+		self.imageView.alpha = 0.0;
+		CGRect newFrame = self.imageView.frame;
 		newFrame.size.height = self.image.size.height / 2.0;
-		imgView.frame = newFrame;
-		[self.mediaContentView addSubview:imgView];
+		self.imageView.frame = newFrame;
+		[self.mediaContentView addSubview:self.imageView];
 		[UIView animateWithDuration:0.5 animations:^{
-			imgView.alpha = 1.0;
+			self.imageView.alpha = 1.0;
 		}];
 	}
 	else
 	{
-		CGRect newFrame = imgView.frame;
+		CGRect newFrame = self.imageView.frame;
 		newFrame.size.height = self.image.size.height / 2.0;
-		imgView.frame = newFrame;
-		[self.mediaContentView addSubview:imgView];
+		self.imageView.frame = newFrame;
+		[self.mediaContentView addSubview:self.imageView];
 	}
-	
-	
-	
 }
 
 - (void)toggleButtonsView

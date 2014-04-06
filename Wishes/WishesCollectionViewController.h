@@ -16,4 +16,7 @@
 - (IBAction)showSearch:(id)sender;
 @property (strong, nonatomic) UISearchBar *searchBar;
 
+@property (strong, nonatomic) UIButton *currentDeleteButton;
+@property (strong, nonatomic) NSIndexPath *indexPathToDelete;
+
 @end

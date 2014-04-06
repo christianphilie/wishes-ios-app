@@ -99,10 +99,12 @@
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Artist", wish.artist] ,
 														   @[@"Album", wish.album] ,
 														   @[@"Track", wish.title] ,
+														   @[@""] ,
 														   @[@"Genre", wish.genre] ,
 														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
 														   @[@"Quote", wish.quote] ,
-														   @[@"Recommended By", wish.recommendedBy] //TODO: move redundant fields out of if-blocks
+														   @[@""] ,
+														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
 	else if ([self.wish.category isEqualToString:@"Watch"])
@@ -111,11 +113,13 @@
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.title] ,
 														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
+														   @[@""] ,
 														   @[@"Director", wish.director] ,
 														   @[@"Producer", wish.producer] ,
 														   @[@"Actors", wish.actors] ,
 														   @[@"Genre", wish.genre] ,
 														   @[@"Quote", wish.quote] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -125,9 +129,11 @@
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Author", wish.author] ,
 														   @[@"Title", wish.title] ,
+														   @[@""] ,
 														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
 														   @[@"Genre", wish.genre] ,
 														   @[@"Quote", wish.quote] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -136,8 +142,10 @@
 		AchieveWish *wish = (AchieveWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@""] ,
 														   @[@"Category", wish.genre] ,
 														   @[@"Notes", wish.notes] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -146,9 +154,11 @@
 		DoWish *wish = (DoWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@""] ,
 														   @[@"Category", wish.genre] ,
 														   @[@"Description", wish.desc] ,
 														   @[@"Notes", wish.notes] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -157,8 +167,10 @@
 		LearnWish *wish = (LearnWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@""] ,
 														   @[@"Category", wish.genre] ,
 														   @[@"Notes", wish.notes] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -167,10 +179,12 @@
 		EatWish *wish = (EatWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@""] ,
 														   @[@"Cuisine", wish.genre] ,
 														   @[@"Ingredients", wish.ingredients] ,
 														   @[@"Recipe", wish.recipe] ,
 														   @[@"Notes", wish.desc] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -179,9 +193,11 @@
 		PurchaseWish *wish = (PurchaseWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+														   @[@""] ,
 														   @[@"Manufacturer", wish.manufacturer] ,
 														   @[@"Retailer", wish.retailer] ,
 														   @[@"Description", wish.desc] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -193,11 +209,14 @@
 														   @[@"Place", wish.place] ,
 														   @[@"Point of Interest", wish.poi] ,
 														   @[@"City", wish.city] ,
+														   @[@""] ,
 														   @[@"Region", wish.region] ,
 														   @[@"State / Country", wish.stateOrCountry] ,
 														   @[@"Continent", wish.continent] ,
+														   @[@""] ,
 														   @[@"Address", wish.address] ,
 														   @[@"Description", wish.desc] ,
+														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
 														   ]];
 	}
@@ -205,7 +224,7 @@
 	// remove empty parameters
 	NSMutableArray *discardedParameters = [[NSMutableArray alloc] init];
 	for (NSArray *parameter in self.parameters) {
-		if ([parameter[1] isEqualToString:@""])
+		if ([parameter count] > 1 && [parameter[1] isEqualToString:@""])
 			[discardedParameters addObject:parameter];
 	}
 	[self.parameters removeObjectsInArray:discardedParameters];
@@ -227,10 +246,12 @@
 	{
 		WishImageCell *cell = (WishImageCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishImageCell" forIndexPath:indexPath];
 		
-		cell.image.image = [self imageWithWhiteBorderFromImage:self.image];
-		[cell.image.layer setShadowOffset:CGSizeMake(0, 0)];
-		[cell.image.layer setShadowRadius:1.0];
-		[cell.image.layer setShadowOpacity:0.25];
+		if (self.image) {
+			cell.image.image = [self imageWithWhiteBorderFromImage:self.image];
+			[cell.image.layer setShadowOffset:CGSizeMake(0, 0)];
+			[cell.image.layer setShadowRadius:1.0];
+			[cell.image.layer setShadowOpacity:0.25];
+		}
 		
 		cell.backgroundColor = [UIColor clearColor];
 		return cell;
@@ -263,8 +284,13 @@
 		
 		NSArray *parameter = self.parameters[indexPath.row - 2];
 		
-		cell.title.text = parameter[0];
-		cell.label.text = parameter[1];
+		if ([parameter count] > 1) {
+			cell.title.text = parameter[0];
+			cell.label.text = parameter[1];
+		} else {
+			cell.title.text = @"";
+			cell.label.text = @"";
+		}
 		
 		cell.backgroundColor = [UIColor clearColor];
 		return cell;
@@ -273,10 +299,12 @@
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	if (indexPath.row == 0)
-		return 288.0;
+	if (indexPath.row == 0 && self.image)
+			return 370.0;
 	else if (indexPath.row == 1)
 		return 64.0;
+	else if ([self.parameters[indexPath.row-2] count] == 1)
+		return self.tableView.rowHeight / 2.0;
 	
 	return self.tableView.rowHeight;
 }
