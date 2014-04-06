@@ -82,6 +82,8 @@
 	[super viewWillAppear:animated];
 	[self.tableView reloadData];
 	
+	[self performFetchForCurrentState];
+	
 	[self.navigationController setToolbarHidden:YES animated:NO];
 	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
@@ -130,17 +132,20 @@
 
 - (void)switchList:(NSString *) category
 {
+	wishesHandler.currentPredicate = nil;
 	wishesHandler.currentCategory = category;
 	
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[category][@"title"]] forState:UIControlStateNormal];
-	[[UINavigationBar appearance] setTintColor:wishesHandler.categories[category][@"color"]];
-	
-	if (! ([category isEqualToString:@"All"] || [category isEqualToString:@"Biggest"]) )
-		[self.floatingAddButton setImage:[UIImage imageNamed:[NSString stringWithFormat:@"AddButton%@", category]] forState:UIControlStateNormal];
-	else
-		[self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
-	
-	[self performFetchForEntity:wishesHandler.categories[category][@"entity"]];
+	if ([category isEqualToString:@"Biggest"])
+	{
+		NSEntityDescription *entity = [NSEntityDescription entityForName:wishesHandler.categories[@"All"][@"entity"] inManagedObjectContext:self.managedObjectContext];
+		[self.fetchedResultsController.fetchRequest setEntity:entity];
+		
+		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(rating == %d)", 6];
+		[self.fetchedResultsController.fetchRequest setPredicate:predicate];
+		wishesHandler.currentPredicate = predicate;
+	}
+		
+	[self performFetchForCurrentState];
 }
 
 
@@ -327,11 +332,26 @@
 	[self.tableView reloadData];
 }
 
-- (void)performFetchForEntity:(NSString *)entityName
+- (void)performFetchForCurrentState
 {
+	NSString *category = wishesHandler.currentCategory;
+	
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[category][@"title"]] forState:UIControlStateNormal];
+	[[UINavigationBar appearance] setTintColor:wishesHandler.categories[category][@"color"]];
+	
+	if (! ([category isEqualToString:@"All"] || [category isEqualToString:@"Biggest"]) )
+		[self.floatingAddButton setImage:[UIImage imageNamed:[NSString stringWithFormat:@"AddButton%@", category]] forState:UIControlStateNormal];
+	else
+		[self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
+	
+	NSString *entityName = wishesHandler.categories[category][@"entity"];
+	
 	// Set entity for Wish category
     NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
     [self.fetchedResultsController.fetchRequest setEntity:entity];
+	
+	// Set predicate for current state
+	[self.fetchedResultsController.fetchRequest setPredicate:wishesHandler.currentPredicate];
 	
     [self performFetch];
 }
@@ -340,15 +360,18 @@
 {
 	if (![searchString isEqualToString:@""]) {
 		// Set filter for search string
-		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@ OR sublabel CONTAINS[c] %@ OR title CONTAINS[c] %@ OR desc CONTAINS[c] %@)", searchString, searchString, searchString, searchString]; //TODO: does this already work?
+		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@ OR sublabel CONTAINS[c] %@ OR title CONTAINS[c] %@ OR desc CONTAINS[c] %@)", searchString, searchString, searchString, searchString];
 		[self.fetchedResultsController.fetchRequest setPredicate:predicate];
+		wishesHandler.currentPredicate = predicate;
 	} else {
 		[self.fetchedResultsController.fetchRequest setPredicate:nil];
+		wishesHandler.currentPredicate = nil;
 	}
     
     [self performFetch];
 }
 
+/*
 - (void)controllerWillChangeContent:(NSFetchedResultsController *)controller
 {
     [self.tableView beginUpdates];
@@ -397,17 +420,18 @@
 - (void)controllerDidChangeContent:(NSFetchedResultsController *)controller
 {
     [self.tableView endUpdates];
+	
+}
+*/
+
+// Implementing the above methods to update the table view in response to individual changes may have performance implications if a large number of changes are made simultaneously. If this proves to be an issue, you can instead just implement controllerDidChangeContent: which notifies the delegate that all section and object changes have been processed.
+ 
+- (void)controllerDidChangeContent:(NSFetchedResultsController *)controller
+{
+	// In the simplest, most efficient, case, reload the table view.
+	[self.tableView reloadData];
 }
 
-/*
- // Implementing the above methods to update the table view in response to individual changes may have performance implications if a large number of changes are made simultaneously. If this proves to be an issue, you can instead just implement controllerDidChangeContent: which notifies the delegate that all section and object changes have been processed.
- 
- - (void)controllerDidChangeContent:(NSFetchedResultsController *)controller
- {
- // In the simplest, most efficient, case, reload the table view.
- [self.tableView reloadData];
- }
- */
 
 #pragma mark - Search bar
 

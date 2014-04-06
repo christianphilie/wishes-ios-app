@@ -36,6 +36,8 @@ typedef NSUInteger Category;
 @property (readonly, strong, nonatomic) NSDictionary *categories;
 @property (strong, nonatomic) NSString *currentCategory;
 
+@property (strong, nonatomic) NSPredicate *currentPredicate;
+
 
 #pragma mark - Helper functions
 

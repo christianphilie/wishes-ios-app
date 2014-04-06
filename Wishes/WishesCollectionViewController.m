@@ -34,15 +34,6 @@
 
 NSMutableArray *_objectChanges, *_sectionChanges;
 
-- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
-{
-    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
-    if (self) {
-        // Custom initialization
-    }
-    return self;
-}
-
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -94,6 +85,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 {
 	[super viewWillAppear:animated];
 	
+	[self performFetchForCurrentState];
 	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
 	
@@ -137,17 +129,20 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 - (void)switchList:(NSString *) category
 {
+	wishesHandler.currentPredicate = nil;
 	wishesHandler.currentCategory = category;
 	
-	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[category][@"title"]] forState:UIControlStateNormal];
-	[[UINavigationBar appearance] setTintColor:wishesHandler.categories[category][@"color"]];
+	if ([category isEqualToString:@"Biggest"])
+	{
+		NSEntityDescription *entity = [NSEntityDescription entityForName:wishesHandler.categories[@"All"][@"entity"] inManagedObjectContext:self.managedObjectContext];
+		[self.fetchedResultsController.fetchRequest setEntity:entity];
+		
+		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(rating == %d)", 6];
+		[self.fetchedResultsController.fetchRequest setPredicate:predicate];
+		wishesHandler.currentPredicate = predicate;
+	}
 	
-	if (! ([category isEqualToString:@"All"] || [category isEqualToString:@"Biggest"]) )
-		[self.floatingAddButton setImage:[UIImage imageNamed:[NSString stringWithFormat:@"AddButton%@", category]] forState:UIControlStateNormal];
-	else
-		[self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
-	
-	[self performFetchForEntity:wishesHandler.categories[category][@"entity"]];
+	[self performFetchForCurrentState];
 }
 
 
@@ -180,6 +175,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
 	WishCollectionViewCell *cell = (WishCollectionViewCell *)[self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionViewCell" forIndexPath:indexPath];
+	
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	
 	UIView *view;
@@ -276,11 +272,27 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	[self.collectionView reloadData];
 }
 
-- (void)performFetchForEntity:(NSString *)entityName
+- (void)performFetchForCurrentState
 {
+	NSString *category = wishesHandler.currentCategory;
+	
+	[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[category][@"title"]] forState:UIControlStateNormal];
+	[[UINavigationBar appearance] setTintColor:wishesHandler.categories[category][@"color"]];
+	
+	if (! ([category isEqualToString:@"All"] || [category isEqualToString:@"Biggest"]) )
+		[self.floatingAddButton setImage:[UIImage imageNamed:[NSString stringWithFormat:@"AddButton%@", category]] forState:UIControlStateNormal];
+	else
+		[self.floatingAddButton setImage:[UIImage imageNamed:@"AddButton"] forState:UIControlStateNormal];
+	
+	NSString *entityName = wishesHandler.categories[category][@"entity"];
+	
+	// Set entity for Wish category
     NSEntityDescription *entity = [NSEntityDescription entityForName:entityName inManagedObjectContext:self.managedObjectContext];
     [self.fetchedResultsController.fetchRequest setEntity:entity];
-    
+	
+	// Set predicate for current state
+	[self.fetchedResultsController.fetchRequest setPredicate:wishesHandler.currentPredicate];
+	
     [self performFetch];
 }
 
@@ -288,15 +300,18 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 {
 	if (![searchString isEqualToString:@""]) {
 		// Set filter for search string
-		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@)", searchString];
+		NSPredicate *predicate = [NSPredicate predicateWithFormat:@"(label CONTAINS[c] %@ OR sublabel CONTAINS[c] %@ OR title CONTAINS[c] %@ OR desc CONTAINS[c] %@)", searchString, searchString, searchString, searchString];
 		[self.fetchedResultsController.fetchRequest setPredicate:predicate];
+		wishesHandler.currentPredicate = predicate;
 	} else {
 		[self.fetchedResultsController.fetchRequest setPredicate:nil];
+		wishesHandler.currentPredicate = nil;
 	}
     
     [self performFetch];
 }
 
+/*
 - (void)controller:(NSFetchedResultsController *)controller didChangeSection:(id <NSFetchedResultsSectionInfo>)sectionInfo atIndex:(NSUInteger)sectionIndex forChangeType:(NSFetchedResultsChangeType)type
 {
 	NSMutableDictionary *change = [NSMutableDictionary new];
@@ -394,6 +409,14 @@ NSMutableArray *_objectChanges, *_sectionChanges;
     [_sectionChanges removeAllObjects];
     [_objectChanges removeAllObjects];
 }
+*/
+
+- (void)controllerDidChangeContent:(NSFetchedResultsController *)controller
+{
+	// In the simplest, most efficient, case, reload the collection view.
+	[self.collectionView reloadData];
+}
+
 
 #pragma mark - Search bar
 

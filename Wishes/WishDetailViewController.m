@@ -9,8 +9,9 @@
 #import "WishDetailViewController.h"
 #import "AddWishViewController.h"
 
-#import "WishDetailCell.h"
 #import "WishImageCell.h"
+#import "WishRatingCell.h"
+#import "WishDetailCell.h"
 
 #import "UIImage+StackBlur.h"
 
@@ -53,7 +54,8 @@
 		item.tintColor = wishesHandler.categories[self.wish.category][@"color"]; //TODO: something overwrites this
 	}
 	
-	//TODO: make edited changes visible!
+	self.navigationItem.title = self.wish.label;
+	
 	self.image = [UIImage imageWithData:self.wish.image];
 	
 	// build blurred background
@@ -63,7 +65,7 @@
 	contentFrame.origin = CGPointMake(0.0, 0.0);
 	
 	UIView *whiteOverlay = [[UIView alloc] initWithFrame:contentFrame];
-	[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:1.0 alpha:0.5]];
+	[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
 	[blurredView addSubview:whiteOverlay];
 	
 	UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
@@ -74,8 +76,6 @@
 	self.tableView.backgroundView = blurredView;
 	
 	[self.tableView reloadData];
-//	[self.tableView beginUpdates];
-//	[self.tableView endUpdates];
 
 }
 
@@ -199,7 +199,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	return 1 + [self.parameters count];
+	return 2 + [self.parameters count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -216,16 +216,36 @@
 		cell.backgroundColor = [UIColor clearColor];
 		return cell;
 	}
+	else if (indexPath.row == 1)
+	{
+		WishRatingCell *cell = (WishRatingCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishRatingCell" forIndexPath:indexPath];
+		
+		for (int i = 1; i <= [self.wish.rating intValue]; i++) {
+			UIButton *button = (UIButton *)[cell.ratingView viewWithTag:i];
+			[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@", self.wish.category]] forState:UIControlStateNormal];
+			if (i == 6) {
+				[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@Big", self.wish.category]] forState:UIControlStateNormal];
+			}
+		}
+		for (int i = [self.wish.rating intValue] + 1; i <= 6; i++) {
+			UIButton *button = (UIButton *)[cell.ratingView viewWithTag:i];
+			[button setImage:[UIImage imageNamed:@"DotWhite"] forState:UIControlStateNormal];
+			if (i == 6) {
+				[button setImage:[UIImage imageNamed:@"DotWhiteBig"] forState:UIControlStateNormal];
+			}
+		}
+		
+		cell.backgroundColor = [UIColor clearColor];
+		return cell;
+	}
 	else
 	{
 		WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
 		
-		NSArray *parameter = self.parameters[indexPath.row - 1];
+		NSArray *parameter = self.parameters[indexPath.row - 2];
 		
 		cell.title.text = parameter[0];
 		cell.label.text = parameter[1];
-		
-		// cell.title.textColor = wishesHandler.categories[self.wish.category][@"color"];
 		
 		cell.backgroundColor = [UIColor clearColor];
 		return cell;
@@ -236,9 +256,12 @@
 {
 	if (indexPath.row == 0)
 		return 288.0;
+	else if (indexPath.row == 1)
+		return 64.0;
 	
 	return self.tableView.rowHeight;
 }
+
 
 #pragma mark - IBActions
 
@@ -262,5 +285,27 @@
 	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:location]];
 }
 
+
+#pragma mark - Helper functions
+
+-(UIImage *) getImageWithTintedColor:(UIImage *)image withTint:(UIColor *)color withIntensity:(float)alpha {
+    CGSize size = image.size;
+	
+    UIGraphicsBeginImageContextWithOptions(size, FALSE, 2);
+    CGContextRef context = UIGraphicsGetCurrentContext();
+	
+    [image drawAtPoint:CGPointZero blendMode:kCGBlendModeNormal alpha:1.0];
+	
+    CGContextSetFillColorWithColor(context, color.CGColor);
+    CGContextSetBlendMode(context, kCGBlendModeOverlay);
+    CGContextSetAlpha(context, alpha);
+	
+    CGContextFillRect(UIGraphicsGetCurrentContext(), CGRectMake(CGPointZero.x, CGPointZero.y, image.size.width, image.size.height));
+	
+    UIImage * tintedImage = UIGraphicsGetImageFromCurrentImageContext();
+    UIGraphicsEndImageContext();
+	
+    return tintedImage;
+}
 
 @end

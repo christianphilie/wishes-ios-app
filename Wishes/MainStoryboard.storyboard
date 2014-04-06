@@ -39,8 +39,86 @@
                                             <outlet property="image" destination="ql7-6X-IlC" id="uDP-Dc-QhV"/>
                                         </connections>
                                     </tableViewCell>
+                                    <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" shouldIndentWhileEditing="NO" reuseIdentifier="WishRatingCell" rowHeight="64" id="yHR-5v-YBR" customClass="WishRatingCell">
+                                        <rect key="frame" x="0.0" y="374" width="320" height="64"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="yHR-5v-YBR" id="a8j-r0-JXr">
+                                            <rect key="frame" x="0.0" y="0.0" width="320" height="64"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                            <subviews>
+                                                <button opaque="NO" tag="1" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="HGr-m4-mKd">
+                                                    <rect key="frame" x="20" y="17" width="30" height="30"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <state key="normal" image="DotWhite">
+                                                        <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="AKy-8A-OFR"/>
+                                                    </connections>
+                                                </button>
+                                                <button opaque="NO" tag="2" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nwO-H5-05A">
+                                                    <rect key="frame" x="64" y="17" width="30" height="30"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <state key="normal" image="DotWhite">
+                                                        <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="g1i-2n-b0d"/>
+                                                    </connections>
+                                                </button>
+                                                <button opaque="NO" tag="3" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fb8-KA-6ss">
+                                                    <rect key="frame" x="108" y="17" width="30" height="30"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <state key="normal" image="DotWhite">
+                                                        <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="mKa-j7-MuM"/>
+                                                    </connections>
+                                                </button>
+                                                <button opaque="NO" tag="4" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hCY-6t-HqQ">
+                                                    <rect key="frame" x="152" y="17" width="30" height="30"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <state key="normal" image="DotWhite">
+                                                        <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="qhk-Oe-S1U"/>
+                                                    </connections>
+                                                </button>
+                                                <button opaque="NO" tag="5" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="R2o-5U-jvD">
+                                                    <rect key="frame" x="196" y="17" width="30" height="30"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <state key="normal" image="DotWhite">
+                                                        <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="TMb-h6-LeS"/>
+                                                    </connections>
+                                                </button>
+                                                <button opaque="NO" tag="6" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jJY-7c-pPM">
+                                                    <rect key="frame" x="263" y="13" width="37" height="37"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <state key="normal" image="DotWhiteBig">
+                                                        <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                    </state>
+                                                    <connections>
+                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="N4L-Z1-OnX"/>
+                                                    </connections>
+                                                </button>
+                                                <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OdX-t4-sYq">
+                                                    <rect key="frame" x="248" y="15" width="1" height="32"/>
+                                                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                    <color key="backgroundColor" red="0.81176477670000002" green="0.81176477670000002" blue="0.83137261870000001" alpha="1" colorSpace="deviceRGB"/>
+                                                </view>
+                                            </subviews>
+                                        </tableViewCellContentView>
+                                        <connections>
+                                            <outlet property="ratingView" destination="a8j-r0-JXr" id="RE1-Pe-JYf"/>
+                                        </connections>
+                                    </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="none" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" shouldIndentWhileEditing="NO" reuseIdentifier="WishDetailCell" textLabel="fxN-Kl-tva" detailTextLabel="CTF-V2-EEd" style="IBUITableViewCellStyleValue2" id="qkb-vv-Bw7" customClass="WishDetailCell">
-                                        <rect key="frame" x="0.0" y="374" width="320" height="44"/>
+                                        <rect key="frame" x="0.0" y="438" width="320" height="44"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="qkb-vv-Bw7" id="QRu-N6-g8R">
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
@@ -50,12 +128,14 @@
                                                     <rect key="frame" x="15" y="17" width="91" height="14"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
+                                                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                                 <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Detail" lineBreakMode="wordWrap" numberOfLines="10" baselineAdjustment="alignBaselines" adjustsLetterSpacingToFitWidth="YES" adjustsFontSizeToFit="NO" preferredMaxLayoutWidth="43" id="CTF-V2-EEd">
                                                     <rect key="frame" x="112" y="12" width="43" height="20"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                                                    <color key="textColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
                                             </subviews>
@@ -1402,26 +1482,26 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="calibratedWhite"/>
-                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="2" minimumInteritemSpacing="2" id="1us-uz-Rlh">
-                            <size key="itemSize" width="104" height="104"/>
+                        <collectionViewFlowLayout key="collectionViewLayout" minimumLineSpacing="0.0" minimumInteritemSpacing="0.0" id="1us-uz-Rlh">
+                            <size key="itemSize" width="106" height="106"/>
                             <size key="headerReferenceSize" width="50" height="22"/>
                             <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                            <inset key="sectionInset" minX="2" minY="2" maxX="2" maxY="8"/>
+                            <inset key="sectionInset" minX="1" minY="2" maxX="1" maxY="8"/>
                         </collectionViewFlowLayout>
                         <cells>
                             <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="WishCollectionViewCell" id="Dpz-Gd-tyR" customClass="WishCollectionViewCell">
-                                <rect key="frame" x="2" y="88" width="104" height="104"/>
+                                <rect key="frame" x="1" y="88" width="106" height="106"/>
                                 <autoresizingMask key="autoresizingMask"/>
                                 <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
-                                    <rect key="frame" x="0.0" y="0.0" width="104" height="104"/>
+                                    <rect key="frame" x="0.0" y="0.0" width="106" height="106"/>
                                     <autoresizingMask key="autoresizingMask"/>
                                     <subviews>
                                         <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="HQx-wR-sm5">
-                                            <rect key="frame" x="6" y="6" width="92" height="92"/>
+                                            <rect key="frame" x="6" y="6" width="94" height="94"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         </imageView>
                                         <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Tdo-dV-52u">
-                                            <rect key="frame" x="6" y="6" width="92" height="92"/>
+                                            <rect key="frame" x="7" y="7" width="92" height="92"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <subviews>
                                                 <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="jRs-aW-pOB">
@@ -1480,6 +1560,7 @@
                         </connections>
                     </collectionView>
                     <navigationItem key="navigationItem" title="All Wishes" id="ujn-Uz-uJh">
+                        <barButtonItem key="backBarButtonItem" title="Wishes" id="Xwi-PM-bem"/>
                         <barButtonItem key="leftBarButtonItem" systemItem="search" id="jMQ-0O-nsG">
                             <connections>
                                 <action selector="showSearch:" destination="GeM-cw-V7h" id="MwO-7A-VoO"/>
@@ -1487,7 +1568,7 @@
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" image="BarButtonIconList" id="iHH-C0-VUa">
                             <connections>
-                                <segue destination="oaW-Ja-6EF" kind="modal" modalTransitionStyle="crossDissolve" id="k2v-b1-fTH"/>
+                                <segue destination="oaW-Ja-6EF" kind="modal" identifier="switchView" modalTransitionStyle="crossDissolve" id="k2v-b1-fTH"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -1567,6 +1648,7 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="All Wishes" id="GuN-QY-lHd">
+                        <barButtonItem key="backBarButtonItem" title="Wishes" id="Ooz-6W-bnU"/>
                         <barButtonItem key="leftBarButtonItem" systemItem="search" id="kVy-fx-q4a">
                             <connections>
                                 <action selector="showSearch:" destination="Iqp-fh-4oO" id="lfF-6h-9jG"/>
@@ -1574,7 +1656,7 @@
                         </barButtonItem>
                         <barButtonItem key="rightBarButtonItem" image="BarButtonIconGrid" id="46S-Fy-xnA">
                             <connections>
-                                <segue destination="rDb-tS-ScA" kind="modal" modalTransitionStyle="crossDissolve" id="xqZ-Pn-w78"/>
+                                <segue destination="rDb-tS-ScA" kind="modal" identifier="switchView" modalTransitionStyle="crossDissolve" id="xqZ-Pn-w78"/>
                             </connections>
                         </barButtonItem>
                     </navigationItem>
@@ -2630,7 +2712,7 @@
                                             </subviews>
                                         </tableViewCellContentView>
                                         <connections>
-                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Desc" id="Eh3-ML-9MG"/>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Notes" id="Eh3-ML-9MG"/>
                                         </connections>
                                     </tableViewCell>
                                 </cells>
@@ -3024,6 +3106,9 @@
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Address" id="4KV-iU-EGS"/>
+                                        </connections>
                                     </tableViewCell>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" indentationWidth="10" id="vP7-aN-HU8">
                                         <rect key="frame" x="0.0" y="747" width="320" height="44"/>
@@ -3041,6 +3126,9 @@
                                                 </label>
                                             </subviews>
                                         </tableViewCellContentView>
+                                        <connections>
+                                            <segue destination="dVY-Vz-qM0" kind="push" identifier="Description" id="3UE-oY-Qof"/>
+                                        </connections>
                                     </tableViewCell>
                                 </cells>
                             </tableViewSection>
@@ -3131,6 +3219,8 @@
         <image name="ButtonWatchH" width="93" height="93"/>
         <image name="Dot" width="6" height="6"/>
         <image name="DotBig" width="9" height="9"/>
+        <image name="DotWhite" width="6" height="6"/>
+        <image name="DotWhiteBig" width="9" height="9"/>
         <image name="MenuBarAtom" width="24" height="24"/>
         <image name="MenuBarCart" width="24" height="24"/>
         <image name="MenuBarCup" width="24" height="24"/>
@@ -3157,7 +3247,7 @@
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
         <segue reference="EXF-fG-lZ9"/>
-        <segue reference="WE4-Pi-Rw0"/>
-        <segue reference="l4P-1G-c4D"/>
+        <segue reference="ZjF-Yk-lvW"/>
+        <segue reference="Xjo-FR-AQR"/>
     </inferredMetricsTieBreakers>
 </document>

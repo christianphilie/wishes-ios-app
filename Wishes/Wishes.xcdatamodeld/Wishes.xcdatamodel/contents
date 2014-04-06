@@ -56,7 +56,6 @@
         <attribute name="thumbnail" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES" syncable="YES"/>
         <attribute name="title" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
     </entity>
-    <fetchRequest name="Biggest" entity="Wish" predicateString="rating == 6"/>
     <elements>
         <element name="AchieveWish" positionX="-63" positionY="72" width="128" height="45"/>
         <element name="DoWish" positionX="79" positionY="72" width="128" height="45"/>

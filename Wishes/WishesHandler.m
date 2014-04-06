@@ -32,7 +32,7 @@
     }
     
     _categories = @{@"All": @{@"title": @"Wishes", @"entity": @"Wish", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
-					@"Biggest": @{@"title": @"Biggest", @"entity": @"Biggest", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
+					@"Biggest": @{@"title": @"Biggest", @"entity": @"Wish", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
 					@"Achieve": @{@"title": @"Achieve", @"entity": @"AchieveWish", @"color": [UIColor colorWithRed:1 green:0.831 blue:0.153 alpha:1.0]},
 					@"Do": @{@"title": @"Do", @"entity": @"DoWish", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
 					@"Eat": @{@"title": @"Eat", @"entity": @"EatWish", @"color": [UIColor colorWithRed:0.557 green:0.302 blue:0.91 alpha:1.0]},
