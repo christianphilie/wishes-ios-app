@@ -147,7 +147,7 @@
 	{
 		EatWish *wish = (EatWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] , //TODO: why does this not work?
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
 														   @[@"Cuisine", wish.genre] ,
 														   @[@"Ingredients", wish.ingredients] ,
 														   @[@"Recipe", wish.recipe] ,
@@ -208,13 +208,10 @@
 	{
 		WishImageCell *cell = (WishImageCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishImageCell" forIndexPath:indexPath];
 		
-		cell.image.image = self.image;
+		cell.image.image = [self imageWithWhiteBorderFromImage:self.image];
 		[cell.image.layer setShadowOffset:CGSizeMake(0, 0)];
 		[cell.image.layer setShadowRadius:1.0];
 		[cell.image.layer setShadowOpacity:0.25];
-		
-		cell.image.layer.borderWidth = 0.5;
-		cell.image.layer.borderColor = [[UIColor whiteColor] CGColor];
 		
 		cell.backgroundColor = [UIColor clearColor];
 		return cell;
@@ -291,24 +288,21 @@
 
 #pragma mark - Helper functions
 
--(UIImage *) getImageWithTintedColor:(UIImage *)image withTint:(UIColor *)color withIntensity:(float)alpha {
-    CGSize size = image.size;
+- (UIImage*)imageWithWhiteBorderFromImage:(UIImage*)source
+{
+    CGSize size = [source size];
 	
-    UIGraphicsBeginImageContextWithOptions(size, FALSE, 2);
+    UIGraphicsBeginImageContext(size);
+    CGRect rect = CGRectMake(0, 0, size.width, size.height);
+    [source drawInRect:rect blendMode:kCGBlendModeNormal alpha:1.0];
+	
     CGContextRef context = UIGraphicsGetCurrentContext();
-	
-    [image drawAtPoint:CGPointZero blendMode:kCGBlendModeNormal alpha:1.0];
-	
-    CGContextSetFillColorWithColor(context, color.CGColor);
-    CGContextSetBlendMode(context, kCGBlendModeOverlay);
-    CGContextSetAlpha(context, alpha);
-	
-    CGContextFillRect(UIGraphicsGetCurrentContext(), CGRectMake(CGPointZero.x, CGPointZero.y, image.size.width, image.size.height));
-	
-    UIImage * tintedImage = UIGraphicsGetImageFromCurrentImageContext();
+    CGContextSetRGBStrokeColor(context,(255/255.f),(255/255.f),(255/255.f), 1.0);
+	CGContextSetLineWidth(context, 4.0);
+    CGContextStrokeRect(context, rect);
+    UIImage *img =  UIGraphicsGetImageFromCurrentImageContext();
     UIGraphicsEndImageContext();
-	
-    return tintedImage;
+    return img;
 }
 
 @end
