@@ -77,7 +77,7 @@ NSString *navigationTitle;
 	}
 	else if ([self.category isEqualToString:@"Read"])
 	{
-		searchTerm = [NSString stringWithFormat:@"%@ %@ %@", self.searchQuery];
+		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
 		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"ebook", @"ebook", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];

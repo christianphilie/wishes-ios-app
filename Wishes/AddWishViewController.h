@@ -15,7 +15,7 @@
 	#pragma mark - Helper variables
 	
 	float imgWidth, imageRepresentationQuality, thumbnailRepresentationQuality;
-	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing;
+	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing, editMode;
 }
 
 #pragma mark - Options

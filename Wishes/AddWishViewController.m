@@ -23,16 +23,12 @@
 {
     [super viewDidLoad];
 	
-	detailsShown = NO;
+	//TODO: create constants for settings!
 	
+	// Helper variables
 	imgWidth = 320.0;
-	imageRepresentationQuality = 0.5; //TODO: find perfect value
-	thumbnailRepresentationQuality = 0.5;
-	
-	imageInserted = NO;
-    buttonsViewShown = NO;
-	
-	saveWithoutLabel = NO;
+	imageRepresentationQuality = thumbnailRepresentationQuality =0.5; //TODO: find perfect value
+	editMode = imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = NO;
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -50,6 +46,7 @@
 		[self loadWishToEdit];
 		[self showDetails];
 		
+		editMode = YES;
 		self.wishToEdit = nil;
 	}
 	
@@ -67,10 +64,10 @@
 {
 	[super viewWillDisappear:animated];
 	
-	if (self.wishToEdit)
+	if (editMode)
 	{
-		NSManagedObjectContext *context = [appDelegate managedObjectContext];
-		[context refreshObject:self.wish mergeChanges:YES];
+		self.wish.rating = self.rating;
+		[self.wish.managedObjectContext refreshObject:self.wish mergeChanges:YES];
 	}
 }
 
