@@ -80,7 +80,8 @@
 	self.wish.iTunesResult = self.iTunesResult;
 	self.wish.link = self.iTunesResult[@"collectionViewUrl"]; //TODO: use affiliate link
 	
-	self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
+	if (![self.yearField.text isEqualToString:@""])
+		self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];
 	self.wish.genre = self.genreField.text;
 	self.wish.quote = [self.quoteLabel.text isEqualToString:@"Quote"] ? @"" : self.quoteLabel.text;
 }

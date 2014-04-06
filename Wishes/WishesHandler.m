@@ -62,20 +62,13 @@
 	if (edited)
 	{
 		[wish.managedObjectContext refreshObject:wish mergeChanges:YES];
-		[appDelegate saveContext];
 	}
 	else
 	{
-		NSError *error = nil;
-		if ( ![wish.managedObjectContext save:&error] ) {
-			NSLog(@"Could not save to data store %@, %@", [error localizedDescription], [error userInfo]);
-			abort();
-		}
-		[appDelegate saveContext];
-		
 		[[sender presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 	}
 	
+	[appDelegate saveContext];
 	
 }
 

@@ -37,9 +37,24 @@
     // Do any additional setup after loading the view.
 
 	self.navigationItem.title = self.wish.category;
-	self.image = [UIImage imageWithData:self.wish.image];
+		
+	// create margin at TableView's bottom
+	UIEdgeInsets tableInsets = self.tableView.contentInset;
+	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight + self.toolbar.frame.size.height, tableInsets.right);
+	self.tableView.contentInset = tableInsets;
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+	[super viewWillAppear:animated];
 	
-	// self.tableView.backgroundView = [[UIToolbar alloc] init];
+	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	for (UIBarButtonItem *item in self.toolbar.items) {
+		item.tintColor = wishesHandler.categories[self.wish.category][@"color"]; //TODO: something overwrites this
+	}
+	
+	//TODO: make edited changes visible!
+	self.image = [UIImage imageWithData:self.wish.image];
 	
 	// build blurred background
 	UIView *blurredView = [[UIView alloc] init];
@@ -58,22 +73,10 @@
 	
 	self.tableView.backgroundView = blurredView;
 	
-	// create margin at TableView's bottom
-	UIEdgeInsets tableInsets = self.tableView.contentInset;
-	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight + self.toolbar.frame.size.height, tableInsets.right);
-	self.tableView.contentInset = tableInsets;
-}
+	[self.tableView reloadData];
+//	[self.tableView beginUpdates];
+//	[self.tableView endUpdates];
 
-- (void)viewWillAppear:(BOOL)animated
-{
-	[super viewWillAppear:animated];
-	
-	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
-	for (UIBarButtonItem *item in self.toolbar.items) {
-		item.tintColor = wishesHandler.categories[self.wish.category][@"color"]; //TODO: something overwrites this
-	}
-	
-	//TODO: make edited changes visible!
 }
 
 - (void)didReceiveMemoryWarning

@@ -30,10 +30,7 @@
 	self.dateAdded = [NSDate date];
 	self.dateModified = [NSDate date];
 	
-	self.label = @"";
 	self.rating = @1;
-	
-	self.link = @""; //TODO: implement
 	
 	NSMutableString *categoryString = [NSMutableString stringWithString:NSStringFromClass([self class])];
 	[categoryString replaceOccurrencesOfString:@"Wish" withString:@"" options:NSLiteralSearch range:NSMakeRange(0, [categoryString length])];

@@ -66,7 +66,7 @@
 	
 	if (editing)
 	{
-		[self prepareWishForSave];
+		[self saveWish];
 	}
 }
 
@@ -101,8 +101,11 @@
 	self.mainField.text = self.wish.label;
 	self.recommendedField.text = self.wish.recommendedBy;
 	
-	[self insertImage:[UIImage imageWithData:self.wish.image] animated:NO];
-	imageChanged = NO;
+	if (self.wish.image) {
+		[self insertImage:[UIImage imageWithData:self.wish.image] animated:NO];
+		imageChanged = NO;
+	}
+		
 	[self setRating:self.wish.rating];
 }
 
@@ -279,13 +282,19 @@
 
 - (IBAction)savePressed:(id)sender
 {
-	//TODO:
-	
-//	if ([self.label isEqualToString:@""] && !saveWithoutLabel) {
-//		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
-//		[alert show];
-//	}
-	
+	if (![self.mainField.text isEqualToString:@""])
+	{
+		[self saveWish];	
+	}
+	else
+	{
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
+		[alert show];
+	}
+}
+
+- (void)saveWish
+{
 	[self prepareWishForSave];
 	[WishesHandler saveWish:self.wish edited:editing sender:self];
 }
@@ -300,10 +309,11 @@
 	}
 	
 	self.wish.label = self.mainField.text;
-	self.wish.rating = self.rating;
+	
+	if (self.rating)
+		self.wish.rating = self.rating;
 	
 	if (imageChanged) {
-		NSLog(@"imageChanged!");
 		self.wish.image = UIImageJPEGRepresentation(self.image, imageRepresentationQuality);
 		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:92], thumbnailRepresentationQuality);
 	}
@@ -313,9 +323,8 @@
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
-	if (buttonIndex == 1) { // If the user wants to create the wish although it has no label
-		saveWithoutLabel = true;
-		[self savePressed:self];
+	if (buttonIndex == 1) {
+		[self saveWish];
 	}
 }
 
