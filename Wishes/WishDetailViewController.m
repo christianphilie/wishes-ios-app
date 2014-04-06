@@ -304,7 +304,7 @@
 	else if (indexPath.row == 1)
 		return 64.0;
 	else if ([self.parameters[indexPath.row-2] count] == 1)
-		return self.tableView.rowHeight / 2.0;
+		return self.tableView.rowHeight * 0.75;
 	
 	return self.tableView.rowHeight;
 }
