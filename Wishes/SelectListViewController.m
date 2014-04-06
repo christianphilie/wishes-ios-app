@@ -29,7 +29,6 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-    //TODO: This could also - and maybe better - be done with a custom segue
     switch (indexPath.section) {
         case 0:
             switch (indexPath.row) {

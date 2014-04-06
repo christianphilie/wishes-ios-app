@@ -27,7 +27,7 @@
 	
 	// Helper variables
 	imgWidth = 320.0;
-	imageRepresentationQuality = thumbnailRepresentationQuality =0.5; //TODO: find perfect value
+	imageRepresentationQuality = thumbnailRepresentationQuality = 0.5; //TODO: find perfect value
 	imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = editing = imageChanged = NO;
 }
 
@@ -175,6 +175,12 @@
 - (void)setRating:(NSNumber *)rating
 {
 	_rating = rating;
+	
+//	if ([rating intValue] == 6)
+//	{
+//		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Great!" message:@"Make this your new biggest wish for this category?" delegate:self cancelButtonTitle:@"No" otherButtonTitles:@"Yes!", nil];
+//		[alert show];
+//	}
 	
 	for (int i = 1; i <= [rating intValue]; i++) {
 		UIButton *button = (UIButton *)[self.ratingView viewWithTag:i];

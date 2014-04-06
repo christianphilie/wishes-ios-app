@@ -59,10 +59,9 @@ NSString *navigationTitle;
 {
 	NSString *searchTerm, *searchString;
 	
-	//TODO: simplify this
+	//TODO: use enum instead
 	if ([self.category isEqualToString:@"Listen"])
 	{
-		//TODO: use specific term attributes if search shows no results
 		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
 		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"music", @"album", maxResultsToLoad ];
 		
@@ -156,7 +155,6 @@ NSString *navigationTitle;
 							if (succeeded) {
 								if (img){
 									[self.wikimediaImages addObject:[WishesHandler resizeImage:img toWidth:400]];
-									// TODO: input resizedimages
 									
 									[self.collectionView reloadData];
 									self.navigationItem.title = navigationTitle;
