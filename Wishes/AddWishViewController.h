@@ -83,7 +83,6 @@
 
 #pragma mark - API Search
 
-- (NSDictionary *)collectSearchInfos;
 - (void)fillFieldsWithSelectedResultData;
 
 

@@ -238,9 +238,7 @@
 #pragma mark - IBActions
 
 - (IBAction)edit:(id)sender
-{
-	//TODO: don't push here! like in Contacts app
-	
+{	
 	AddWishViewController *addWishViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:[NSString stringWithFormat:@"Add%@WishViewController", self.wish.category]];
 	addWishViewController.wishToEdit = self.wish;
 	[self.navigationController pushViewController:addWishViewController animated:YES];

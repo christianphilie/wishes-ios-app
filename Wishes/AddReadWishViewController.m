@@ -22,7 +22,6 @@
     [super viewDidLoad];
 	
 	self.category = @"Read";
-	self.iTunesMediaIdentifier = @"ebook";
 	allowImageEditing = NO;
 }
 
@@ -73,17 +72,6 @@
 
 
 #pragma mark - API Search
-
-- (NSDictionary *)collectSearchInfos
-{
-	return @{
-			 @"main"		: self.mainField.text,
-			 @"author"		: self.authorField.text,
-			 @"title"		: self.titleField.text,
-			 @"year"		: self.yearField.text,
-			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
-			 };
-}
 
 - (void)fillFieldsWithSelectedResultData
 {

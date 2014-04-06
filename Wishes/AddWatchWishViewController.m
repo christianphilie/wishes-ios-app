@@ -22,7 +22,6 @@
     [super viewDidLoad];
     
     self.category = @"Watch";
-	self.iTunesMediaIdentifier = @"movie";
 	allowImageEditing = NO;
 }
 
@@ -66,19 +65,6 @@
 
 
 #pragma mark - API Search
-
-- (NSDictionary *)collectSearchInfos
-{
-	return @{
-			 @"main"		: self.mainField.text,
-			 @"title"		: self.titleField.text,
-			 @"year"		: self.yearField.text,
-			 @"director"	: self.directorField.text,
-			 @"producer"	: self.producerField.text,
-			 @"actor"		: self.actorField.text,
-			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
-			 };
-}
 
 - (void)fillFieldsWithSelectedResultData
 {

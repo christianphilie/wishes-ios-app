@@ -63,28 +63,28 @@ NSString *navigationTitle;
 	if ([self.category isEqualToString:@"Listen"])
 	{
 		//TODO: use specific term attributes if search shows no results
-		searchTerm = [NSString stringWithFormat:@"%@ %@ %@ %@", self.searchInfos[@"main"], self.searchInfos[@"artist"], self.searchInfos[@"album"], self.searchInfos[@"track"]];
-		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"album", maxResultsToLoad ];
+		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
+		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"music", @"album", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else if ([self.category isEqualToString:@"Watch"])
 	{
-		searchTerm = [NSString stringWithFormat:@"%@ %@ %@ %@ %@", self.searchInfos[@"main"], self.searchInfos[@"title"], self.searchInfos[@"director"], self.searchInfos[@"producer"], self.searchInfos[@"actor"]];
-		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"movie", maxResultsToLoad ];
+		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
+		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"movie", @"movie", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else if ([self.category isEqualToString:@"Read"])
 	{
-		searchTerm = [NSString stringWithFormat:@"%@ %@ %@", self.searchInfos[@"main"], self.searchInfos[@"author"], self.searchInfos[@"title"]];
-		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, self.searchInfos[@"mediaID"], @"ebook", maxResultsToLoad ];
+		searchTerm = [NSString stringWithFormat:@"%@ %@ %@", self.searchQuery];
+		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"ebook", @"ebook", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else if ([self.category isEqualToString:@"Purchase"] || [self.category isEqualToString:@"Eat"] || [self.category isEqualToString:@"Travel"])
 	{
-		searchString = [NSString stringWithFormat:wikimediaSearchString, @"en", self.searchInfos[@"main"]];
+		searchString = [NSString stringWithFormat:wikimediaSearchString, @"en", self.searchQuery];
 		//TODO: replace with designated wikipedia country in userDefaults
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"Wikimedia"];
@@ -230,7 +230,7 @@ NSString *navigationTitle;
 {
 	NSIndexPath *indexPath = [self.collectionView indexPathForItemAtPoint:[gestureRecognizer locationInView:self.collectionView]];
 	
-	AddWishViewController *addWishViewController = (AddWishViewController *)[self.navigationController viewControllers][1];
+	AddWishViewController *addWishViewController = (AddWishViewController *)self.navigationController.viewControllers[[self.navigationController.viewControllers count] - 2];
 	
 	if ([self.iTunesResults count] > 0) {
 		[addWishViewController setSelectedResult:self.iTunesResults[indexPath.row]];

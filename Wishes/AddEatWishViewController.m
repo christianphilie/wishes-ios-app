@@ -44,11 +44,6 @@
 
 #pragma mark - API Search
 
-- (NSDictionary *)collectSearchInfos
-{
-	return @{ @"main" : self.mainField.text};
-}
-
 - (void)fillFieldsWithSelectedResultData
 {
 	[super fillFieldsWithSelectedResultData];

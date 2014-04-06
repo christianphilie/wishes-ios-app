@@ -44,9 +44,13 @@
 	[[UITextView appearance] setTextColor:self.color];
 	[[UITextView appearance] setTintColor:self.color];
 	
+	
 	if (self.wishToEdit) {
 		self.navigationItem.rightBarButtonItem = nil;
 		[self loadWishToEdit];
+		[self showDetails];
+		
+		self.wishToEdit = nil;
 	}
 	
 	if (self.selectedResult != nil) {
@@ -65,7 +69,8 @@
 	
 	if (self.wishToEdit)
 	{
-		//TODO: save (or update) wish
+		NSManagedObjectContext *context = [appDelegate managedObjectContext];
+		[context refreshObject:self.wish mergeChanges:YES];
 	}
 }
 
@@ -75,7 +80,7 @@
 	{
 		ResultsCollectionViewController *resultsCollectionViewController = (ResultsCollectionViewController *)[segue destinationViewController];
 		resultsCollectionViewController.category = self.category;
-		resultsCollectionViewController.searchInfos = [self collectSearchInfos];
+		resultsCollectionViewController.searchQuery = self.mainField.text;
 	}
 	else if ([segue.destinationViewController isKindOfClass:[DetailTextViewController class]])
 	{
@@ -264,7 +269,7 @@
 	{
 		ResultsCollectionViewController *resultsCollectionViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:@"ResultsCollectionViewController"];
 		resultsCollectionViewController.category = self.category;
-		resultsCollectionViewController.searchInfos = [self collectSearchInfos];
+		resultsCollectionViewController.searchQuery = self.mainField.text;
 		[self.navigationController pushViewController:resultsCollectionViewController animated:YES];
 	}
 	
@@ -280,6 +285,7 @@
 //		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oops!" message:@"Are you sure you want to create the wish without a title?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Create", nil];
 //		[alert show];
 //	}
+// TODO: use another method that the IBAction calls to solve this!
 	
 	// Create a new managed object
 	NSManagedObjectContext *context = [appDelegate managedObjectContext];
@@ -400,11 +406,6 @@
 }
 
 #pragma mark - API Search
-
-- (NSDictionary *)collectSearchInfos
-{
-	return [[NSDictionary alloc] init];
-}
 
 - (void)fillFieldsWithSelectedResultData
 {

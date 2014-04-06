@@ -22,7 +22,6 @@
     [super viewDidLoad];
 
 	self.category = @"Listen";
-	self.iTunesMediaIdentifier = @"music";
 	allowImageEditing = YES;
 }
 
@@ -92,18 +91,6 @@
 
 
 #pragma mark - API Search
-
-- (NSDictionary *)collectSearchInfos
-{
-	return @{
-			 @"main"		: self.mainField.text,
-			 @"artist"		: self.artistField.text,
-			 @"album"		: self.albumField.text,
-			 @"track"		: self.trackField.text,
-			 @"year"		: self.yearField.text,
-			 @"mediaID"		: self.iTunesMediaIdentifier // TODO: move mediaID to super-class
-			 };
-}
 
 - (void)fillFieldsWithSelectedResultData
 {
