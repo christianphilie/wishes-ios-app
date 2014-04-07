@@ -88,6 +88,8 @@
 	
 	[self.titleField setText:self.iTunesResult[@"trackName"]];
 	[self.directorField setText:self.iTunesResult[@"artistName"]];
+	
+	[self.mainField setText:[NSString stringWithFormat:@"%@ (%@)", self.titleField.text, self.yearField.text]];
 }
 
 

@@ -43,20 +43,26 @@
 	UIEdgeInsets tableInsets = self.tableView.contentInset;
 	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight + self.toolbar.frame.size.height, tableInsets.right);
 	self.tableView.contentInset = tableInsets;
+	
+	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	for (UIBarButtonItem *item in self.toolbar.items) {
+		item.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	}
 }
 
 - (void)viewWillAppear:(BOOL)animated
 {
 	[super viewWillAppear:animated];
 	
-	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
-	for (UIBarButtonItem *item in self.toolbar.items) {
-		item.tintColor = wishesHandler.categories[self.wish.category][@"color"]; //TODO: something overwrites this
-	}
-	
 	self.navigationItem.title = self.wish.label;
-	
 	self.image = [UIImage imageWithData:self.wish.image];
+	
+	[self.tableView reloadData];
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+	[super viewDidAppear:animated];
 	
 	// build blurred background
 	UIView *blurredView = [[UIView alloc] init];
@@ -73,10 +79,11 @@
 	blurImageView.contentMode = UIViewContentModeScaleAspectFill;
 	[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
 	
+	blurredView.alpha = 0.0;
 	self.tableView.backgroundView = blurredView;
-	
-	[self.tableView reloadData];
-
+	[UIView animateWithDuration:0.25 animations:^{
+		blurredView.alpha = 1.0;
+	}];
 }
 
 - (void)didReceiveMemoryWarning
