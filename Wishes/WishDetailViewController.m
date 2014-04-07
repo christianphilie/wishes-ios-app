@@ -325,10 +325,10 @@
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
-{	
+{
 	if (indexPath.row == 0) {//ImageCell
 		if (self.image)
-			return 370.0;
+			return 370.0; //TODO: set for 4-inch screens
 		else
 			return self.tableView.rowHeight;
 	} else if (indexPath.row == 1) //RatingCell
@@ -349,18 +349,55 @@
 	[self.navigationController pushViewController:addWishViewController animated:YES];
 }
 
-- (IBAction)buyButtonPressed:(id)sender
+- (IBAction)deletePressed:(id)sender
 {
-	Wish *wish = self.wish;
+	UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Delete Wish" message:@"Do you want to delete this wish? This cannot be undone!" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Delete", nil];
+	[alert show];
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 1) {
+		[self deleteWish];
+	}
+}
+
+- (void)deleteWish
+{
+	[WishesHandler deleteWish:self.wish sender:self];
+}
+
+- (IBAction)actionPressed:(id)sender
+{
 	
-	//TODO: Use affiliate link
-	NSMutableString *location = [NSMutableString stringWithString:wish.link];
-	[location replaceOccurrencesOfString:@"https"
+}
+
+- (IBAction)linkPressed:(id)sender
+{
+	NSMutableString *link = [NSMutableString stringWithString:self.wish.link];
+	
+	if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
+	{
+		//TODO: Use affiliate link
+		[link replaceOccurrencesOfString:@"https"
 							  withString:@"itms"
 								 options:NSLiteralSearch
-								   range:NSMakeRange(0, location.length)];
-	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:location]];
+								   range:NSMakeRange(0, link.length)];
+	}
+	
+	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:link]];
 }
+
+- (IBAction)checkPressed:(id)sender
+{
+	if (![self.wish.completed boolValue])
+	{
+		self.wish.completed = [NSNumber numberWithBool:YES];
+		[self.navigationController popToRootViewControllerAnimated:YES];
+	}
+	
+}
+
 
 
 #pragma mark - Helper functions

@@ -39,9 +39,14 @@ typedef NSUInteger Category;
 @property (strong, nonatomic) NSPredicate *currentPredicate;
 
 
-#pragma mark - Helper functions
+#pragma mark - Wish functions
 
 + (void)saveWish:(Wish *)wish edited:(BOOL)edited sender:(id)sender;
++ (void)deleteWish:(Wish *)wish sender:(id)sender;
+
+
+#pragma mark - Helper functions
+
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size;
 + (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
 + (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth;

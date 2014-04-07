@@ -19,6 +19,10 @@
 @property (weak, nonatomic) IBOutlet UIToolbar *toolbar;
 
 - (IBAction)edit:(id)sender;
-- (IBAction)buyButtonPressed:(id)sender;
+
+- (IBAction)deletePressed:(id)sender;
+- (IBAction)actionPressed:(id)sender;
+- (IBAction)linkPressed:(id)sender;
+- (IBAction)checkPressed:(id)sender;
 
 @end

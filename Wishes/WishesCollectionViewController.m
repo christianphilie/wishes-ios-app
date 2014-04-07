@@ -360,6 +360,12 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		}];
 		[self.searchBar becomeFirstResponder];
 	}];
+	
+	if ([wishesHandler.categories[wishesHandler.currentCategory][@"title"] isEqualToString:@"Biggest"]) {
+		wishesHandler.currentCategory = @"All";
+		[self.titleButton setTitle:[NSString stringWithFormat:@"%@  ▾", wishesHandler.categories[wishesHandler.currentCategory][@"title"]] forState:UIControlStateNormal];
+		[[UINavigationBar appearance] setTintColor:wishesHandler.categories[wishesHandler.currentCategory][@"color"]];
+	}
 }
 
 - (void)hideSearch

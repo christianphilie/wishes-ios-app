@@ -160,13 +160,29 @@
                                 </constraints>
                                 <items>
                                     <barButtonItem systemItem="flexibleSpace" id="0jT-Z5-QgK"/>
-                                    <barButtonItem systemItem="trash" id="htg-Rs-aNE"/>
+                                    <barButtonItem systemItem="trash" id="htg-Rs-aNE">
+                                        <connections>
+                                            <action selector="deletePressed:" destination="a89-FY-OFG" id="Enp-Sd-J4h"/>
+                                        </connections>
+                                    </barButtonItem>
                                     <barButtonItem systemItem="flexibleSpace" id="hcd-zl-O3p"/>
-                                    <barButtonItem systemItem="action" id="MRE-7A-UWp"/>
+                                    <barButtonItem systemItem="action" id="MRE-7A-UWp">
+                                        <connections>
+                                            <action selector="actionPressed:" destination="a89-FY-OFG" id="S4i-Md-pmI"/>
+                                        </connections>
+                                    </barButtonItem>
                                     <barButtonItem systemItem="flexibleSpace" id="V7Q-1Z-yJ4"/>
-                                    <barButtonItem systemItem="search" id="BoB-zp-AJZ"/>
+                                    <barButtonItem image="ButtonSafari" id="BoB-zp-AJZ">
+                                        <connections>
+                                            <action selector="linkPressed:" destination="a89-FY-OFG" id="WFh-L2-vjF"/>
+                                        </connections>
+                                    </barButtonItem>
                                     <barButtonItem systemItem="flexibleSpace" id="Yav-Y9-bKU"/>
-                                    <barButtonItem systemItem="compose" id="Cm1-3S-3pG"/>
+                                    <barButtonItem image="ButtonCheck" id="Cm1-3S-3pG">
+                                        <connections>
+                                            <action selector="checkPressed:" destination="a89-FY-OFG" id="uJL-FZ-JSS"/>
+                                        </connections>
+                                    </barButtonItem>
                                     <barButtonItem systemItem="flexibleSpace" id="Uht-Zt-yxS"/>
                                 </items>
                             </toolbar>
@@ -1974,14 +1990,14 @@
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
                                                 <label opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="left" text="Archive" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" id="fdc-gh-Hsm">
-                                                    <rect key="frame" x="57" y="0.0" width="248" height="43"/>
+                                                    <rect key="frame" x="54" y="0.0" width="251" height="43"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
                                                     <nil key="highlightedColor"/>
                                                 </label>
-                                                <imageView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" image="MenuBarStack" id="555-BQ-fkg">
-                                                    <rect key="frame" x="15" y="9" width="27" height="24"/>
+                                                <imageView opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" image="MenuBarArchive" id="555-BQ-fkg">
+                                                    <rect key="frame" x="15" y="10" width="24" height="22"/>
                                                     <autoresizingMask key="autoresizingMask"/>
                                                 </imageView>
                                             </subviews>
@@ -1996,7 +2012,7 @@
                         </connections>
                     </tableView>
                     <navigationItem key="navigationItem" title="Wish Lists" id="ijr-W2-zcu">
-                        <barButtonItem key="leftBarButtonItem" title="Settings" id="M5j-Qk-cdX"/>
+                        <barButtonItem key="leftBarButtonItem" image="MenuBarSettings" id="M5j-Qk-cdX"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="done" id="c48-Ak-JcE">
                             <connections>
                                 <action selector="done:" destination="zxC-Od-Qqc" id="aVC-Vi-4zZ"/>
@@ -4071,6 +4087,7 @@
         <image name="ButtonAchieve" width="93" height="93"/>
         <image name="ButtonAchieveH" width="93" height="93"/>
         <image name="ButtonCamera" width="61" height="61"/>
+        <image name="ButtonCheck" width="25" height="25"/>
         <image name="ButtonClipboard" width="61" height="61"/>
         <image name="ButtonDelete" width="23" height="23"/>
         <image name="ButtonDo" width="93" height="93"/>
@@ -4087,6 +4104,7 @@
         <image name="ButtonPurchaseH" width="93" height="93"/>
         <image name="ButtonRead" width="93" height="93"/>
         <image name="ButtonReadH" width="93" height="93"/>
+        <image name="ButtonSafari" width="24" height="28"/>
         <image name="ButtonSearch" width="61" height="61"/>
         <image name="ButtonTravel" width="93" height="93"/>
         <image name="ButtonTravelH" width="93" height="93"/>
@@ -4096,6 +4114,7 @@
         <image name="DotBig" width="9" height="9"/>
         <image name="DotWhite" width="6" height="6"/>
         <image name="DotWhiteBig" width="9" height="9"/>
+        <image name="MenuBarArchive" width="24" height="22"/>
         <image name="MenuBarAtom" width="24" height="24"/>
         <image name="MenuBarCart" width="24" height="24"/>
         <image name="MenuBarCup" width="24" height="24"/>
@@ -4105,6 +4124,7 @@
         <image name="MenuBarMap" width="24" height="24"/>
         <image name="MenuBarNote" width="24" height="24"/>
         <image name="MenuBarScreen" width="24" height="24"/>
+        <image name="MenuBarSettings" width="25" height="25"/>
         <image name="MenuBarStack" width="27" height="24"/>
         <image name="MenuBarStar" width="26" height="25"/>
         <image name="StarAchieve" width="29" height="27"/>

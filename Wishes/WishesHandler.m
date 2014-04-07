@@ -62,7 +62,14 @@
 	}
 	
 	[appDelegate saveContext];
+}
+
++ (void)deleteWish:(Wish *)wish sender:(id)sender
+{
+	[wish.managedObjectContext deleteObject:wish];
+	[appDelegate saveContext];
 	
+	[((UIViewController *)sender).navigationController popToRootViewControllerAnimated:YES];
 }
 
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size
