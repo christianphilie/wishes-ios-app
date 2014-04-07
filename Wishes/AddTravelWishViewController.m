@@ -7,6 +7,7 @@
 //
 
 #import "AddTravelWishViewController.h"
+#import "MapSelectionViewController.h"
 
 @interface AddTravelWishViewController ()
 
@@ -48,6 +49,14 @@
 		self.addressLabel.text = self.wish.address;
 	if (![self.wish.desc isEqualToString:@""])
 		self.descriptionLabel.text = self.wish.desc;
+	
+	if (self.wish.location) {
+		double latitude = [((NSNumber *)(((NSDictionary *)self.wish.location)[@"latitude"])) doubleValue];
+		double longitude = [((NSNumber *)(((NSDictionary *)self.wish.location)[@"longitude"])) doubleValue];
+		self.pointAnnotation = [[MKPointAnnotation alloc] init];
+		self.pointAnnotation.coordinate = CLLocationCoordinate2DMake(latitude, longitude);
+	}
+		
 }
 
 
@@ -61,6 +70,19 @@
 - (IBAction)showDetails:(id)sender
 {
 	[super showDetails];
+}
+
+
+#pragma mark - Location Selection
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+	if (self.pointAnnotation && [segue.destinationViewController isKindOfClass:[MapSelectionViewController class]])
+	{
+		NSLog(@"pointAnnotation: %@", self.pointAnnotation);
+		MapSelectionViewController *mapSelectionViewController = (MapSelectionViewController *)segue.destinationViewController;
+		mapSelectionViewController.pointAnnotation = self.pointAnnotation;
+	}
 }
 
 
@@ -94,6 +116,11 @@
 	self.wish.poi = self.poiField.text;
 	self.wish.address = self.addressLabel.text;
 	self.wish.desc = self.descriptionLabel.text;
+
+	if (self.pointAnnotation)
+		self.wish.location = @{@"latitude" : [NSNumber numberWithDouble:self.pointAnnotation.coordinate.latitude],
+							   @"longitude" : [NSNumber numberWithDouble:self.pointAnnotation.coordinate.longitude]
+							   };
 }
 
 

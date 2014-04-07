@@ -9,9 +9,15 @@
 #import "AddWishViewController.h"
 #import "TravelWish.h"
 
+#import <MapKit/MapKit.h>
+
+
 @interface AddTravelWishViewController : AddWishViewController
 
 @property (strong, nonatomic) TravelWish *wish;
+
+@property (strong, nonatomic) MKPointAnnotation *pointAnnotation;
+
 
 #pragma mark - IBOutlets
 
@@ -30,6 +36,7 @@
 @property (weak, nonatomic) IBOutlet UILabel *descriptionLabel;
 
 @property (weak, nonatomic) IBOutlet UITextField *recommendedField;
+
 
 #pragma mark - IBActions
 

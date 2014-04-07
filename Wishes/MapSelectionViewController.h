@@ -9,11 +9,16 @@
 #import <UIKit/UIKit.h>
 #import <MapKit/MapKit.h>
 
+#import "TravelWish.h"
+
 @interface MapSelectionViewController : UIViewController <MKMapViewDelegate, UIGestureRecognizerDelegate>
 
 @property (weak, nonatomic) IBOutlet MKMapView *mapView;
 
 @property (strong, nonatomic) UILongPressGestureRecognizer *longPressGestureRecognizer;
-@property (strong, nonatomic) MKPointAnnotation *point;
+@property (strong, nonatomic) MKPointAnnotation *pointAnnotation;
+
+- (IBAction)setArea:(id)sender;
+
 
 @end

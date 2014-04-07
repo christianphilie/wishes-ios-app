@@ -58,32 +58,52 @@
 	self.image = [UIImage imageWithData:self.wish.image];
 	
 	[self.tableView reloadData];
+	
+	// build grey background
+	self.tableView.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.2];
 }
 
 - (void)viewDidAppear:(BOOL)animated
 {
 	[super viewDidAppear:animated];
 	
-	// build blurred background
-	UIView *blurredView = [[UIView alloc] init];
-	
-	CGRect contentFrame = self.tableView.frame;
-	contentFrame.origin = CGPointMake(0.0, 0.0);
-	
-	UIView *whiteOverlay = [[UIView alloc] initWithFrame:contentFrame];
-	[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
-	[blurredView addSubview:whiteOverlay];
-	
-	UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
-	blurImageView.image = [self.image stackBlur:50.0];
-	blurImageView.contentMode = UIViewContentModeScaleAspectFill;
-	[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
-	
-	blurredView.alpha = 0.0;
-	self.tableView.backgroundView = blurredView;
-	[UIView animateWithDuration:0.25 animations:^{
-		blurredView.alpha = 1.0;
-	}];
+	if (self.image) {
+		
+		if (!self.tableView.backgroundView)
+		{
+			// build blurred background
+			UIView *blurredView = [[UIView alloc] init];
+			
+			CGRect contentFrame = self.tableView.frame;
+			contentFrame.origin = CGPointMake(0.0, 0.0);
+			
+			UIView *whiteOverlay = [[UIView alloc] initWithFrame:contentFrame];
+			[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
+			[blurredView addSubview:whiteOverlay];
+			
+			UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
+			blurImageView.image = [self.image stackBlur:50.0];
+			blurImageView.contentMode = UIViewContentModeScaleAspectFill;
+			[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
+			
+			blurredView.alpha = 0.0;
+			self.tableView.backgroundView = blurredView;
+			[UIView animateWithDuration:0.25 animations:^{
+				blurredView.alpha = 1.0;
+			}];
+		}
+		else
+		{
+			UIImageView *blurImageView = (UIImageView *)(((UIView *)self.tableView.backgroundView).subviews[[((UIView *)self.tableView.backgroundView).subviews count] -2]);
+			[UIView animateWithDuration:25 animations:^{
+				blurImageView.alpha = 0;
+			}];
+			blurImageView.image = [self.image stackBlur:50.0];
+			[UIView animateWithDuration:25 animations:^{
+				blurImageView.alpha = 1;
+			}];
+		}
+	}
 }
 
 - (void)didReceiveMemoryWarning
@@ -305,12 +325,15 @@
 }
 
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
-{
-	if (indexPath.row == 0 && self.image)
+{	
+	if (indexPath.row == 0) {//ImageCell
+		if (self.image)
 			return 370.0;
-	else if (indexPath.row == 1)
+		else
+			return self.tableView.rowHeight;
+	} else if (indexPath.row == 1) //RatingCell
 		return 64.0;
-	else if ([self.parameters[indexPath.row-2] count] == 1)
+	else if ([self.parameters[indexPath.row - 2] count] == 1) //DetailCell
 		return self.tableView.rowHeight * 0.75;
 	
 	return self.tableView.rowHeight;

@@ -2412,7 +2412,7 @@
             </objects>
             <point key="canvasLocation" x="19" y="869"/>
         </scene>
-        <!--Map Selection View Controller - Select Location-->
+        <!--Map Selection View Controller - Set Location-->
         <scene sceneID="LRL-Ks-CYA">
             <objects>
                 <viewController id="AI9-3j-Xew" customClass="MapSelectionViewController" sceneMemberID="viewController">
@@ -2434,7 +2434,13 @@
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Select Location" id="zei-AX-Ugz"/>
+                    <navigationItem key="navigationItem" title="Set Location" id="zei-AX-Ugz">
+                        <barButtonItem key="rightBarButtonItem" title="Set Area" id="hYn-g8-ttv">
+                            <connections>
+                                <action selector="setArea:" destination="AI9-3j-Xew" id="Nir-PB-sV1"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <outlet property="mapView" destination="2U3-Bg-VXH" id="5Yn-Qb-r9X"/>
                     </connections>
