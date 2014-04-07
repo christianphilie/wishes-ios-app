@@ -120,7 +120,9 @@ NSString *navigationTitle;
 							[(NSMutableDictionary *)(self.iTunesResults[i]) setObject:artworkImg forKey:@"artworkImg"];
 							
 							[self.collectionView reloadData];
+							
 							self.navigationItem.title = navigationTitle;
+							[self.activityIndicator stopAnimating];
 						}
 					}];
 				}
@@ -157,7 +159,9 @@ NSString *navigationTitle;
 									[self.wikimediaImages addObject:[WishesHandler resizeImage:img toWidth:400]];
 									
 									[self.collectionView reloadData];
+									
 									self.navigationItem.title = navigationTitle;
+									[self.activityIndicator stopAnimating];
 								}
 							}
 						}];

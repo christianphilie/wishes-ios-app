@@ -19,6 +19,8 @@
 @property (strong, nonatomic) NSString *category;
 @property (strong, nonatomic) NSString *searchQuery;
 
+@property (weak, nonatomic) IBOutlet UIActivityIndicatorView *activityIndicator;
+
 @property (strong, nonatomic) NSMutableArray *iTunesResults, *wikimediaImages, *otherResults;
 
 @end

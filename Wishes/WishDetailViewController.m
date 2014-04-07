@@ -370,8 +370,13 @@
 
 - (IBAction)actionPressed:(id)sender
 {
+	NSString *shareString = [NSString stringWithFormat:@"I wish to %@: %@ (http://wishesapp.net)", wishesHandler.categories[self.wish.category][@"string"], self.wish.label];
 	
+	UIActivityViewController *activityViewController = [[UIActivityViewController alloc] initWithActivityItems:@[shareString, self.image] applicationActivities:nil];
+	[activityViewController setExcludedActivityTypes:@[UIActivityTypeAssignToContact, UIActivityTypePostToFlickr, UIActivityTypeAddToReadingList]];
+	[self presentViewController:activityViewController animated:YES completion:nil];
 }
+
 
 - (IBAction)linkPressed:(id)sender
 {
@@ -394,12 +399,16 @@
 	if (![self.wish.completed boolValue])
 	{
 		self.wish.completed = [NSNumber numberWithBool:YES];
-		[appDelegate saveContext];
 		[self.navigationController popToRootViewControllerAnimated:YES];
 	}
+	else
+	{
+		self.wish.completed = [NSNumber numberWithBool:NO];
+	}
+	
+	[appDelegate saveContext];
 	
 }
-
 
 
 #pragma mark - Helper functions
