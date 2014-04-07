@@ -237,13 +237,12 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		
 		[cell.deleteButton addTarget:self action:@selector(deleteCell) forControlEvents:UIControlEventTouchUpInside];
 	}
-	
-	
 }
 
 - (void)deleteCell
 {
 	[self.managedObjectContext deleteObject:[self.fetchedResultsController objectAtIndexPath:self.indexPathToDelete]];
+	[appDelegate saveContext];
 }
 
 
