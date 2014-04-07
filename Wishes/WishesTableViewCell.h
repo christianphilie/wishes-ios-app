@@ -15,6 +15,8 @@
 @property (weak, nonatomic) IBOutlet UIView *altView;
 @property (weak, nonatomic) IBOutlet UIImageView *altImageView;
 
+@property (weak, nonatomic) IBOutlet UIView *completedOverlay;
+
 @property (weak, nonatomic) IBOutlet UILabel *titleLabel;
 @property (weak, nonatomic) IBOutlet UILabel *detailLabel;
 

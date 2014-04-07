@@ -27,7 +27,7 @@
 	
 	// Helper variables
 	imgWidth = 320.0;
-	imageRepresentationQuality = thumbnailRepresentationQuality = 0.5; //TODO: find perfect value
+	imageRepresentationQuality = thumbnailRepresentationQuality = 0.75; //TODO: find perfect value
 	imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = editing = imageChanged = NO;
 }
 

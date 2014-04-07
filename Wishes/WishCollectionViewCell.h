@@ -16,6 +16,8 @@
 @property (weak, nonatomic) IBOutlet UIImageView *altImageView;
 @property (weak, nonatomic) IBOutlet UILabel *altLabel;
 
+@property (weak, nonatomic) IBOutlet UIView *completedOverlay;
+
 @property (weak, nonatomic) IBOutlet UIButton *deleteButton;
 
 @end

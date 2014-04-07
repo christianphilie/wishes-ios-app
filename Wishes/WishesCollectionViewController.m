@@ -209,6 +209,11 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	[view.layer setShadowRadius:1.0];
 	[view.layer setShadowOpacity:0.25];
 	
+	if ([wish.completed boolValue])
+		cell.completedOverlay.hidden = NO;
+	else
+		cell.completedOverlay.hidden = YES;
+	
 	return cell;
 }
 

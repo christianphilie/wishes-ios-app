@@ -1543,6 +1543,11 @@
                                             </subviews>
                                             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                                         </view>
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JyK-DY-cC8">
+                                            <rect key="frame" x="0.0" y="0.0" width="106" height="106"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <color key="backgroundColor" white="1" alpha="0.75" colorSpace="calibratedWhite"/>
+                                        </view>
                                         <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="EEf-AU-Ydz">
                                             <rect key="frame" x="84" y="0.0" width="22" height="22"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -1557,6 +1562,7 @@
                                     <outlet property="altImageView" destination="aij-c9-8MM" id="Atb-bW-jm2"/>
                                     <outlet property="altLabel" destination="aUC-iF-Dkv" id="ci3-S1-tMJ"/>
                                     <outlet property="altView" destination="jRs-aW-pOB" id="sT1-P8-PhQ"/>
+                                    <outlet property="completedOverlay" destination="JyK-DY-cC8" id="BqN-CC-20w"/>
                                     <outlet property="deleteButton" destination="EEf-AU-Ydz" id="09G-hp-1fP"/>
                                     <outlet property="imageView" destination="HQx-wR-sm5" id="fC8-XT-IGr"/>
                                     <segue destination="a89-FY-OFG" kind="push" id="Xjo-FR-AQR"/>
@@ -1648,12 +1654,18 @@
                                             <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
                                             <nil key="highlightedColor"/>
                                         </label>
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="b54-bH-G0n">
+                                            <rect key="frame" x="0.0" y="0.0" width="287" height="65"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <color key="backgroundColor" white="1" alpha="0.75" colorSpace="calibratedWhite"/>
+                                        </view>
                                     </subviews>
                                 </tableViewCellContentView>
                                 <connections>
                                     <outlet property="altImageView" destination="QrM-Pm-EM0" id="RPI-Gt-arG"/>
                                     <outlet property="altView" destination="XGC-YF-4tU" id="AYd-ZP-gqb"/>
                                     <outlet property="cellImageView" destination="hs9-9A-r1l" id="WNZ-pq-AAP"/>
+                                    <outlet property="completedOverlay" destination="b54-bH-G0n" id="vzq-5c-oAF"/>
                                     <outlet property="detailLabel" destination="A2a-zA-SiP" id="x0f-xZ-KiA"/>
                                     <outlet property="titleLabel" destination="rKH-ce-yE6" id="ujL-yn-ZmU"/>
                                     <segue destination="a89-FY-OFG" kind="push" id="l4P-1G-c4D"/>

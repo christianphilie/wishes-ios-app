@@ -90,14 +90,14 @@
 		CGRect contentFrame = self.tableView.frame;
 		contentFrame.origin = CGPointMake(0.0, 0.0);
 		
-		UIView *whiteOverlay = [[UIView alloc] initWithFrame:contentFrame];
-		[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
-		[blurredView addSubview:whiteOverlay];
+		UIView *greyOverlay = [[UIView alloc] initWithFrame:contentFrame];
+		[greyOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
+		[blurredView addSubview:greyOverlay];
 		
 		UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
 		blurImageView.image = [self.image stackBlur:50.0];
 		blurImageView.contentMode = UIViewContentModeScaleAspectFill;
-		[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
+		[blurredView insertSubview:blurImageView belowSubview:greyOverlay];
 		
 		blurredView.alpha = 0.0;
 		self.tableView.backgroundView = blurredView;
@@ -394,6 +394,7 @@
 	if (![self.wish.completed boolValue])
 	{
 		self.wish.completed = [NSNumber numberWithBool:YES];
+		[appDelegate saveContext];
 		[self.navigationController popToRootViewControllerAnimated:YES];
 	}
 	
