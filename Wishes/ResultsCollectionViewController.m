@@ -176,7 +176,7 @@ NSString *navigationTitle;
 		}
 	}
 	else {
-		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oh my!" message:@"You need to have a data connection to search for images!" delegate:nil cancelButtonTitle:@"Ok" otherButtonTitles:nil];
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Oh!" message:@"You need to have a data connection to search for images!" delegate:nil cancelButtonTitle:@"Ok" otherButtonTitles:nil];
 		[alert show];
 		
 		AddWishViewController *addWishViewController = (AddWishViewController *)[self.navigationController viewControllers][1];

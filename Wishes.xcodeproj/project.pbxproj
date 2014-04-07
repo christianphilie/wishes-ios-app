@@ -13,6 +13,8 @@
 		AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */; };
 		AA248DF518BA9AB700543093 /* AddListenWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA248DF418BA9AB700543093 /* AddListenWishViewController.m */; };
 		AA3CEC0818C3AE7A004C8B8B /* Settings.bundle in Resources */ = {isa = PBXBuildFile; fileRef = AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */; };
+		AA4CD82418F3264700CB09A3 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA4CD82318F3264700CB09A3 /* AVFoundation.framework */; };
+		AA4CD82718F3289400CB09A3 /* AudioRecordingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA4CD82618F3289400CB09A3 /* AudioRecordingViewController.m */; };
 		AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
 		AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860A18A7C33200F788D1 /* CoreGraphics.framework */; };
@@ -93,6 +95,9 @@
 		AA248DF418BA9AB700543093 /* AddListenWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddListenWishViewController.m; sourceTree = "<group>"; };
 		AA3A797B18C63F4A00EEFDE7 /* WishesOverviewViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WishesOverviewViewController.h; sourceTree = "<group>"; };
 		AA3CEC0718C3AE7A004C8B8B /* Settings.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = Settings.bundle; sourceTree = "<group>"; };
+		AA4CD82318F3264700CB09A3 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
+		AA4CD82518F3289400CB09A3 /* AudioRecordingViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AudioRecordingViewController.h; sourceTree = "<group>"; };
+		AA4CD82618F3289400CB09A3 /* AudioRecordingViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AudioRecordingViewController.m; sourceTree = "<group>"; };
 		AA55489318C54FB500939DE7 /* AddWatchWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddWatchWishViewController.h; sourceTree = "<group>"; };
 		AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddWatchWishViewController.m; sourceTree = "<group>"; };
 		AA89860518A7C33200F788D1 /* Wishes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wishes.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -194,6 +199,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA4CD82418F3264700CB09A3 /* AVFoundation.framework in Frameworks */,
 				AACD1ECE18EB747300F710CA /* CoreLocation.framework in Frameworks */,
 				AACD1ECC18EB746B00F710CA /* MapKit.framework in Frameworks */,
 				AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */,
@@ -325,6 +331,7 @@
 		AA89860718A7C33200F788D1 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				AA4CD82318F3264700CB09A3 /* AVFoundation.framework */,
 				AACD1ECD18EB747300F710CA /* CoreLocation.framework */,
 				AACD1ECB18EB746B00F710CA /* MapKit.framework */,
 				AA1FE2E818BCF40B0013A49C /* MobileCoreServices.framework */,
@@ -432,6 +439,8 @@
 				AACD1EBC18EB26B900F710CA /* DetailTextViewController.m */,
 				AACD1EC818EB740600F710CA /* MapSelectionViewController.h */,
 				AACD1EC918EB740600F710CA /* MapSelectionViewController.m */,
+				AA4CD82518F3289400CB09A3 /* AudioRecordingViewController.h */,
+				AA4CD82618F3289400CB09A3 /* AudioRecordingViewController.m */,
 			);
 			name = "Media Addition";
 			sourceTree = "<group>";
@@ -600,6 +609,7 @@
 				AA248DF518BA9AB700543093 /* AddListenWishViewController.m in Sources */,
 				AAE7B01618D9CD0200181AEF /* EatWish.m in Sources */,
 				AAE7AFF818D9C22400181AEF /* WishesHandler.m in Sources */,
+				AA4CD82718F3289400CB09A3 /* AudioRecordingViewController.m in Sources */,
 				AA12606318C4D72C008F7F7F /* WishesCollectionViewController.m in Sources */,
 				AAE7B00418D9CD0100181AEF /* WatchWish.m in Sources */,
 				AAE7AFFB18D9CD0000181AEF /* MediaWish.m in Sources */,

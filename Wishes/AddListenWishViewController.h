@@ -8,15 +8,23 @@
 
 #import "AddMediaWishViewController.h"
 #import "ListenWish.h"
+#import <AVFoundation/AVFoundation.h>
 
-@interface AddListenWishViewController : AddMediaWishViewController
+@interface AddListenWishViewController : AddMediaWishViewController <AVAudioPlayerDelegate>
+{
+	AVAudioPlayer *audioPlayer;
+}
 
 @property (strong, nonatomic) ListenWish *wish;
+@property (strong, nonatomic) NSURL *audioFileURL;
 
 #pragma mark - IBOutlets
 
 @property (weak, nonatomic) IBOutlet UIView *mediaContentView;
 @property (weak, nonatomic) IBOutlet UIView *buttonsView;
+
+@property (weak, nonatomic) IBOutlet UIButton *playButton;
+@property (weak, nonatomic) IBOutlet UIButton *stopButton;
 
 @property (weak, nonatomic) IBOutlet UITextField *artistField;
 @property (weak, nonatomic) IBOutlet UITextField *albumField;
@@ -39,6 +47,9 @@
 
 - (IBAction)requestImagePicker:(id)sender;
 - (IBAction)pastePasteboardContent:(id)sender;
+
+- (IBAction)playAudio:(id)sender;
+- (IBAction)stopAudio:(id)sender;
 
 - (IBAction)showDetails:(id)sender;
 

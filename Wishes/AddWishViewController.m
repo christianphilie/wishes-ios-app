@@ -301,6 +301,13 @@
 	}
 }
 
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 1) {
+		[self saveWish];
+	}
+}
+
 - (void)saveWish
 {
 	[self prepareWishForSave];
@@ -329,12 +336,7 @@
 	self.wish.recommendedBy = self.recommendedField.text;
 }
 
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-	if (buttonIndex == 1) {
-		[self saveWish];
-	}
-}
+
 
 
 #pragma mark - Image Picker

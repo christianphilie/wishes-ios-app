@@ -7,6 +7,7 @@
 //
 
 #import "AddListenWishViewController.h"
+#import "AudioRecordingViewController.h"
 
 @interface AddListenWishViewController ()
 
@@ -25,10 +26,34 @@
 	allowImageEditing = YES;
 }
 
+- (void)viewWillAppear:(BOOL)animated
+{
+	[super viewWillAppear:animated];
+	
+	if (self.audioFileURL)
+	{
+		self.playButton.hidden = NO;
+		self.stopButton.hidden = NO;
+	}
+	else {
+		self.playButton.hidden = YES;
+		self.stopButton.hidden = YES;
+	}
+}
+
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
     // Dispose of any resources that can be recreated.
+}
+
+- (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
+{
+	if (self.audioFileURL && [segue.destinationViewController isKindOfClass:[AudioRecordingViewController class]])
+	{
+		AudioRecordingViewController *audioRecordingViewController = (AudioRecordingViewController *)segue.destinationViewController;
+		audioRecordingViewController.shouldShowWarning = [NSNumber numberWithBool:YES];
+	}
 }
 
 
@@ -135,5 +160,38 @@
 	[super pastePasteboardContent:sender];
 }
 
+
+#pragma mark - Audio Playback
+
+- (IBAction)playAudio:(id)sender
+{
+	AVAudioSession *audioSession = [AVAudioSession sharedInstance];
+	NSError *error = nil;
+	[audioSession setCategory:AVAudioSessionCategoryPlayback error:&error];
+	
+	audioPlayer = [[AVAudioPlayer alloc] initWithContentsOfURL:self.audioFileURL error:&error];
+	audioPlayer.delegate = self;
+	
+	if (error)
+		NSLog(@"Error: %@", [error localizedDescription]);
+	else {
+		[audioPlayer play];
+		self.playButton.hidden = YES;
+		NSLog(@"play");
+	}
+}
+
+- (IBAction)stopAudio:(id)sender
+{
+	[audioPlayer stop];
+	self.playButton.hidden = NO;
+	NSLog(@"stop");
+}
+
+- (void)audioPlayerDidFinishPlaying:(AVAudioPlayer *)player successfully:(BOOL)flag
+{
+	NSLog(@"didFinishPlaying");
+	self.playButton.hidden = NO;
+}
 
 @end

@@ -958,6 +958,29 @@
                                                             <state key="highlighted">
                                                                 <color key="titleShadowColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                                             </state>
+                                                            <connections>
+                                                                <segue destination="cUs-Zd-6k8" kind="push" id="7Zr-42-GsL"/>
+                                                            </connections>
+                                                        </button>
+                                                        <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="9xG-Rg-xFx">
+                                                            <rect key="frame" x="268" y="68" width="23" height="23"/>
+                                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                            <state key="normal" image="ButtonStop">
+                                                                <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                            </state>
+                                                            <connections>
+                                                                <action selector="stopAudio:" destination="qBw-31-ear" eventType="touchUpInside" id="GEl-Db-qMm"/>
+                                                            </connections>
+                                                        </button>
+                                                        <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="kLW-3f-Jwf">
+                                                            <rect key="frame" x="268" y="68" width="23" height="23"/>
+                                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                                            <state key="normal" image="ButtonPlay">
+                                                                <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                                            </state>
+                                                            <connections>
+                                                                <action selector="playAudio:" destination="qBw-31-ear" eventType="touchUpInside" id="BBW-g6-m8y"/>
+                                                            </connections>
                                                         </button>
                                                     </subviews>
                                                 </view>
@@ -1170,9 +1193,11 @@
                         <outlet property="genreField" destination="4Bn-a3-lzg" id="aK5-mt-rXt"/>
                         <outlet property="mainField" destination="YxZ-Gv-BIk" id="MyY-Bg-CdN"/>
                         <outlet property="mediaContentView" destination="G7G-ad-rPj" id="QzU-dP-NSM"/>
+                        <outlet property="playButton" destination="kLW-3f-Jwf" id="cNf-d6-I2f"/>
                         <outlet property="quoteLabel" destination="ZTk-6H-9JY" id="fkj-i5-gdX"/>
                         <outlet property="ratingView" destination="975-1m-mDk" id="0PJ-UJ-tUO"/>
                         <outlet property="recommendedField" destination="O1S-NM-aUi" id="STO-lQ-7wz"/>
+                        <outlet property="stopButton" destination="9xG-Rg-xFx" id="yVO-Mz-cYS"/>
                         <outlet property="trackField" destination="zjF-tl-Ei2" id="ma1-wZ-q5Z"/>
                         <outlet property="yearField" destination="g78-pu-Nb6" id="uyj-VU-SnO"/>
                     </connections>
@@ -2446,7 +2471,44 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2Oi-pr-pPb" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="19" y="869"/>
+            <point key="canvasLocation" x="-360" y="283"/>
+        </scene>
+        <!--Audio Recording View Controller - Recording-->
+        <scene sceneID="oSO-Fy-x7P">
+            <objects>
+                <viewController id="cUs-Zd-6k8" customClass="AudioRecordingViewController" sceneMemberID="viewController">
+                    <layoutGuides>
+                        <viewControllerLayoutGuide type="top" id="h4T-lQ-HIf"/>
+                        <viewControllerLayoutGuide type="bottom" id="s25-G9-eDn"/>
+                    </layoutGuides>
+                    <view key="view" contentMode="scaleToFill" id="30M-BY-RYh">
+                        <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cA1-hI-vug">
+                                <rect key="frame" x="0.0" y="180" width="320" height="106"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="22"/>
+                                <state key="normal" title="  00:00" image="ButtonStop">
+                                    <color key="titleColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
+                                </state>
+                                <connections>
+                                    <action selector="timerButtonPressed:" destination="cUs-Zd-6k8" eventType="touchUpInside" id="9s1-Xk-nat"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                        <color key="tintColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
+                    </view>
+                    <navigationItem key="navigationItem" title="Recording" id="RdR-iR-NgC"/>
+                    <connections>
+                        <outlet property="timerButton" destination="cA1-hI-vug" id="KOG-0l-aSu"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="lSq-JE-5Mv" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-360" y="869"/>
         </scene>
         <!--Map Selection View Controller - Set Location-->
         <scene sceneID="LRL-Ks-CYA">
@@ -2483,7 +2545,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="uzj-P4-akc" userLabel="First Responder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="19" y="1474"/>
+            <point key="canvasLocation" x="19" y="869"/>
         </scene>
         <!--Add Eat Wish View Controller - Eat-->
         <scene sceneID="LF6-cn-inY">
@@ -4120,12 +4182,14 @@
         <image name="ButtonListenH" width="93" height="93"/>
         <image name="ButtonMap" width="61" height="61"/>
         <image name="ButtonMicrophone" width="61" height="61"/>
+        <image name="ButtonPlay" width="23" height="23"/>
         <image name="ButtonPurchase" width="93" height="93"/>
         <image name="ButtonPurchaseH" width="93" height="93"/>
         <image name="ButtonRead" width="93" height="93"/>
         <image name="ButtonReadH" width="93" height="93"/>
         <image name="ButtonSafari" width="24" height="28"/>
         <image name="ButtonSearch" width="61" height="61"/>
+        <image name="ButtonStop" width="23" height="23"/>
         <image name="ButtonTravel" width="93" height="93"/>
         <image name="ButtonTravelH" width="93" height="93"/>
         <image name="ButtonWatch" width="93" height="93"/>
@@ -4164,8 +4228,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="dIX-yO-6Nq"/>
-        <segue reference="cyk-uj-ZOG"/>
+        <segue reference="l6u-xf-1QU"/>
+        <segue reference="got-ag-aFS"/>
         <segue reference="Xjo-FR-AQR"/>
     </inferredMetricsTieBreakers>
 </document>
