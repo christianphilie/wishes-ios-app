@@ -4,7 +4,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3733"/>
     </dependencies>
     <scenes>
-        <!--Wish Detail View Controller - Category-->
+        <!--Wish Detail View Controller - Title-->
         <scene sceneID="4go-wG-4yV">
             <objects>
                 <viewController id="a89-FY-OFG" customClass="WishDetailViewController" sceneMemberID="viewController">
@@ -172,13 +172,13 @@
                                         </connections>
                                     </barButtonItem>
                                     <barButtonItem systemItem="flexibleSpace" id="V7Q-1Z-yJ4"/>
-                                    <barButtonItem image="ButtonSafari" id="BoB-zp-AJZ">
+                                    <barButtonItem tag="3" image="ButtonSafari" id="BoB-zp-AJZ">
                                         <connections>
                                             <action selector="linkPressed:" destination="a89-FY-OFG" id="WFh-L2-vjF"/>
                                         </connections>
                                     </barButtonItem>
                                     <barButtonItem systemItem="flexibleSpace" id="Yav-Y9-bKU"/>
-                                    <barButtonItem image="ButtonCheck" id="Cm1-3S-3pG">
+                                    <barButtonItem tag="4" image="ButtonCheck" id="Cm1-3S-3pG">
                                         <connections>
                                             <action selector="checkPressed:" destination="a89-FY-OFG" id="uJL-FZ-JSS"/>
                                         </connections>
@@ -195,7 +195,7 @@
                         </constraints>
                     </view>
                     <toolbarItems/>
-                    <navigationItem key="navigationItem" title="Category" id="5A1-jA-2ng">
+                    <navigationItem key="navigationItem" title="Title" id="5A1-jA-2ng">
                         <barButtonItem key="backBarButtonItem" title="Back" id="Ge6-iH-fqz"/>
                         <barButtonItem key="rightBarButtonItem" systemItem="edit" id="rM8-Jz-S4f">
                             <connections>
@@ -204,6 +204,7 @@
                         </barButtonItem>
                     </navigationItem>
                     <connections>
+                        <outlet property="linkButton" destination="BoB-zp-AJZ" id="jiB-WO-VVA"/>
                         <outlet property="tableView" destination="Zvh-89-Gxs" id="D17-tP-NLs"/>
                         <outlet property="toolbar" destination="c6g-yn-srU" id="SCx-Jf-plF"/>
                     </connections>

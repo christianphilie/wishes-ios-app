@@ -18,6 +18,8 @@
 @property (weak, nonatomic) IBOutlet UITableView *tableView;
 @property (weak, nonatomic) IBOutlet UIToolbar *toolbar;
 
+@property (weak, nonatomic) IBOutlet UIBarButtonItem *linkButton;
+
 - (IBAction)edit:(id)sender;
 
 - (IBAction)deletePressed:(id)sender;

@@ -48,6 +48,13 @@
 	for (UIBarButtonItem *item in self.toolbar.items) {
 		item.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 	}
+	
+	if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
+		[self.linkButton setImage:[UIImage imageNamed:@"ButtonBuy"]];
+	
+	//TODO: create button
+//	if ([self.wish.completed boolValue]) {
+//		[self.checkButton setImage[UIImage imageNamed:@"ButtonUncheck"]];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -61,48 +68,42 @@
 	
 	// build grey background
 	self.tableView.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.2];
+	
+	if (self.image && self.tableView.backgroundView)
+	{
+		UIImageView *blurImageView = (UIImageView *)(((UIView *)self.tableView.backgroundView).subviews[[((UIView *)self.tableView.backgroundView).subviews count] -2]);
+		[UIView animateWithDuration:0.25 animations:^{
+			blurImageView.image = [self.image stackBlur:50.0];
+		}];
+	}
 }
 
 - (void)viewDidAppear:(BOOL)animated
 {
 	[super viewDidAppear:animated];
 	
-	if (self.image) {
+	if (self.image && !self.tableView.backgroundView)
+	{
+		// build blurred background
+		UIView *blurredView = [[UIView alloc] init];
 		
-		if (!self.tableView.backgroundView)
-		{
-			// build blurred background
-			UIView *blurredView = [[UIView alloc] init];
-			
-			CGRect contentFrame = self.tableView.frame;
-			contentFrame.origin = CGPointMake(0.0, 0.0);
-			
-			UIView *whiteOverlay = [[UIView alloc] initWithFrame:contentFrame];
-			[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
-			[blurredView addSubview:whiteOverlay];
-			
-			UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
-			blurImageView.image = [self.image stackBlur:50.0];
-			blurImageView.contentMode = UIViewContentModeScaleAspectFill;
-			[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
-			
-			blurredView.alpha = 0.0;
-			self.tableView.backgroundView = blurredView;
-			[UIView animateWithDuration:0.25 animations:^{
-				blurredView.alpha = 1.0;
-			}];
-		}
-		else
-		{
-			UIImageView *blurImageView = (UIImageView *)(((UIView *)self.tableView.backgroundView).subviews[[((UIView *)self.tableView.backgroundView).subviews count] -2]);
-			[UIView animateWithDuration:25 animations:^{
-				blurImageView.alpha = 0;
-			}];
-			blurImageView.image = [self.image stackBlur:50.0];
-			[UIView animateWithDuration:25 animations:^{
-				blurImageView.alpha = 1;
-			}];
-		}
+		CGRect contentFrame = self.tableView.frame;
+		contentFrame.origin = CGPointMake(0.0, 0.0);
+		
+		UIView *whiteOverlay = [[UIView alloc] initWithFrame:contentFrame];
+		[whiteOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
+		[blurredView addSubview:whiteOverlay];
+		
+		UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
+		blurImageView.image = [self.image stackBlur:50.0];
+		blurImageView.contentMode = UIViewContentModeScaleAspectFill;
+		[blurredView insertSubview:blurImageView belowSubview:whiteOverlay];
+		
+		blurredView.alpha = 0.0;
+		self.tableView.backgroundView = blurredView;
+		[UIView animateWithDuration:0.25 animations:^{
+			blurredView.alpha = 1.0;
+		}];
 	}
 }
 
