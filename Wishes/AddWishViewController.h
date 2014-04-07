@@ -55,7 +55,7 @@
 @property (weak, nonatomic) IBOutlet UIView *ratingView;
 
 - (void)insertImage:(UIImage *)pickedImage animated:(BOOL)animated;
-- (void)toggleButtonsView;
+//- (void)toggleButtonsView;
 
 - (void)showDetails;
 

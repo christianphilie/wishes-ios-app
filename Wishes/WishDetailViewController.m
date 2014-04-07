@@ -10,6 +10,8 @@
 #import "AddWishViewController.h"
 
 #import "WishImageCell.h"
+#import "WishMapCell.h"
+#import "WishAudioSampleCell.h"
 #import "WishRatingCell.h"
 #import "WishDetailCell.h"
 
@@ -28,9 +30,14 @@
 
 @interface WishDetailViewController ()
 
+@property (strong, nonatomic) NSMutableDictionary *availableMedia;
+
 @end
 
 @implementation WishDetailViewController
+{
+	int availableMediaCount;
+}
 
 - (void)viewDidLoad
 {
@@ -38,13 +45,14 @@
     // Do any additional setup after loading the view.
 
 	self.navigationItem.title = self.wish.category;
-		
+	
 	// create margin at TableView's bottom
 	UIEdgeInsets tableInsets = self.tableView.contentInset;
 	tableInsets = UIEdgeInsetsMake(tableInsets.top, tableInsets.left, tableInsets.bottom + self.tableView.rowHeight + self.toolbar.frame.size.height, tableInsets.right);
 	self.tableView.contentInset = tableInsets;
 	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
+	self.toolbar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 	for (UIBarButtonItem *item in self.toolbar.items) {
 		item.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 	}
@@ -52,7 +60,27 @@
 	if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
 		[self.linkButton setImage:[UIImage imageNamed:@"ButtonBuy"]];
 	
-	//TODO: create button
+	// TODO: use enum instead
+	availableMediaCount = 0;
+	self.availableMedia = [[NSMutableDictionary alloc] initWithDictionary:@{@"image": [NSNumber numberWithBool:NO] , @"location": [NSNumber numberWithBool:NO] , @"audio": [NSNumber numberWithBool:NO]}];
+	if (self.image)
+	{
+		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"image"];
+		availableMediaCount++;
+	}
+	if ([self.wish.category isEqualToString:@"Travel"] && ((TravelWish *)self.wish).location)
+	{
+		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"location"];
+		availableMediaCount++;
+	}
+	else if ([self.wish.category isEqualToString:@"Listen"] && ((ListenWish *)self.wish).audio)
+	{
+		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"audio"];
+		availableMediaCount++;
+	}
+	
+	
+	//TODO: change checked button
 //	if ([self.wish.completed boolValue]) {
 //		[self.checkButton setImage[UIImage imageNamed:@"ButtonUncheck"]];
 }
@@ -124,7 +152,8 @@
 	{
 		ListenWish *wish = (ListenWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Artist", wish.artist] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Artist", wish.artist] ,
 														   @[@"Album", wish.album] ,
 														   @[@"Track", wish.title] ,
 														   @[@""] ,
@@ -139,7 +168,8 @@
 	{
 		WatchWish *wish = (WatchWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.title] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Title", wish.title] ,
 														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
 														   @[@""] ,
 														   @[@"Director", wish.director] ,
@@ -155,7 +185,8 @@
 	{
 		ReadWish *wish = (ReadWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Author", wish.author] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Author", wish.author] ,
 														   @[@"Title", wish.title] ,
 														   @[@""] ,
 														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
@@ -169,7 +200,8 @@
 	{
 		AchieveWish *wish = (AchieveWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Category", wish.genre] ,
 														   @[@"Notes", wish.notes] ,
@@ -181,7 +213,8 @@
 	{
 		DoWish *wish = (DoWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Category", wish.genre] ,
 														   @[@"Description", wish.desc] ,
@@ -194,7 +227,8 @@
 	{
 		LearnWish *wish = (LearnWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Category", wish.genre] ,
 														   @[@"Notes", wish.notes] ,
@@ -206,7 +240,8 @@
 	{
 		EatWish *wish = (EatWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Cuisine", wish.genre] ,
 														   @[@"Ingredients", wish.ingredients] ,
@@ -220,7 +255,8 @@
 	{
 		PurchaseWish *wish = (PurchaseWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Manufacturer", wish.manufacturer] ,
 														   @[@"Retailer", wish.retailer] ,
@@ -233,7 +269,8 @@
 	{
 		TravelWish *wish = (TravelWish *)self.wish;
 		
-		self.parameters = [NSMutableArray arrayWithArray:@[@[@"Title", wish.label] ,
+		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@"Title", wish.label] ,
 														   @[@"Place", wish.place] ,
 														   @[@"Point of Interest", wish.poi] ,
 														   @[@"City", wish.city] ,
@@ -257,6 +294,8 @@
 	}
 	[self.parameters removeObjectsInArray:discardedParameters];
 	
+	//TODO: remove double seperators
+	
 	return _parameters;
 }
 
@@ -265,24 +304,29 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	return 2 + [self.parameters count];
+	return (availableMediaCount + 2) + [self.parameters count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
 	if (indexPath.row == 0)
 	{
-		WishImageCell *cell = (WishImageCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishImageCell" forIndexPath:indexPath];
-		
 		if (self.image) {
+			WishImageCell *cell = (WishImageCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishImageCell" forIndexPath:indexPath];
+			
 			cell.image.image = [self imageWithWhiteBorderFromImage:self.image];
 			[cell.image.layer setShadowOffset:CGSizeMake(0, 0)];
 			[cell.image.layer setShadowRadius:1.0];
 			[cell.image.layer setShadowOpacity:0.25];
+			
+			cell.seperator.backgroundColor = [wishesHandler.categories[self.wish.category][@"color"] colorWithAlphaComponent:0.5];
+			
+			cell.backgroundColor = [UIColor clearColor];
+			return cell;
 		}
-		
-		cell.backgroundColor = [UIColor clearColor];
-		return cell;
+		else {
+			return [self emptyCellForIndexPath:indexPath];
+		}
 	}
 	else if (indexPath.row == 1)
 	{
@@ -303,14 +347,58 @@
 			}
 		}
 		
+		cell.seperator.backgroundColor = [wishesHandler.categories[self.wish.category][@"color"] colorWithAlphaComponent:0.5];
+		
 		cell.backgroundColor = [UIColor clearColor];
 		return cell;
+	}
+	else if (indexPath.row == 2)
+	{
+		if ([[self.availableMedia objectForKey:@"location"] boolValue])
+		{
+			WishMapCell *cell = (WishMapCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishMapCell" forIndexPath:indexPath];
+			
+			TravelWish *travelWish = (TravelWish *)self.wish;
+			double latitude = [((NSNumber *)(((NSDictionary *)travelWish.location)[@"latitude"])) doubleValue];
+			double longitude = [((NSNumber *)(((NSDictionary *)travelWish.location)[@"longitude"])) doubleValue];
+			cell.pointAnnotation = [[MKPointAnnotation alloc] init];
+			cell.pointAnnotation.coordinate = CLLocationCoordinate2DMake(latitude, longitude);
+			
+			[cell.mapView addAnnotation:cell.pointAnnotation];
+			
+			cell.mapView.layer.borderColor = [[UIColor whiteColor] CGColor];
+			cell.mapView.layer.borderWidth = 1.0;
+			
+			cell.seperator.backgroundColor = [wishesHandler.categories[self.wish.category][@"color"] colorWithAlphaComponent:0.5];
+			
+			cell.backgroundColor = [UIColor clearColor];
+			return cell;
+		}
+		else {
+			return [self emptyCellForIndexPath:indexPath];
+		}
+	}
+	else if (indexPath.row == 3)
+	{
+		if ([[self.availableMedia objectForKey:@"audio"] boolValue])
+		{
+			WishAudioSampleCell *cell = (WishAudioSampleCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishAudioSampleCell" forIndexPath:indexPath];
+			cell.wish = (ListenWish *)self.wish;
+			
+			cell.seperator.backgroundColor = [wishesHandler.categories[self.wish.category][@"color"] colorWithAlphaComponent:0.5];
+			
+			cell.backgroundColor = [UIColor clearColor];
+			return cell;
+		}
+		else {
+			return [self emptyCellForIndexPath:indexPath];
+		}
 	}
 	else
 	{
 		WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
 		
-		NSArray *parameter = self.parameters[indexPath.row - 2];
+		NSArray *parameter = self.parameters[indexPath.row - (availableMediaCount + 3)];
 		
 		if ([parameter count] > 1) {
 			cell.title.text = parameter[0];
@@ -325,19 +413,49 @@
 	}
 }
 
+- (UITableViewCell *)emptyCellForIndexPath:(NSIndexPath *)indexPath
+{
+	WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
+	cell.title.text = @"";
+	cell.label.text = @"";
+	cell.backgroundColor = [UIColor clearColor];
+	return cell;
+}
+
 - (CGFloat)tableView:(UITableView *)tableView heightForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	if (indexPath.row == 0) {//ImageCell
+	if (indexPath.row == 0) // ImageCell
+	{
 		if (self.image)
 			return 370.0; //TODO: set for 4-inch screens
 		else
 			return self.tableView.rowHeight;
-	} else if (indexPath.row == 1) //RatingCell
-		return 64.0;
-	else if ([self.parameters[indexPath.row - 2] count] == 1) //DetailCell
-		return self.tableView.rowHeight * 0.75;
-	
-	return self.tableView.rowHeight;
+	}
+	else if (indexPath.row == 1) // RatingCell
+	{
+		return 80.0;
+	}
+	else if (indexPath.row == 2) // MapCell
+	{
+		if ([[self.availableMedia objectForKey:@"location"] boolValue])
+			return 164.0;
+		else
+			return 0.0;
+	}
+	else if (indexPath.row == 3) // AudioSampleCell
+	{
+		if ([[self.availableMedia objectForKey:@"audio"] boolValue])
+			return 104.0;
+		else
+			return 0.0;
+	}
+	else if ([self.parameters[indexPath.row - (availableMediaCount + 3)] count] == 1) // seperator DetailCell
+	{
+		return self.tableView.rowHeight / 3.0;
+	}
+		
+	else
+		return self.tableView.rowHeight;
 }
 
 

@@ -212,12 +212,12 @@
 	self.imageView = [[UIImageView alloc] initWithFrame:self.mediaContentView.frame];
 	self.imageView.image = self.image;
 	
-	// Set TapGestureRecognizer to display buttons above image
-	UITapGestureRecognizer *imgTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleButtonsView)];
-    imgTapRecognizer.numberOfTapsRequired = 1;
-    self.imageView.userInteractionEnabled = YES;
-    [self.imageView addGestureRecognizer:imgTapRecognizer];
-	buttonsViewShown = NO;
+//	// Set TapGestureRecognizer to display buttons above image
+//	UITapGestureRecognizer *imgTapRecognizer = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(toggleButtonsView)];
+//    imgTapRecognizer.numberOfTapsRequired = 1;
+//    self.imageView.userInteractionEnabled = YES;
+//    [self.imageView addGestureRecognizer:imgTapRecognizer];
+//	buttonsViewShown = NO;
 	
 	// Insert image
 	imageInserted = YES;
@@ -229,7 +229,7 @@
 		CGRect newFrame = self.imageView.frame;
 		newFrame.size.height = self.image.size.height / 2.0;
 		self.imageView.frame = newFrame;
-		[self.mediaContentView addSubview:self.imageView];
+		[self.mediaContentView insertSubview:self.imageView belowSubview:self.buttonsView];
 		[UIView animateWithDuration:0.5 animations:^{
 			self.imageView.alpha = 1.0;
 		}];
@@ -239,28 +239,28 @@
 		CGRect newFrame = self.imageView.frame;
 		newFrame.size.height = self.image.size.height / 2.0;
 		self.imageView.frame = newFrame;
-		[self.mediaContentView addSubview:self.imageView];
+		[self.mediaContentView insertSubview:self.imageView belowSubview:self.buttonsView];
 	}
 }
 
-- (void)toggleButtonsView
-{
-	if (buttonsViewShown) {
-		self.buttonsView.alpha = 1.0;
-		[UIView animateWithDuration:0.2 animations:^{
-			self.buttonsView.alpha = 0.0;
-		} completion:^(BOOL finished){
-			[self.mediaContentView sendSubviewToBack:self.buttonsView];
-		}];
-	} else {
-		self.buttonsView.alpha = 0.0;
-		[self.mediaContentView bringSubviewToFront:self.buttonsView];
-		[UIView animateWithDuration:0.2 animations:^{
-			self.buttonsView.alpha = 1.0;
-		}];
-	}
-	buttonsViewShown = !buttonsViewShown;
-}
+//- (void)toggleButtonsView
+//{
+//	if (buttonsViewShown) {
+//		self.buttonsView.alpha = 1.0;
+//		[UIView animateWithDuration:0.2 animations:^{
+//			self.buttonsView.alpha = 0.0;
+//		} completion:^(BOOL finished){
+//			[self.mediaContentView sendSubviewToBack:self.buttonsView];
+//		}];
+//	} else {
+//		self.buttonsView.alpha = 0.0;
+//		[self.mediaContentView bringSubviewToFront:self.buttonsView];
+//		[UIView animateWithDuration:0.2 animations:^{
+//			self.buttonsView.alpha = 1.0;
+//		}];
+//	}
+//	buttonsViewShown = !buttonsViewShown;
+//}
 
 - (void)showDetails
 {

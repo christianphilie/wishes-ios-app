@@ -84,7 +84,7 @@
 - (void)increaseTimerCount
 {
 	time++;
-	[self.timerButton setTitle:[NSString stringWithFormat:@"  00:0%d", time] forState:UIControlStateNormal]; //TODO: correctly display time
+	[self.timerLabel setText:[NSString stringWithFormat:@"00:0%d", time]]; //TODO: correctly display time
 }
 
 - (void)viewWillDisappear:(BOOL)animated
@@ -104,13 +104,16 @@
 	}
 }
 
-- (IBAction)timerButtonPressed:(id)sender
+- (IBAction)stopButtonPressed:(id)sender
 {
 	if (audioRecorder.recording)
 	{
 		[audioRecorder stop];
 		[self.timer invalidate];
 	}
+	
+	AddWishViewController *addWishViewController = (AddWishViewController *)[self.navigationController viewControllers][1];
+	[self.navigationController popToViewController:addWishViewController animated:YES];
 }
 
 

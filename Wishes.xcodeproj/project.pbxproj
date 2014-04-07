@@ -16,6 +16,8 @@
 		AA4CD82418F3264700CB09A3 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA4CD82318F3264700CB09A3 /* AVFoundation.framework */; };
 		AA4CD82718F3289400CB09A3 /* AudioRecordingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA4CD82618F3289400CB09A3 /* AudioRecordingViewController.m */; };
 		AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */; };
+		AA76C1E518F3579F0049F294 /* WishMapCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AA76C1E418F3579F0049F294 /* WishMapCell.m */; };
+		AA76C1E818F357B30049F294 /* WishAudioSampleCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AA76C1E718F357B30049F294 /* WishAudioSampleCell.m */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
 		AA89860B18A7C33200F788D1 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860A18A7C33200F788D1 /* CoreGraphics.framework */; };
 		AA89860D18A7C33200F788D1 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860C18A7C33200F788D1 /* UIKit.framework */; };
@@ -100,6 +102,10 @@
 		AA4CD82618F3289400CB09A3 /* AudioRecordingViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AudioRecordingViewController.m; sourceTree = "<group>"; };
 		AA55489318C54FB500939DE7 /* AddWatchWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddWatchWishViewController.h; sourceTree = "<group>"; };
 		AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddWatchWishViewController.m; sourceTree = "<group>"; };
+		AA76C1E318F3579F0049F294 /* WishMapCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishMapCell.h; sourceTree = "<group>"; };
+		AA76C1E418F3579F0049F294 /* WishMapCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishMapCell.m; sourceTree = "<group>"; };
+		AA76C1E618F357B30049F294 /* WishAudioSampleCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishAudioSampleCell.h; sourceTree = "<group>"; };
+		AA76C1E718F357B30049F294 /* WishAudioSampleCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishAudioSampleCell.m; sourceTree = "<group>"; };
 		AA89860518A7C33200F788D1 /* Wishes.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Wishes.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA89860818A7C33200F788D1 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		AA89860A18A7C33200F788D1 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
@@ -397,7 +403,7 @@
 			children = (
 				AA8BAF1718BD3FD400D8FE23 /* WishDetailViewController.h */,
 				AA8BAF1818BD3FD400D8FE23 /* WishDetailViewController.m */,
-				AAD6369218F0C9A100F20D01 /* Cells */,
+				AAD6369218F0C9A100F20D01 /* Cell Types */,
 				AAD6368618F0B86000F20D01 /* UIImage+StackBlur.h */,
 				AAD6368718F0B86000F20D01 /* UIImage+StackBlur.m */,
 			);
@@ -445,7 +451,7 @@
 			name = "Media Addition";
 			sourceTree = "<group>";
 		};
-		AAD6369218F0C9A100F20D01 /* Cells */ = {
+		AAD6369218F0C9A100F20D01 /* Cell Types */ = {
 			isa = PBXGroup;
 			children = (
 				AAD6368018EE380B00F20D01 /* WishDetailCell.h */,
@@ -454,8 +460,12 @@
 				AAD6368A18F0BEA600F20D01 /* WishImageCell.m */,
 				AAB5DB8518F19A8D0088CD7A /* WishRatingCell.h */,
 				AAB5DB8618F19A8D0088CD7A /* WishRatingCell.m */,
+				AA76C1E318F3579F0049F294 /* WishMapCell.h */,
+				AA76C1E418F3579F0049F294 /* WishMapCell.m */,
+				AA76C1E618F357B30049F294 /* WishAudioSampleCell.h */,
+				AA76C1E718F357B30049F294 /* WishAudioSampleCell.m */,
 			);
-			name = Cells;
+			name = "Cell Types";
 			sourceTree = "<group>";
 		};
 		AAED01D618BE024000EF0495 /* List Select */ = {
@@ -568,6 +578,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AA76C1E818F357B30049F294 /* WishAudioSampleCell.m in Sources */,
 				AA13C1CE18D9E93A00C15E97 /* AddMediaWishViewController.m in Sources */,
 				AAD6367F18EE17F500F20D01 /* TravelWish.m in Sources */,
 				AAE7B00D18D9CD0100181AEF /* Wish.m in Sources */,
@@ -595,6 +606,7 @@
 				AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */,
 				AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */,
 				AACD1ED418EC44C800F710CA /* DTCustomColoredAccessory.m in Sources */,
+				AA76C1E518F3579F0049F294 /* WishMapCell.m in Sources */,
 				AAE7B01918D9CD0200181AEF /* ListenWish.m in Sources */,
 				AAD4E29F18DC4CDD00B4937C /* ResultCollectionViewCell.m in Sources */,
 				AA89864618A7C34E00F788D1 /* WishesTableViewController.m in Sources */,

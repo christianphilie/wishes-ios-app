@@ -79,7 +79,6 @@
 {
 	if (self.pointAnnotation && [segue.destinationViewController isKindOfClass:[MapSelectionViewController class]])
 	{
-		NSLog(@"pointAnnotation: %@", self.pointAnnotation);
 		MapSelectionViewController *mapSelectionViewController = (MapSelectionViewController *)segue.destinationViewController;
 		mapSelectionViewController.pointAnnotation = self.pointAnnotation;
 	}

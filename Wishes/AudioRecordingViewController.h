@@ -16,7 +16,7 @@
 
 @property (strong, nonatomic) NSNumber *shouldShowWarning;
 
-- (IBAction)timerButtonPressed:(id)sender;
-@property (weak, nonatomic) IBOutlet UIButton *timerButton;
+- (IBAction)stopButtonPressed:(id)sender;
+@property (weak, nonatomic) IBOutlet UILabel *timerLabel;
 
 @end
