@@ -16,7 +16,7 @@
 }
 
 @property (strong, nonatomic) ListenWish *wish;
-@property (strong, nonatomic) NSURL *audioFileURL;
+@property (strong, nonatomic) NSURL *tempAudioFileURL;
 
 #pragma mark - IBOutlets
 

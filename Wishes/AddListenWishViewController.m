@@ -30,7 +30,7 @@
 {
 	[super viewWillAppear:animated];
 	
-	if (self.audioFileURL)
+	if (self.tempAudioFileURL || self.wish.audio)
 	{
 		self.playButton.hidden = NO;
 		self.stopButton.hidden = NO;
@@ -49,7 +49,7 @@
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
-	if (self.audioFileURL && [segue.destinationViewController isKindOfClass:[AudioRecordingViewController class]])
+	if ((self.tempAudioFileURL || self.wish.audio) && [segue.destinationViewController isKindOfClass:[AudioRecordingViewController class]])
 	{
 		AudioRecordingViewController *audioRecordingViewController = (AudioRecordingViewController *)segue.destinationViewController;
 		audioRecordingViewController.shouldShowWarning = [NSNumber numberWithBool:YES];
@@ -142,6 +142,14 @@
 	self.wish.artist = self.artistField.text;
 	self.wish.album = self.albumField.text;
 	self.wish.title = self.trackField.text;
+	
+	if (self.tempAudioFileURL)
+	{
+		self.wish.audio = [NSData dataWithContentsOfURL:self.tempAudioFileURL];
+		
+		NSError *error;
+		[[[NSFileManager alloc] init] removeItemAtURL:self.tempAudioFileURL error:&error];
+	}
 }
 
 
@@ -169,7 +177,11 @@
 	NSError *error = nil;
 	[audioSession setCategory:AVAudioSessionCategoryPlayback error:&error];
 	
-	audioPlayer = [[AVAudioPlayer alloc] initWithContentsOfURL:self.audioFileURL error:&error];
+	if (self.tempAudioFileURL)
+		audioPlayer = [[AVAudioPlayer alloc] initWithContentsOfURL:self.tempAudioFileURL error:&error];
+	else
+		audioPlayer = [[AVAudioPlayer alloc] initWithData:self.wish.audio error:&error];
+	
 	audioPlayer.delegate = self;
 	
 	if (error)
@@ -177,7 +189,6 @@
 	else {
 		[audioPlayer play];
 		self.playButton.hidden = YES;
-		NSLog(@"play");
 	}
 }
 
@@ -185,12 +196,10 @@
 {
 	[audioPlayer stop];
 	self.playButton.hidden = NO;
-	NSLog(@"stop");
 }
 
 - (void)audioPlayerDidFinishPlaying:(AVAudioPlayer *)player successfully:(BOOL)flag
 {
-	NSLog(@"didFinishPlaying");
 	self.playButton.hidden = NO;
 }
 

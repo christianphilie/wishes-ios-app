@@ -13,5 +13,6 @@
 
 @dynamic album;
 @dynamic artist;
+@dynamic audio;
 
 @end

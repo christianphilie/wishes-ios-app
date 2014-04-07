@@ -71,7 +71,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	
 	// Set LongPressGestureRecognizer to display delete buttons
 	UILongPressGestureRecognizer *longPressGestureRecognizer = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(displayDeleteButton:)];
-    longPressGestureRecognizer.minimumPressDuration = 1.0;
+    longPressGestureRecognizer.minimumPressDuration = 0.75;
     [self.collectionView addGestureRecognizer:longPressGestureRecognizer];
 }
 

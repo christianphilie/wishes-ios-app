@@ -15,5 +15,6 @@
 
 @property (nonatomic, retain) NSString * album;
 @property (nonatomic, retain) NSString * artist;
+@property (nonatomic, retain) NSData * audio;
 
 @end

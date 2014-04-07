@@ -16,6 +16,7 @@
     <entity name="ListenWish" representedClassName="ListenWish" parentEntity="MediaWish" syncable="YES">
         <attribute name="album" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="artist" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="audio" optional="YES" attributeType="Binary" syncable="YES"/>
     </entity>
     <entity name="MediaWish" representedClassName="MediaWish" isAbstract="YES" parentEntity="Wish" syncable="YES">
         <attribute name="iTunesResult" optional="YES" attributeType="Transformable" syncable="YES"/>
@@ -67,7 +68,7 @@
         <element name="DoWish" positionX="79" positionY="72" width="128" height="58"/>
         <element name="EatWish" positionX="223" positionY="144" width="128" height="73"/>
         <element name="LearnWish" positionX="223" positionY="72" width="128" height="60"/>
-        <element name="ListenWish" positionX="279" positionY="-18" width="128" height="73"/>
+        <element name="ListenWish" positionX="279" positionY="-18" width="128" height="88"/>
         <element name="MediaWish" positionX="421" positionY="-135" width="128" height="88"/>
         <element name="PurchaseWish" positionX="79" positionY="146" width="128" height="73"/>
         <element name="ReadWish" positionX="567" positionY="-18" width="128" height="73"/>

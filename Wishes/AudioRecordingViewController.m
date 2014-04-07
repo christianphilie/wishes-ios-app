@@ -100,7 +100,7 @@
 	if (self.audioFileURL)
 	{
 		AddListenWishViewController *addWishViewController = self.navigationController.viewControllers[[self.navigationController.viewControllers count] -1];
-		addWishViewController.audioFileURL = self.audioFileURL;
+		addWishViewController.tempAudioFileURL = self.audioFileURL;
 	}
 }
 
