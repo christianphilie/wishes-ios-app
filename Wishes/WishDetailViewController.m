@@ -56,9 +56,7 @@
 	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 	self.toolbar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
-	for (UIBarButtonItem *item in self.toolbar.items) {
-		item.tintColor = wishesHandler.categories[self.wish.category][@"color"];
-	}
+	
 	
 	if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
 		[self.linkButton setImage:[UIImage imageNamed:@"ButtonBuy"]];
@@ -143,6 +141,13 @@
 			blurredView.alpha = 1.0;
 		}];
 	}
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	[super viewWillDisappear:animated];
+	
+	self.tableView.delegate = nil; // to prevent crash when leaving view controller after having scrolled
 }
 
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView
