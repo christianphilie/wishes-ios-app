@@ -15,10 +15,14 @@
 @property (strong, nonatomic) NSMutableArray *parameters;
 @property (strong, nonatomic) UIImage *image;
 
+
+@property (strong, nonatomic) IBOutlet UIView *backgroundView;
+
 @property (weak, nonatomic) IBOutlet UITableView *tableView;
 @property (weak, nonatomic) IBOutlet UIToolbar *toolbar;
 
 @property (weak, nonatomic) IBOutlet UIBarButtonItem *linkButton;
+@property (weak, nonatomic) IBOutlet UIBarButtonItem *checkButton;
 
 - (IBAction)edit:(id)sender;
 

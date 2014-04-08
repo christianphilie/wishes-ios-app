@@ -36,6 +36,7 @@
 
 @implementation WishDetailViewController
 {
+	//TODO: use sections instead of complicated cell counting
 	int availableMediaCount;
 }
 
@@ -80,9 +81,8 @@
 	}
 	
 	
-	//TODO: change checked button
-//	if ([self.wish.completed boolValue]) {
-//		[self.checkButton setImage[UIImage imageNamed:@"ButtonUncheck"]];
+	if ([self.wish.completed boolValue])
+		[self.checkButton setImage:[UIImage imageNamed:@"ButtonUncheck"]];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -96,13 +96,28 @@
 	
 	// build grey background
 	self.tableView.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.2];
+
+	/*
+	// blur using UIToolbar
+	if (self.image)
+	{
+		CGRect contentFrame = self.tableView.frame;
+		contentFrame.origin = CGPointMake(0.0, 0.0);
+		
+		UIImageView *backgroundImageView = [[UIImageView alloc] initWithFrame:contentFrame];
+		backgroundImageView.contentMode = UIViewContentModeScaleAspectFill;
+		backgroundImageView.image = self.image;
+		[self.backgroundView insertSubview:backgroundImageView atIndex:0];
+		
+		UIToolbar *blurView = [[UIToolbar alloc] init];
+		self.tableView.backgroundView = blurView;
+	}
+	 */
 	
 	if (self.image && self.tableView.backgroundView)
 	{
 		UIImageView *blurImageView = (UIImageView *)(((UIView *)self.tableView.backgroundView).subviews[[((UIView *)self.tableView.backgroundView).subviews count] -2]);
-		[UIView animateWithDuration:0.25 animations:^{
-			blurImageView.image = [self.image stackBlur:50.0];
-		}];
+		blurImageView.image = [self.image stackBlur:50.0];
 	}
 }
 
@@ -126,6 +141,7 @@
 		blurImageView.image = [self.image stackBlur:50.0];
 		blurImageView.contentMode = UIViewContentModeScaleAspectFill;
 		[blurredView insertSubview:blurImageView belowSubview:greyOverlay];
+		
 		
 		blurredView.alpha = 0.0;
 		self.tableView.backgroundView = blurredView;
@@ -438,14 +454,14 @@
 	else if (indexPath.row == 2) // MapCell
 	{
 		if ([[self.availableMedia objectForKey:@"location"] boolValue])
-			return 164.0;
+			return 288.0;
 		else
 			return 0.0;
 	}
 	else if (indexPath.row == 3) // AudioSampleCell
 	{
 		if ([[self.availableMedia objectForKey:@"audio"] boolValue])
-			return 104.0;
+			return 80.0;
 		else
 			return 0.0;
 	}
@@ -522,6 +538,7 @@
 	else
 	{
 		self.wish.completed = [NSNumber numberWithBool:NO];
+		[self.checkButton setImage:[UIImage imageNamed:@"ButtonCheck"]];
 	}
 	
 	[appDelegate saveContext];

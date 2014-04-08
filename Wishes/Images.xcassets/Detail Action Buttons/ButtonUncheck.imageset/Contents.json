@@ -2,13 +2,12 @@
   "images" : [
     {
       "idiom" : "universal",
-      "scale" : "1x",
-      "filename" : "TabIconStar.png"
+      "scale" : "1x"
     },
     {
       "idiom" : "universal",
       "scale" : "2x",
-      "filename" : "TabIconStar@2x.png"
+      "filename" : "ButtonUncheck.png"
     }
   ],
   "info" : {
