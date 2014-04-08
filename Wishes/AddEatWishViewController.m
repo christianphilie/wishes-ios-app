@@ -104,6 +104,4 @@
 	[super pastePasteboardContent:sender];
 }
 
-
-
 @end

@@ -129,6 +129,7 @@ NSString *navigationTitle;
 			}
 			else {
 				self.navigationItem.title = @"No Results";
+				[self.activityIndicator stopAnimating];
 			}
 			
 		}
@@ -172,6 +173,7 @@ NSString *navigationTitle;
 			}
 			else {
 				self.navigationItem.title = @"No Results";
+				[self.activityIndicator stopAnimating];
 			}
 		}
 	}

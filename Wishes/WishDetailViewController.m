@@ -92,7 +92,7 @@
 			UIView *blurredView = [[UIView alloc] init];
 			
 			CGRect contentFrame = self.tableView.frame;
-			contentFrame = CGRectMake(contentFrame.origin.x, contentFrame.origin.y, contentFrame.size.width, [self.tableViewFullHeight floatValue] * 1.5);
+			contentFrame = CGRectMake(contentFrame.origin.x, contentFrame.origin.y, contentFrame.size.width, [self.tableViewFullHeight floatValue] * 1.75);
 			
 			UIView *greyOverlay = [[UIView alloc] initWithFrame:contentFrame];
 			[greyOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
@@ -309,7 +309,7 @@
 	else if ([self.wish.category isEqualToString:@"Eat"])
 	{
 		EatWish *wish = (EatWish *)self.wish;
-		
+		NSLog(@"EatWish: %@", wish);
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
 														   @[@""] ,
 														   @[@"Title", wish.label] ,
@@ -326,7 +326,7 @@
 	else if ([self.wish.category isEqualToString:@"Purchase"])
 	{
 		PurchaseWish *wish = (PurchaseWish *)self.wish;
-		
+		NSLog(@"PurchaseWish: %@", wish);
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
 														   @[@""] ,
 														   @[@"Title", wish.label] ,
@@ -405,21 +405,7 @@
 		WishRatingCell *cell = (WishRatingCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishRatingCell" forIndexPath:indexPath];
 		
 		cell.wish = self.wish;
-		
-		for (int i = 1; i <= [self.wish.rating intValue]; i++) {
-			UIButton *button = (UIButton *)[cell.ratingView viewWithTag:i];
-			[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@", self.wish.category]] forState:UIControlStateNormal];
-			if (i == 6) {
-				[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@Big", self.wish.category]] forState:UIControlStateNormal];
-			}
-		}
-		for (int i = [self.wish.rating intValue] + 1; i <= 6; i++) {
-			UIButton *button = (UIButton *)[cell.ratingView viewWithTag:i];
-			[button setImage:[UIImage imageNamed:@"DotWhite"] forState:UIControlStateNormal];
-			if (i == 6) {
-				[button setImage:[UIImage imageNamed:@"DotWhiteBig"] forState:UIControlStateNormal];
-			}
-		}
+		[cell changeRating:self.wish.rating];
 		
 		cell.seperator.backgroundColor = [wishesHandler.categories[self.wish.category][@"color"] colorWithAlphaComponent:0.5];
 		
