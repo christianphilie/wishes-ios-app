@@ -147,12 +147,31 @@
 		if ([parameter count] == 1)
 			height += self.tableView.rowHeight / 2.0;
 		else
-			height += self.tableView.rowHeight;
+		{
+			NSString *text = parameter[1];
+			
+			CGSize constraint = CGSizeMake(175.0f, 10000.0f);
+			
+			NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
+			paragraphStyle.lineBreakMode = NSLineBreakByWordWrapping;
+			
+			CGRect textRec = [text boundingRectWithSize:constraint options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:16.0f], NSParagraphStyleAttributeName:paragraphStyle} context:nil];
+			
+			height += ceil(MAX(textRec.size.height, self.tableView.rowHeight));
+		}
 	}
-	if (self.image) height += 370.0; //TODO: set for 4-inch screens
+	
+	if (self.image)
+		height += 370.0; //TODO: set for 4-inch screens
+	
 	height += 80.0;
-	if ([[self.availableMedia objectForKey:@"location"] boolValue]) height += 288.0;
-	if ([[self.availableMedia objectForKey:@"audio"] boolValue]) height += 80.0;
+	
+	if ([[self.availableMedia objectForKey:@"location"] boolValue])
+		height += 288.0;
+	
+	if ([[self.availableMedia objectForKey:@"audio"] boolValue])
+		height += 80.0;
+	
 	
 	self.tableViewFullHeight = [NSNumber numberWithFloat:height];
 	
@@ -508,9 +527,20 @@
 	{
 		return self.tableView.rowHeight / 2.0;
 	}
+	else // DetailCell with custom height based on content
+	{
+		NSString *text = self.parameters[indexPath.row - [self.availableMedia count]][1];
 		
-	else
-		return self.tableView.rowHeight;
+		CGSize constraint = CGSizeMake(175.0f, 10000.0f);
+		
+		NSMutableParagraphStyle *paragraphStyle = [[NSMutableParagraphStyle alloc] init];
+		paragraphStyle.lineBreakMode = NSLineBreakByWordWrapping;
+		
+		CGRect textRec = [text boundingRectWithSize:constraint options:NSStringDrawingUsesLineFragmentOrigin attributes:@{NSFontAttributeName:[UIFont systemFontOfSize:16.0f], NSParagraphStyleAttributeName:paragraphStyle} context:nil];
+		
+		return ceil(MAX(textRec.size.height, self.tableView.rowHeight));
+	}
+		
 }
 
 

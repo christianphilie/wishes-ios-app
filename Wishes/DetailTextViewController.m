@@ -23,12 +23,12 @@
 	[self.detailTextView setText:self.detailText];
 }
 
-- (void)viewWillAppear:(BOOL)animated
-{
-	[super viewWillAppear:animated];
-	
-	[self.detailTextView becomeFirstResponder];
-}
+//- (void)viewWillAppear:(BOOL)animated
+//{
+//	[super viewWillAppear:animated];
+//	
+//	[self.detailTextView becomeFirstResponder];
+//}
 
 - (void)viewWillDisappear:(BOOL)animated
 {
@@ -46,11 +46,20 @@
 	
 }
 
-- (void)didReceiveMemoryWarning
+- (void)textViewDidBeginEditing:(UITextView *)textView
 {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+	CGRect frame = textView.frame;
+    frame.size.height = 260;
+	[UIView animateWithDuration:1.0 animations:^{
+		textView.frame = frame;
+	}];
 }
 
+- (void)textViewDidEndEditing:(UITextView *)textView
+{
+    CGRect frame = textView.frame;
+    frame.size.height = 480;
+	textView.frame = frame;
+}
 
 @end
