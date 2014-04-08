@@ -31,6 +31,8 @@
 @interface WishDetailViewController ()
 
 @property (strong, nonatomic) NSMutableDictionary *availableMedia;
+@property (strong, nonatomic) UIImageView *blurImageView;
+@property (strong, nonatomic) NSNumber *tableViewFullHeight;
 
 @end
 
@@ -85,6 +87,15 @@
 		[self.checkButton setImage:[UIImage imageNamed:@"ButtonUncheck"]];
 }
 
+- (void)didReceiveMemoryWarning
+{
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+
+#pragma mark - Blurred scrolling background & Layout
+
 - (void)viewWillAppear:(BOOL)animated
 {
 	[super viewWillAppear:animated];
@@ -96,23 +107,6 @@
 	
 	// build grey background
 	self.tableView.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.2];
-
-	/*
-	// blur using UIToolbar
-	if (self.image)
-	{
-		CGRect contentFrame = self.tableView.frame;
-		contentFrame.origin = CGPointMake(0.0, 0.0);
-		
-		UIImageView *backgroundImageView = [[UIImageView alloc] initWithFrame:contentFrame];
-		backgroundImageView.contentMode = UIViewContentModeScaleAspectFill;
-		backgroundImageView.image = self.image;
-		[self.backgroundView insertSubview:backgroundImageView atIndex:0];
-		
-		UIToolbar *blurView = [[UIToolbar alloc] init];
-		self.tableView.backgroundView = blurView;
-	}
-	 */
 	
 	if (self.image && self.tableView.backgroundView)
 	{
@@ -131,16 +125,16 @@
 		UIView *blurredView = [[UIView alloc] init];
 		
 		CGRect contentFrame = self.tableView.frame;
-		contentFrame.origin = CGPointMake(0.0, 0.0);
+		contentFrame = CGRectMake(contentFrame.origin.x, contentFrame.origin.y, contentFrame.size.width, [self.tableViewFullHeight floatValue] * 1.5);
 		
 		UIView *greyOverlay = [[UIView alloc] initWithFrame:contentFrame];
 		[greyOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
 		[blurredView addSubview:greyOverlay];
 		
-		UIImageView *blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
-		blurImageView.image = [self.image stackBlur:50.0];
-		blurImageView.contentMode = UIViewContentModeScaleAspectFill;
-		[blurredView insertSubview:blurImageView belowSubview:greyOverlay];
+		self.blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
+		self.blurImageView.image = [self.image stackBlur:50.0];
+		self.blurImageView.contentMode = UIViewContentModeScaleAspectFill;
+		[blurredView insertSubview:self.blurImageView belowSubview:greyOverlay];
 		
 		
 		blurredView.alpha = 0.0;
@@ -151,11 +145,46 @@
 	}
 }
 
-- (void)didReceiveMemoryWarning
+- (void)scrollViewDidScroll:(UIScrollView *)scrollView
 {
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
+	float navigationBarHeight = self.navigationController.navigationBar.frame.size.height;
+	float offset = scrollView.contentOffset.y + navigationBarHeight;
+	float ratio = self.blurImageView.frame.size.height / [self.tableViewFullHeight floatValue];
+	
+	CGRect newFrame = self.blurImageView.frame;
+	newFrame = CGRectMake(newFrame.origin.x,
+						  (- navigationBarHeight - (offset) * ratio),
+						  newFrame.size.width,
+						  newFrame.size.height);
+	self.blurImageView.frame = newFrame;
 }
+
+- (NSNumber *)tableViewFullHeight
+{
+	if (_tableViewFullHeight != nil) {
+        return _tableViewFullHeight;
+    }
+	
+	float height = 0.0;
+	
+	for (NSArray *parameter in self.parameters) {
+		if ([parameter count] == 1)
+			height += self.tableView.rowHeight / 3.0;
+		else
+			height += self.tableView.rowHeight;
+	}
+	if (self.image) height += 370.0; //TODO: set for 4-inch screens
+	height += 80.0;
+	if ([[self.availableMedia objectForKey:@"location"] boolValue]) height += 288.0;
+	if ([[self.availableMedia objectForKey:@"audio"] boolValue]) height += 80.0;
+	
+	self.tableViewFullHeight = [NSNumber numberWithFloat:height];
+	
+	return self.tableViewFullHeight;
+}
+
+
+#pragma mark - Table view data source & delegate
 
 - (NSArray *)parameters
 {
@@ -314,9 +343,6 @@
 	
 	return _parameters;
 }
-
-
-#pragma mark - Table View data source & delegate
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
