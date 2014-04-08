@@ -37,17 +37,11 @@
 @end
 
 @implementation WishDetailViewController
-{
-	//TODO: use sections instead of complicated cell counting
-	int availableMediaCount;
-}
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view.
-
-	self.navigationItem.title = self.wish.category;
 	
 	// create margin at TableView's bottom
 	UIEdgeInsets tableInsets = self.tableView.contentInset;
@@ -57,29 +51,8 @@
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 	self.toolbar.tintColor = wishesHandler.categories[self.wish.category][@"color"];
 	
-	
 	if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
 		[self.linkButton setImage:[UIImage imageNamed:@"ButtonBuy"]];
-	
-	// TODO: use enum instead
-	availableMediaCount = 0;
-	self.availableMedia = [[NSMutableDictionary alloc] initWithDictionary:@{@"image": [NSNumber numberWithBool:NO] , @"location": [NSNumber numberWithBool:NO] , @"audio": [NSNumber numberWithBool:NO]}];
-	if (self.image)
-	{
-		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"image"];
-		availableMediaCount++;
-	}
-	if ([self.wish.category isEqualToString:@"Travel"] && ((TravelWish *)self.wish).location)
-	{
-		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"location"];
-		availableMediaCount++;
-	}
-	else if ([self.wish.category isEqualToString:@"Listen"] && ((ListenWish *)self.wish).audio)
-	{
-		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"audio"];
-		availableMediaCount++;
-	}
-	
 	
 	if ([self.wish.completed boolValue])
 		[self.checkButton setImage:[UIImage imageNamed:@"ButtonUncheck"]];
@@ -99,6 +72,9 @@
 	[super viewWillAppear:animated];
 	
 	self.tableView.delegate = self;
+	
+	self.parameters = nil;
+	self.availableMedia = nil;
 	
 	self.navigationItem.title = self.wish.label;
 	self.image = [UIImage imageWithData:self.wish.image];
@@ -169,7 +145,7 @@
 	
 	for (NSArray *parameter in self.parameters) {
 		if ([parameter count] == 1)
-			height += self.tableView.rowHeight / 3.0;
+			height += self.tableView.rowHeight / 2.0;
 		else
 			height += self.tableView.rowHeight;
 	}
@@ -186,6 +162,29 @@
 
 #pragma mark - Table view data source & delegate
 
+- (NSMutableDictionary *)availableMedia
+{
+	if (_availableMedia != nil) {
+        return _availableMedia;
+    }
+	
+	self.availableMedia = [[NSMutableDictionary alloc] initWithDictionary:@{@"image": [NSNumber numberWithBool:NO] , @"location": [NSNumber numberWithBool:NO] , @"audio": [NSNumber numberWithBool:NO]}]; // TODO: use enum instead
+	if (self.image)
+	{
+		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"image"];
+	}
+	if ([self.wish.category isEqualToString:@"Travel"] && ((TravelWish *)self.wish).location)
+	{
+		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"location"];
+	}
+	else if ([self.wish.category isEqualToString:@"Listen"] && ((ListenWish *)self.wish).audio)
+	{
+		[self.availableMedia setObject:[NSNumber numberWithBool:YES] forKey:@"audio"];
+	}
+	
+	return _availableMedia;
+}
+
 - (NSArray *)parameters
 {
 	if (_parameters != nil) {
@@ -198,6 +197,7 @@
 		ListenWish *wish = (ListenWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Artist", wish.artist] ,
 														   @[@"Album", wish.album] ,
 														   @[@"Track", wish.title] ,
@@ -214,12 +214,14 @@
 		WatchWish *wish = (WatchWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Title", wish.title] ,
 														   @[@"Year", [NSString stringWithFormat:@"%@", wish.year]] ,
 														   @[@""] ,
 														   @[@"Director", wish.director] ,
 														   @[@"Producer", wish.producer] ,
 														   @[@"Actors", wish.actors] ,
+														   @[@""] ,
 														   @[@"Genre", wish.genre] ,
 														   @[@"Quote", wish.quote] ,
 														   @[@""] ,
@@ -231,6 +233,7 @@
 		ReadWish *wish = (ReadWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Author", wish.author] ,
 														   @[@"Title", wish.title] ,
 														   @[@""] ,
@@ -246,6 +249,7 @@
 		AchieveWish *wish = (AchieveWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Category", wish.genre] ,
@@ -259,6 +263,7 @@
 		DoWish *wish = (DoWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Category", wish.genre] ,
@@ -273,6 +278,7 @@
 		LearnWish *wish = (LearnWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Category", wish.genre] ,
@@ -286,9 +292,11 @@
 		EatWish *wish = (EatWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Cuisine", wish.genre] ,
+														   @[@""] ,
 														   @[@"Ingredients", wish.ingredients] ,
 														   @[@"Recipe", wish.recipe] ,
 														   @[@"Notes", wish.desc] ,
@@ -301,10 +309,12 @@
 		PurchaseWish *wish = (PurchaseWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Title", wish.label] ,
 														   @[@""] ,
 														   @[@"Manufacturer", wish.manufacturer] ,
 														   @[@"Retailer", wish.retailer] ,
+														   @[@""] ,
 														   @[@"Description", wish.desc] ,
 														   @[@""] ,
 														   @[@"Recommended By", wish.recommendedBy]
@@ -315,6 +325,7 @@
 		TravelWish *wish = (TravelWish *)self.wish;
 		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
+														   @[@""] ,
 														   @[@"Title", wish.label] ,
 														   @[@"Place", wish.place] ,
 														   @[@"Point of Interest", wish.poi] ,
@@ -346,7 +357,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	return (availableMediaCount + 4) + [self.parameters count];
+	return [self.availableMedia count] + [self.parameters count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -442,7 +453,7 @@
 	{
 		WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
 		
-		NSArray *parameter = self.parameters[indexPath.row - (availableMediaCount + 4)];
+		NSArray *parameter = self.parameters[indexPath.row - [self.availableMedia count]];
 		
 		if ([parameter count] > 1) {
 			cell.title.text = parameter[0];
@@ -493,7 +504,7 @@
 		else
 			return 0.0;
 	}
-	else if ([self.parameters[indexPath.row - (availableMediaCount + 4)] count] == 1) // seperator DetailCell
+	else if ([self.parameters[indexPath.row - [self.availableMedia count]] count] == 1) // seperator DetailCell
 	{
 		return self.tableView.rowHeight / 2.0;
 	}

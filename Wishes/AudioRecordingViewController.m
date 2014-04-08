@@ -111,9 +111,6 @@
 		[audioRecorder stop];
 		[self.timer invalidate];
 	}
-	
-	AddWishViewController *addWishViewController = (AddWishViewController *)[self.navigationController viewControllers][1];
-	[self.navigationController popToViewController:addWishViewController animated:YES];
 }
 
 

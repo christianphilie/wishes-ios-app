@@ -23,6 +23,13 @@
 	[self.detailTextView setText:self.detailText];
 }
 
+- (void)viewWillAppear:(BOOL)animated
+{
+	[super viewWillAppear:animated];
+	
+	[self.detailTextView becomeFirstResponder];
+}
+
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[super viewWillDisappear:animated];

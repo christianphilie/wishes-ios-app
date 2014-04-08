@@ -15,7 +15,6 @@
 @property (strong, nonatomic) NSMutableArray *parameters;
 @property (strong, nonatomic) UIImage *image;
 
-
 @property (strong, nonatomic) IBOutlet UIView *backgroundView;
 
 @property (weak, nonatomic) IBOutlet UITableView *tableView;
