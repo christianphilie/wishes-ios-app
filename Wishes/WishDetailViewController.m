@@ -98,6 +98,8 @@
 {
 	[super viewWillAppear:animated];
 	
+	self.tableView.delegate = self;
+	
 	self.navigationItem.title = self.wish.label;
 	self.image = [UIImage imageWithData:self.wish.image];
 	
@@ -106,40 +108,33 @@
 	// build grey background
 	self.tableView.backgroundColor = [UIColor colorWithWhite:0.0 alpha:0.2];
 	
-	if (self.image && self.tableView.backgroundView)
+	if (self.wish.thumbnail)
 	{
-		UIImageView *blurImageView = (UIImageView *)(((UIView *)self.tableView.backgroundView).subviews[[((UIView *)self.tableView.backgroundView).subviews count] -2]);
-		blurImageView.image = [self.image stackBlur:50.0];
-	}
-}
-
-- (void)viewDidAppear:(BOOL)animated
-{
-	[super viewDidAppear:animated];
-	
-	if (self.image && !self.tableView.backgroundView)
-	{
-		// build blurred background
-		UIView *blurredView = [[UIView alloc] init];
+		if (!self.tableView.backgroundView)
+		{
+			// build blurred background
+			UIView *blurredView = [[UIView alloc] init];
+			
+			CGRect contentFrame = self.tableView.frame;
+			contentFrame = CGRectMake(contentFrame.origin.x, contentFrame.origin.y, contentFrame.size.width, [self.tableViewFullHeight floatValue] * 1.5);
+			
+			UIView *greyOverlay = [[UIView alloc] initWithFrame:contentFrame];
+			[greyOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
+			[blurredView addSubview:greyOverlay];
+			
+			self.blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
+			self.blurImageView.image = [[UIImage imageWithData:self.wish.thumbnail] stackBlur:12.5];
+			self.blurImageView.contentMode = UIViewContentModeScaleAspectFill;
+			[blurredView insertSubview:self.blurImageView belowSubview:greyOverlay];
+			
+			self.tableView.backgroundView = blurredView;
+		}
+		else
+		{
+			// just update the background image
+			self.blurImageView.image = [[UIImage imageWithData:self.wish.thumbnail] stackBlur:12.5];
+		}
 		
-		CGRect contentFrame = self.tableView.frame;
-		contentFrame = CGRectMake(contentFrame.origin.x, contentFrame.origin.y, contentFrame.size.width, [self.tableViewFullHeight floatValue] * 1.5);
-		
-		UIView *greyOverlay = [[UIView alloc] initWithFrame:contentFrame];
-		[greyOverlay setBackgroundColor:[UIColor colorWithWhite:0.0 alpha:0.2]];
-		[blurredView addSubview:greyOverlay];
-		
-		self.blurImageView = [[UIImageView alloc] initWithFrame:contentFrame];
-		self.blurImageView.image = [self.image stackBlur:50.0];
-		self.blurImageView.contentMode = UIViewContentModeScaleAspectFill;
-		[blurredView insertSubview:self.blurImageView belowSubview:greyOverlay];
-		
-		
-		blurredView.alpha = 0.0;
-		self.tableView.backgroundView = blurredView;
-		[UIView animateWithDuration:0.25 animations:^{
-			blurredView.alpha = 1.0;
-		}];
 	}
 }
 
@@ -351,7 +346,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	return (availableMediaCount + 2) + [self.parameters count];
+	return (availableMediaCount + 4) + [self.parameters count];
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
@@ -447,7 +442,7 @@
 	{
 		WishDetailCell *cell = (WishDetailCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishDetailCell" forIndexPath:indexPath];
 		
-		NSArray *parameter = self.parameters[indexPath.row - (availableMediaCount + 3)];
+		NSArray *parameter = self.parameters[indexPath.row - (availableMediaCount + 4)];
 		
 		if ([parameter count] > 1) {
 			cell.title.text = parameter[0];
@@ -498,9 +493,9 @@
 		else
 			return 0.0;
 	}
-	else if ([self.parameters[indexPath.row - (availableMediaCount + 3)] count] == 1) // seperator DetailCell
+	else if ([self.parameters[indexPath.row - (availableMediaCount + 4)] count] == 1) // seperator DetailCell
 	{
-		return self.tableView.rowHeight / 3.0;
+		return self.tableView.rowHeight / 2.0;
 	}
 		
 	else
