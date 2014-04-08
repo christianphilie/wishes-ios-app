@@ -60,7 +60,7 @@
                                                         <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                                     </state>
                                                     <connections>
-                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="AKy-8A-OFR"/>
+                                                        <action selector="starPressed:" destination="yHR-5v-YBR" eventType="touchUpInside" id="Upj-mI-w6J"/>
                                                     </connections>
                                                 </button>
                                                 <button opaque="NO" tag="2" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="nwO-H5-05A">
@@ -70,7 +70,7 @@
                                                         <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                                     </state>
                                                     <connections>
-                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="g1i-2n-b0d"/>
+                                                        <action selector="starPressed:" destination="yHR-5v-YBR" eventType="touchUpInside" id="1QD-xE-JRG"/>
                                                     </connections>
                                                 </button>
                                                 <button opaque="NO" tag="3" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fb8-KA-6ss">
@@ -80,7 +80,7 @@
                                                         <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                                     </state>
                                                     <connections>
-                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="mKa-j7-MuM"/>
+                                                        <action selector="starPressed:" destination="yHR-5v-YBR" eventType="touchUpInside" id="IW2-pM-SiT"/>
                                                     </connections>
                                                 </button>
                                                 <button opaque="NO" tag="4" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hCY-6t-HqQ">
@@ -90,7 +90,7 @@
                                                         <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                                     </state>
                                                     <connections>
-                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="qhk-Oe-S1U"/>
+                                                        <action selector="starPressed:" destination="yHR-5v-YBR" eventType="touchUpInside" id="A2N-3v-P8I"/>
                                                     </connections>
                                                 </button>
                                                 <button opaque="NO" tag="5" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="R2o-5U-jvD">
@@ -100,7 +100,7 @@
                                                         <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                                     </state>
                                                     <connections>
-                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="TMb-h6-LeS"/>
+                                                        <action selector="starPressed:" destination="yHR-5v-YBR" eventType="touchUpInside" id="E80-Tj-h9M"/>
                                                     </connections>
                                                 </button>
                                                 <button opaque="NO" tag="6" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="jJY-7c-pPM">
@@ -110,7 +110,7 @@
                                                         <color key="titleShadowColor" white="0.5" alpha="1" colorSpace="calibratedWhite"/>
                                                     </state>
                                                     <connections>
-                                                        <action selector="starPressed:" destination="qBw-31-ear" eventType="touchDown" id="N4L-Z1-OnX"/>
+                                                        <action selector="starPressed:" destination="yHR-5v-YBR" eventType="touchUpInside" id="r5q-0c-1Oj"/>
                                                     </connections>
                                                 </button>
                                                 <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="OdX-t4-sYq">

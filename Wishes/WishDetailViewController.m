@@ -348,6 +348,8 @@
 	{
 		WishRatingCell *cell = (WishRatingCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishRatingCell" forIndexPath:indexPath];
 		
+		cell.wish = self.wish;
+		
 		for (int i = 1; i <= [self.wish.rating intValue]; i++) {
 			UIButton *button = (UIButton *)[cell.ratingView viewWithTag:i];
 			[button setImage:[UIImage imageNamed:[NSString stringWithFormat:@"Star%@", self.wish.category]] forState:UIControlStateNormal];
@@ -475,7 +477,7 @@
 }
 
 
-#pragma mark - IBActions
+#pragma mark - Editing
 
 - (IBAction)edit:(id)sender
 {	
@@ -483,6 +485,9 @@
 	addWishViewController.wishToEdit = self.wish;
 	[self.navigationController pushViewController:addWishViewController animated:YES];
 }
+
+
+#pragma mark - Toolbar Actions
 
 - (IBAction)deletePressed:(id)sender
 {
