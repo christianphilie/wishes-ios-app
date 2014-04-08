@@ -326,7 +326,7 @@
 	else if ([self.wish.category isEqualToString:@"Purchase"])
 	{
 		PurchaseWish *wish = (PurchaseWish *)self.wish;
-		NSLog(@"PurchaseWish: %@", wish);
+		
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
 														   @[@""] ,
 														   @[@"Title", wish.label] ,
@@ -425,6 +425,8 @@
 			cell.pointAnnotation.coordinate = CLLocationCoordinate2DMake(latitude, longitude);
 			
 			[cell.mapView addAnnotation:cell.pointAnnotation];
+			CLLocationCoordinate2D coordinates = CLLocationCoordinate2DMake(cell.pointAnnotation.coordinate.latitude, cell.pointAnnotation.coordinate.longitude);
+			[cell.mapView setCenterCoordinate:coordinates animated:NO];
 			
 			cell.mapView.layer.borderColor = [[UIColor whiteColor] CGColor];
 			cell.mapView.layer.borderWidth = 1.0;
@@ -572,6 +574,10 @@
 
 - (IBAction)linkPressed:(id)sender
 {
+	
+	if (! self.wish.link)
+		return;
+	
 	NSMutableString *link = [NSMutableString stringWithString:self.wish.link];
 	
 	if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])

@@ -61,6 +61,7 @@
 		[[sender presentingViewController] dismissViewControllerAnimated:YES completion:nil];
 	}
 	
+	NSLog(@"saveWish: %@", wish);
 	[appDelegate saveContext];
 }
 

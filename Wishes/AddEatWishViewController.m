@@ -83,6 +83,7 @@
 	[super prepareWishForSave];
 	
 	self.wish.label = self.mainField.text;
+	self.wish.genre = self.cuisineField.text;
 	self.wish.ingredients = self.ingredientsLabel.text;
 	self.wish.recipe = self.recipeLabel.text;
 	self.wish.desc = self.notesLabel.text;

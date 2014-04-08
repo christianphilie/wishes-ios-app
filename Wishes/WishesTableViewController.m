@@ -224,9 +224,9 @@
 		cell.altImageView.image = [UIImage imageNamed:wish.category];
 	}
 	
-	[view.layer setShadowOffset:CGSizeMake(0, 0)];
-	[view.layer setShadowRadius:1.0];
-	[view.layer setShadowOpacity:0.25];
+//	[view.layer setShadowOffset:CGSizeMake(0, 0)];
+//	[view.layer setShadowRadius:1.0];
+//	[view.layer setShadowOpacity:0.25];
 	
 	if ([wish.completed boolValue])
 		cell.completedOverlay.hidden = NO;

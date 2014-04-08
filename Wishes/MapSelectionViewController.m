@@ -21,8 +21,12 @@
     // Do any additional setup after loading the view.
 	
 	
-	if (self.pointAnnotation)
+	if (self.pointAnnotation){
 		[self.mapView addAnnotation:self.pointAnnotation];
+		CLLocationCoordinate2D coordinates = CLLocationCoordinate2DMake(self.pointAnnotation.coordinate.latitude, self.pointAnnotation.coordinate.longitude);
+		[self.mapView setCenterCoordinate:coordinates animated:YES];
+	}
+		
 	else
 		self.pointAnnotation = [[MKPointAnnotation alloc] init];
 	
