@@ -129,7 +129,7 @@
 	
 	CGRect newFrame = self.blurImageView.frame;
 	newFrame = CGRectMake(newFrame.origin.x,
-						  (- navigationBarHeight - (offset) * ratio),
+						  (- (navigationBarHeight + offset) * ratio),
 						  newFrame.size.width,
 						  newFrame.size.height);
 	self.blurImageView.frame = newFrame;
