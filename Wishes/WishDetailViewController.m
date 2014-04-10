@@ -592,7 +592,6 @@
 		link = [NSMutableString stringWithFormat:@"http://www.google.com/search?&q=%@+%@", self.wish.category, self.wish.label];
 	}
 	
-	NSLog(@"link: %@", link);
 	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:[link stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]]];
 }
 
