@@ -143,6 +143,9 @@
 	self.wish.album = self.albumField.text;
 	self.wish.title = self.trackField.text;
 	
+	self.wish.link = self.iTunesResult[@"collectionViewUrl"]; //TODO: use affiliate link
+	NSLog(@"self.iTunesResult[@collectionViewUrl]: %@", self.iTunesResult[@"collectionViewUrl"]);
+	
 	if (self.tempAudioFileURL)
 	{
 		self.wish.audio = [NSData dataWithContentsOfURL:self.tempAudioFileURL];

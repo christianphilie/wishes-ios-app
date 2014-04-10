@@ -111,6 +111,9 @@
 	
 	self.wish.author = self.authorField.text;
 	self.wish.title = self.titleField.text;
+	
+	self.wish.link = self.iTunesResult[@"trackViewUrl"]; //TODO: use affiliate link
+	NSLog(@"self.iTunesResult[@trackViewUrl]: %@", self.iTunesResult[@"trackViewUrl"]);
 }
 
 

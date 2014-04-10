@@ -238,6 +238,7 @@ NSString *navigationTitle;
 	
 	if ([self.iTunesResults count] > 0) {
 		[addWishViewController setSelectedResult:self.iTunesResults[indexPath.row]];
+		NSLog(@"selected iTunesResult: %@", self.iTunesResults[indexPath.row]);
 	} else if ([self.wikimediaImages count] > 0) {
 		[addWishViewController setSelectedResultImage:self.wikimediaImages[indexPath.row]];
 	}

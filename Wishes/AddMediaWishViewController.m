@@ -78,7 +78,6 @@
 	[super prepareWishForSave];
 	
 	self.wish.iTunesResult = self.iTunesResult;
-	self.wish.link = self.iTunesResult[@"collectionViewUrl"]; //TODO: use affiliate link
 	
 	if (![self.yearField.text isEqualToString:@""])
 		self.wish.year = [NSNumber numberWithInteger:[self.yearField.text integerValue]];

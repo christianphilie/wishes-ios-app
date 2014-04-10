@@ -108,6 +108,9 @@
 	self.wish.director = self.directorField.text;
 	self.wish.producer = self.producerField.text;
 	self.wish.actors = self.actorField.text;
+	
+	self.wish.link = self.iTunesResult[@"trackViewUrl"]; //TODO: use affiliate link
+	NSLog(@"self.iTunesResult[@trackViewUrl]: %@", self.iTunesResult[@"trackViewUrl"]);
 }
 
 

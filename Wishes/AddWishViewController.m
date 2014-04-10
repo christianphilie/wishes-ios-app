@@ -59,7 +59,6 @@
 	}
 	
 	for (UILabel *fieldLabel in self.fieldLabels) {
-		NSLog(@"fieldLabel.text: %@\n fieldLabel.restorationIdentifier: %@", fieldLabel.text, fieldLabel.restorationIdentifier);
 		if (![fieldLabel.text isEqualToString:fieldLabel.restorationIdentifier]) {
 			fieldLabel.textColor = wishesHandler.categories[self.category][@"color"];
 			fieldLabel.tintColor = wishesHandler.categories[self.category][@"color"];

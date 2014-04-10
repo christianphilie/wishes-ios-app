@@ -309,7 +309,6 @@
 	else if ([self.wish.category isEqualToString:@"Eat"])
 	{
 		EatWish *wish = (EatWish *)self.wish;
-		NSLog(@"EatWish: %@", wish);
 		self.parameters = [NSMutableArray arrayWithArray:@[@[@""] ,
 														   @[@""] ,
 														   @[@"Title", wish.label] ,
@@ -579,7 +578,6 @@
 	if (self.wish.link)
 	{
 		link = [NSMutableString stringWithString:self.wish.link];
-	
 		if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
 		{
 			//TODO: Use affiliate link
@@ -594,6 +592,7 @@
 		link = [NSMutableString stringWithFormat:@"http://www.google.com/search?&q=%@+%@", self.wish.category, self.wish.label];
 	}
 	
+	NSLog(@"link: %@", link);
 	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:[link stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]]];
 }
 
