@@ -113,8 +113,8 @@
 	self.wish.continent = self.continentField.text;
 	self.wish.region = self.regionField.text;
 	self.wish.poi = self.poiField.text;
-	self.wish.address = self.addressLabel.text;
-	self.wish.desc = self.descriptionLabel.text;
+	self.wish.address = [self.addressLabel.text isEqualToString:self.addressLabel.restorationIdentifier] ? @"" : self.addressLabel.text;
+	self.wish.desc = [self.descriptionLabel.text isEqualToString:self.descriptionLabel.restorationIdentifier] ? @"" : self.descriptionLabel.text;
 
 	if (self.pointAnnotation)
 		self.wish.location = @{@"latitude" : [NSNumber numberWithDouble:self.pointAnnotation.coordinate.latitude],

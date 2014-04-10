@@ -80,7 +80,7 @@
 	
 	self.wish.label = self.mainField.text;
 	self.wish.genre = self.categoryField.text;
-	self.wish.notes = self.notesLabel.text;
+	self.wish.notes = [self.notesLabel.text isEqualToString:self.notesLabel.restorationIdentifier] ? @"" : self.notesLabel.text;
 }
 
 

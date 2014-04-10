@@ -25,6 +25,8 @@
 
 @property (weak, nonatomic) IBOutlet UITextField *recommendedField;
 
+@property (strong, nonatomic) IBOutletCollection(UILabel) NSArray *fieldLabels;
+
 #pragma mark - IBActions
 
 - (IBAction)starPressed:(id)sender;

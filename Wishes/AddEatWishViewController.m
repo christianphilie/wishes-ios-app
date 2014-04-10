@@ -84,9 +84,9 @@
 	
 	self.wish.label = self.mainField.text;
 	self.wish.genre = self.cuisineField.text;
-	self.wish.ingredients = self.ingredientsLabel.text;
-	self.wish.recipe = self.recipeLabel.text;
-	self.wish.desc = self.notesLabel.text;
+	self.wish.ingredients = [self.ingredientsLabel.text isEqualToString:self.ingredientsLabel.restorationIdentifier] ? @"" : self.ingredientsLabel.text;
+	self.wish.recipe = [self.recipeLabel.text isEqualToString:self.recipeLabel.restorationIdentifier] ? @"" : self.recipeLabel.text;
+	self.wish.desc = [self.notesLabel.text isEqualToString:self.notesLabel.restorationIdentifier] ? @"" : self.notesLabel.text;
 }
 
 

@@ -40,7 +40,6 @@
 	[[UITextView appearance] setTextColor:self.color];
 	[[UITextView appearance] setTintColor:self.color];
 	
-	
 	if (self.wishToEdit) {
 		self.navigationItem.rightBarButtonItem = nil;
 		[self loadWishToEdit];
@@ -57,6 +56,17 @@
 	
 	if (self.selectedResultImage != nil) {
 		[self insertImage:self.selectedResultImage animated:YES];
+	}
+	
+	for (UILabel *fieldLabel in self.fieldLabels) {
+		NSLog(@"fieldLabel.text: %@\n fieldLabel.restorationIdentifier: %@", fieldLabel.text, fieldLabel.restorationIdentifier);
+		if (![fieldLabel.text isEqualToString:fieldLabel.restorationIdentifier]) {
+			fieldLabel.textColor = wishesHandler.categories[self.category][@"color"];
+			fieldLabel.tintColor = wishesHandler.categories[self.category][@"color"];
+		} else {
+			fieldLabel.tintColor = [UIColor colorWithRed:0.78 green:0.78 blue:0.8 alpha:1.0];
+			fieldLabel.textColor = [UIColor colorWithRed:0.78 green:0.78 blue:0.8 alpha:1.0];
+		}
 	}
 }
 

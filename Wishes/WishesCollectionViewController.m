@@ -191,6 +191,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	else
 	{
 		cell.imageView.hidden = YES;
+		cell.imageView.alpha = 0.0;
 		cell.altView.hidden = NO;
 		
 		view = cell.altView;
