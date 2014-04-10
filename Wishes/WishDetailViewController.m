@@ -574,22 +574,27 @@
 
 - (IBAction)linkPressed:(id)sender
 {
+	NSMutableString *link;
 	
-	if (! self.wish.link)
-		return;
-	
-	NSMutableString *link = [NSMutableString stringWithString:self.wish.link];
-	
-	if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
+	if (self.wish.link)
 	{
-		//TODO: Use affiliate link
-		[link replaceOccurrencesOfString:@"https"
-							  withString:@"itms"
-								 options:NSLiteralSearch
-								   range:NSMakeRange(0, link.length)];
+		link = [NSMutableString stringWithString:self.wish.link];
+	
+		if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
+		{
+			//TODO: Use affiliate link
+			[link replaceOccurrencesOfString:@"https"
+								  withString:@"itms"
+									 options:NSLiteralSearch
+									   range:NSMakeRange(0, link.length)];
+		}
+	}
+	else
+	{
+		link = [NSMutableString stringWithFormat:@"http://www.google.com/search?&q=%@+%@", self.wish.category, self.wish.label];
 	}
 	
-	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:link]];
+	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:[link stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]]];
 }
 
 - (IBAction)checkPressed:(id)sender
