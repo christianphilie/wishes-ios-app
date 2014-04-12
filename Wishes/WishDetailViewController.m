@@ -114,6 +114,12 @@
 	}
 }
 
+- (void)viewDidAppear:(BOOL)animated
+{
+	self.wish.dateLastOpened = [NSDate date];
+	[appDelegate saveContext];
+}
+
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[super viewWillDisappear:animated];

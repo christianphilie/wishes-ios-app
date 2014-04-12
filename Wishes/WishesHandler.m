@@ -18,6 +18,8 @@
 	{
 		self.managedObjectContext = context;
 		self.managedObjectModel = model;
+		
+		
     }
     return self;
 }
@@ -54,6 +56,7 @@
 {
 	if (edited)
 	{
+		wish.dateLastModified = [NSDate date];
 		[wish.managedObjectContext refreshObject:wish mergeChanges:YES];
 	}
 	else

@@ -83,8 +83,7 @@ NSString *navigationTitle;
 	}
 	else 
 	{
-		searchString = [NSString stringWithFormat:wikimediaSearchString, @"en", self.searchQuery];
-		//TODO: replace with designated wikipedia country in userDefaults
+		searchString = [NSString stringWithFormat:wikimediaSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"wikimedia_language"], self.searchQuery];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"Wikimedia"];
 	}
@@ -94,6 +93,7 @@ NSString *navigationTitle;
 {
 	// Build search string
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+	NSLog(@"searchString: %@", [searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]);
 	
 	// Load JSON data from API
 	NSData *searchData = [NSData dataWithContentsOfURL:searchURL];

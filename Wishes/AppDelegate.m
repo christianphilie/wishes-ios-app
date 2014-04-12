@@ -21,7 +21,6 @@
 AppDelegate * appDelegate = nil;
 WishesHandler * wishesHandler = nil;
 
-
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
 	// Set shortcut accessors for this AppDelegate and the WishesHandler

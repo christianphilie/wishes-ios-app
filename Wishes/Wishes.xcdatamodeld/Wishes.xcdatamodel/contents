@@ -48,12 +48,14 @@
         <attribute name="trailerLink" optional="YES" attributeType="String" syncable="YES"/>
     </entity>
     <entity name="Wish" representedClassName="Wish" isAbstract="YES" syncable="YES">
+        <attribute name="archived" attributeType="Boolean" defaultValueString="NO" syncable="YES"/>
         <attribute name="category" attributeType="String" syncable="YES"/>
         <attribute name="completed" attributeType="Boolean" defaultValueString="NO" syncable="YES"/>
         <attribute name="dateAdded" attributeType="Date" syncable="YES"/>
-        <attribute name="dateModified" attributeType="Date" syncable="YES"/>
-        <attribute name="desc" optional="YES" attributeType="String" syncable="YES"/>
-        <attribute name="genre" optional="YES" attributeType="String" syncable="YES"/>
+        <attribute name="dateLastModified" attributeType="Date" syncable="YES"/>
+        <attribute name="dateLastOpened" attributeType="Date" syncable="YES"/>
+        <attribute name="desc" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
+        <attribute name="genre" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
         <attribute name="image" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES" syncable="YES"/>
         <attribute name="label" attributeType="String" indexed="YES" syncable="YES"/>
         <attribute name="link" optional="YES" attributeType="String" syncable="YES"/>
@@ -61,6 +63,7 @@
         <attribute name="recommendedBy" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="sublabel" optional="YES" attributeType="String" syncable="YES"/>
         <attribute name="thumbnail" optional="YES" attributeType="Binary" allowsExternalBinaryDataStorage="YES" syncable="YES"/>
+        <attribute name="timesUnarchived" attributeType="Integer 16" defaultValueString="0" syncable="YES"/>
         <attribute name="title" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
     </entity>
     <elements>
@@ -74,6 +77,6 @@
         <element name="ReadWish" positionX="567" positionY="-18" width="128" height="73"/>
         <element name="TravelWish" positionX="-63" positionY="144" width="128" height="163"/>
         <element name="WatchWish" positionX="423" positionY="-18" width="128" height="103"/>
-        <element name="Wish" positionX="79" positionY="-190" width="128" height="255"/>
+        <element name="Wish" positionX="79" positionY="-190" width="128" height="300"/>
     </elements>
 </model>

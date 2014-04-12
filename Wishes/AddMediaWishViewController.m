@@ -21,10 +21,8 @@
     [super viewDidLoad];
 	
 	[[NSUserDefaults standardUserDefaults] synchronize];
-	self.iTunesStoreCountry = [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"];
-	if (!self.iTunesStoreCountry) {
+	if (![[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"]) {
 		[[NSUserDefaults standardUserDefaults] setValue:@"DE" forKey:@"itunes_store_country"];
-		self.iTunesStoreCountry = @"DE"; //TODO: change this default assignment
 	}
 }
 

@@ -29,6 +29,13 @@
 	imgWidth = 320.0;
 	imageRepresentationQuality = thumbnailRepresentationQuality = 0.75; //TODO: find perfect value
 	imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = editing = imageChanged = NO;
+	
+	[[NSUserDefaults standardUserDefaults] synchronize];
+	if (![[NSUserDefaults standardUserDefaults] stringForKey:@"wikimedia_language"]) {
+		[[NSUserDefaults standardUserDefaults] setValue:@"de" forKey:@"wikimedia_language"]; //TODO: change this default assignment
+	}
+	
+	[self.mainField becomeFirstResponder];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -67,13 +74,6 @@
 			fieldLabel.textColor = [UIColor colorWithRed:0.78 green:0.78 blue:0.8 alpha:1.0];
 		}
 	}
-}
-
-- (void)viewDidAppear:(BOOL)animated
-{
-	[super viewDidAppear:animated];
-	
-	[self.mainField becomeFirstResponder];
 }
 
 - (void)viewWillDisappear:(BOOL)animated

@@ -16,7 +16,6 @@
 #pragma mark - Options
 
 @property (strong, nonatomic) NSString *iTunesMediaIdentifier;
-@property (strong, nonatomic) NSString *iTunesStoreCountry;
 @property (strong, nonatomic) NSMutableDictionary *iTunesResult;
 
 
