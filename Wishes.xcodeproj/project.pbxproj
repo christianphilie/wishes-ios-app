@@ -232,9 +232,9 @@
 		AA235B3818A831970056F8D3 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
-				AA235BB618A861510056F8D3 /* Add & Edit Wish */,
-				AA8BAF1518BD3F9C00D8FE23 /* Detail View */,
-				AAED01D618BE024000EF0495 /* List Select */,
+				AA235BB618A861510056F8D3 /* Add & Edit */,
+				AA8BAF1518BD3F9C00D8FE23 /* Detail */,
+				AAED01D618BE024000EF0495 /* List Selection */,
 				AA235BB518A8614C0056F8D3 /* Overview */,
 			);
 			name = "View Controllers";
@@ -282,7 +282,7 @@
 			name = Overview;
 			sourceTree = "<group>";
 		};
-		AA235BB618A861510056F8D3 /* Add & Edit Wish */ = {
+		AA235BB618A861510056F8D3 /* Add & Edit */ = {
 			isa = PBXGroup;
 			children = (
 				AAB5DB8B18F1F56C0088CD7A /* AddAchieveWishViewController.h */,
@@ -312,7 +312,7 @@
 				AACD1EBE18EB26BF00F710CA /* Layout */,
 				AAD4E29918DC4C9E00B4937C /* Media Addition */,
 			);
-			name = "Add & Edit Wish";
+			name = "Add & Edit";
 			sourceTree = "<group>";
 		};
 		AA8985FC18A7C33100F788D1 = {
@@ -398,7 +398,7 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
-		AA8BAF1518BD3F9C00D8FE23 /* Detail View */ = {
+		AA8BAF1518BD3F9C00D8FE23 /* Detail */ = {
 			isa = PBXGroup;
 			children = (
 				AAD6369218F0C9A100F20D01 /* Cell Types */,
@@ -407,7 +407,7 @@
 				AA8BAF1718BD3FD400D8FE23 /* WishDetailViewController.h */,
 				AA8BAF1818BD3FD400D8FE23 /* WishDetailViewController.m */,
 			);
-			name = "Detail View";
+			name = Detail;
 			sourceTree = "<group>";
 		};
 		AAC3367618D8685A00C3214A /* Layout */ = {
@@ -468,13 +468,13 @@
 			name = "Cell Types";
 			sourceTree = "<group>";
 		};
-		AAED01D618BE024000EF0495 /* List Select */ = {
+		AAED01D618BE024000EF0495 /* List Selection */ = {
 			isa = PBXGroup;
 			children = (
 				AAE99EF718BDF5380005A36A /* SelectListViewController.h */,
 				AAE99EF818BDF5380005A36A /* SelectListViewController.m */,
 			);
-			name = "List Select";
+			name = "List Selection";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

@@ -18,8 +18,6 @@
 	{
 		self.managedObjectContext = context;
 		self.managedObjectModel = model;
-		
-		
     }
     return self;
 }
