@@ -60,9 +60,11 @@
 	else
 	{
 		[[sender presentingViewController] dismissViewControllerAnimated:YES completion:nil];
+		
+		if (![[NSUserDefaults standardUserDefaults] stringForKey:@"added_first_item"])
+			[[NSUserDefaults standardUserDefaults] setValue:@"YES" forKey:@"added_first_item"];
 	}
 	
-	NSLog(@"saveWish: %@", wish);
 	[appDelegate saveContext];
 }
 

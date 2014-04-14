@@ -42,7 +42,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	self.managedObjectContext = appDelegate.managedObjectContext;
 	_objectChanges = [[NSMutableArray alloc] init];
 	_sectionChanges = [[NSMutableArray alloc] init];
-
+	
 	
 	// Add title button
 	self.titleButton = [UIButton buttonWithType:UIButtonTypeRoundedRect];
@@ -88,7 +88,12 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	[self performFetchForCurrentState];
 	
 	self.navigationController.navigationBar.tintColor = wishesHandler.categories[wishesHandler.currentCategory][@"color"];
-	
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+	if (![[NSUserDefaults standardUserDefaults] stringForKey:@"added_first_item"])
+		[self showAddNavigationController];
 }
 
 #pragma mark - Navigation

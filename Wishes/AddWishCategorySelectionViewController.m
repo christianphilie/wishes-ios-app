@@ -24,6 +24,11 @@
 		UIViewController *addWishViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateViewControllerWithIdentifier:[NSString stringWithFormat:@"Add%@WishViewController", category]];
 		[self.navigationController pushViewController:addWishViewController animated:YES];
 	}
+	
+	if (![[NSUserDefaults standardUserDefaults] stringForKey:@"added_first_item"]) {
+		[self.navigationItem setTitle:@"Add Your First Wish"];
+		self.navigationItem.leftBarButtonItem = nil;
+	}
 }
 
 - (void)viewWillAppear:(BOOL)animated

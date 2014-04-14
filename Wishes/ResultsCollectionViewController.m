@@ -93,7 +93,6 @@ NSString *navigationTitle;
 {
 	// Build search string
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
-	NSLog(@"searchString: %@", [searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]);
 	
 	// Load JSON data from API
 	NSData *searchData = [NSData dataWithContentsOfURL:searchURL];
