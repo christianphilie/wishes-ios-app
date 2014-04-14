@@ -32,10 +32,11 @@
 	
 	[[NSUserDefaults standardUserDefaults] synchronize];
 	if (![[NSUserDefaults standardUserDefaults] stringForKey:@"wikimedia_language"]) {
-		[[NSUserDefaults standardUserDefaults] setValue:@"de" forKey:@"wikimedia_language"]; //TODO: change this default assignment
+		[[NSUserDefaults standardUserDefaults] setValue:@"en" forKey:@"wikimedia_language"]; //TODO: change this default assignment
 	}
 	
-	[self.mainField becomeFirstResponder];
+	if (!self.wishToEdit)
+		[self.mainField becomeFirstResponder];
 }
 
 - (void)viewWillAppear:(BOOL)animated

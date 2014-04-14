@@ -242,8 +242,6 @@ NSString *navigationTitle;
 		[addWishViewController setSelectedResultImage:self.wikimediaImages[indexPath.row]];
 	}
 	
-	
-	
 	[self.navigationController popToViewController:addWishViewController animated:YES];
 }
 

@@ -41,7 +41,6 @@
 - (void)viewDidLoad
 {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
 	
 	// create margin at TableView's bottom
 	UIEdgeInsets tableInsets = self.tableView.contentInset;
@@ -127,6 +126,9 @@
 	self.tableView.delegate = nil; // to prevent crash when leaving view controller after having scrolled
 }
 
+
+#pragma mark - Background scrolling
+
 - (void)scrollViewDidScroll:(UIScrollView *)scrollView
 {
 	float navigationBarHeight = self.navigationController.navigationBar.frame.size.height;
@@ -168,7 +170,7 @@
 	}
 	
 	if (self.image)
-		height += 370.0; //TODO: set for 4-inch screens
+		height += [UIScreen mainScreen].bounds.size.height - 110.0;
 	
 	height += 80.0;
 	
@@ -494,7 +496,7 @@
 	if (indexPath.row == 0) // ImageCell
 	{
 		if (self.image)
-			return 370.0; //TODO: set for 4-inch screens
+			return [UIScreen mainScreen].bounds.size.height - 110.0;
 		else
 			return self.tableView.rowHeight;
 	}

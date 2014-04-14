@@ -272,7 +272,7 @@
 		AA235BB518A8614C0056F8D3 /* Overview */ = {
 			isa = PBXGroup;
 			children = (
-				AAC3367618D8685A00C3214A /* Layout */,
+				AAC3367618D8685A00C3214A /* Cells */,
 				AA12606118C4D72C008F7F7F /* WishesCollectionViewController.h */,
 				AA12606218C4D72C008F7F7F /* WishesCollectionViewController.m */,
 				AA3A797B18C63F4A00EEFDE7 /* WishesOverviewViewController.h */,
@@ -309,8 +309,8 @@
 				AA235B6618A855630056F8D3 /* AddWishCategorySelectionViewController.m */,
 				AA13C1C918D9E7BD00C15E97 /* AddWishViewController.h */,
 				AA13C1CA18D9E7BD00C15E97 /* AddWishViewController.m */,
-				AACD1EBE18EB26BF00F710CA /* Layout */,
-				AAD4E29918DC4C9E00B4937C /* Media Addition */,
+				AACD1EBE18EB26BF00F710CA /* Cells */,
+				AAD4E29918DC4C9E00B4937C /* Media Attechments */,
 			);
 			name = "Add & Edit";
 			sourceTree = "<group>";
@@ -401,7 +401,7 @@
 		AA8BAF1518BD3F9C00D8FE23 /* Detail */ = {
 			isa = PBXGroup;
 			children = (
-				AAD6369218F0C9A100F20D01 /* Cell Types */,
+				AAD6369218F0C9A100F20D01 /* Cells */,
 				AAD6368618F0B86000F20D01 /* UIImage+StackBlur.h */,
 				AAD6368718F0B86000F20D01 /* UIImage+StackBlur.m */,
 				AA8BAF1718BD3FD400D8FE23 /* WishDetailViewController.h */,
@@ -410,7 +410,7 @@
 			name = Detail;
 			sourceTree = "<group>";
 		};
-		AAC3367618D8685A00C3214A /* Layout */ = {
+		AAC3367618D8685A00C3214A /* Cells */ = {
 			isa = PBXGroup;
 			children = (
 				AACD1ED218EC44C800F710CA /* DTCustomColoredAccessory.h */,
@@ -422,10 +422,10 @@
 				AACD1ECF18EC314A00F710CA /* WishesTableViewCell.h */,
 				AACD1ED018EC314A00F710CA /* WishesTableViewCell.m */,
 			);
-			name = Layout;
+			name = Cells;
 			sourceTree = "<group>";
 		};
-		AACD1EBE18EB26BF00F710CA /* Layout */ = {
+		AACD1EBE18EB26BF00F710CA /* Cells */ = {
 			isa = PBXGroup;
 			children = (
 				AAD4E29318DB4A6100B4937C /* HiddenTableViewCell.h */,
@@ -433,10 +433,10 @@
 				AAD4E29D18DC4CDD00B4937C /* ResultCollectionViewCell.h */,
 				AAD4E29E18DC4CDD00B4937C /* ResultCollectionViewCell.m */,
 			);
-			name = Layout;
+			name = Cells;
 			sourceTree = "<group>";
 		};
-		AAD4E29918DC4C9E00B4937C /* Media Addition */ = {
+		AAD4E29918DC4C9E00B4937C /* Media Attechments */ = {
 			isa = PBXGroup;
 			children = (
 				AA4CD82518F3289400CB09A3 /* AudioRecordingViewController.h */,
@@ -448,10 +448,10 @@
 				AAD4E29618DBB90900B4937C /* ResultsCollectionViewController.h */,
 				AAD4E29718DBB90900B4937C /* ResultsCollectionViewController.m */,
 			);
-			name = "Media Addition";
+			name = "Media Attechments";
 			sourceTree = "<group>";
 		};
-		AAD6369218F0C9A100F20D01 /* Cell Types */ = {
+		AAD6369218F0C9A100F20D01 /* Cells */ = {
 			isa = PBXGroup;
 			children = (
 				AA76C1E618F357B30049F294 /* WishAudioSampleCell.h */,
@@ -465,7 +465,7 @@
 				AAB5DB8518F19A8D0088CD7A /* WishRatingCell.h */,
 				AAB5DB8618F19A8D0088CD7A /* WishRatingCell.m */,
 			);
-			name = "Cell Types";
+			name = Cells;
 			sourceTree = "<group>";
 		};
 		AAED01D618BE024000EF0495 /* List Selection */ = {

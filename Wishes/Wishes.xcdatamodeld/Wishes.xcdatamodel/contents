@@ -67,16 +67,16 @@
         <attribute name="title" optional="YES" attributeType="String" indexed="YES" syncable="YES"/>
     </entity>
     <elements>
-        <element name="AchieveWish" positionX="-63" positionY="72" width="128" height="60"/>
-        <element name="DoWish" positionX="79" positionY="72" width="128" height="58"/>
-        <element name="EatWish" positionX="223" positionY="144" width="128" height="73"/>
-        <element name="LearnWish" positionX="223" positionY="72" width="128" height="60"/>
-        <element name="ListenWish" positionX="279" positionY="-18" width="128" height="88"/>
-        <element name="MediaWish" positionX="421" positionY="-135" width="128" height="88"/>
-        <element name="PurchaseWish" positionX="79" positionY="146" width="128" height="73"/>
-        <element name="ReadWish" positionX="567" positionY="-18" width="128" height="73"/>
-        <element name="TravelWish" positionX="-63" positionY="144" width="128" height="163"/>
-        <element name="WatchWish" positionX="423" positionY="-18" width="128" height="103"/>
-        <element name="Wish" positionX="79" positionY="-190" width="128" height="300"/>
+        <element name="AchieveWish" positionX="-126" positionY="-612" width="128" height="60"/>
+        <element name="DoWish" positionX="16" positionY="-612" width="128" height="58"/>
+        <element name="EatWish" positionX="160" positionY="-540" width="128" height="73"/>
+        <element name="LearnWish" positionX="160" positionY="-612" width="128" height="60"/>
+        <element name="ListenWish" positionX="216" positionY="-727" width="128" height="88"/>
+        <element name="MediaWish" positionX="358" positionY="-846" width="128" height="88"/>
+        <element name="PurchaseWish" positionX="16" positionY="-538" width="128" height="73"/>
+        <element name="ReadWish" positionX="504" positionY="-729" width="128" height="73"/>
+        <element name="TravelWish" positionX="-126" positionY="-540" width="128" height="163"/>
+        <element name="WatchWish" positionX="360" positionY="-729" width="128" height="103"/>
+        <element name="Wish" positionX="9" positionY="-954" width="128" height="300"/>
     </elements>
 </model>
