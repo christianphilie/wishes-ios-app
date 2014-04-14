@@ -310,7 +310,7 @@
 				AA13C1C918D9E7BD00C15E97 /* AddWishViewController.h */,
 				AA13C1CA18D9E7BD00C15E97 /* AddWishViewController.m */,
 				AACD1EBE18EB26BF00F710CA /* Cells */,
-				AAD4E29918DC4C9E00B4937C /* Media Attechments */,
+				AAD4E29918DC4C9E00B4937C /* Media Attachments */,
 			);
 			name = "Add & Edit";
 			sourceTree = "<group>";
@@ -436,7 +436,7 @@
 			name = Cells;
 			sourceTree = "<group>";
 		};
-		AAD4E29918DC4C9E00B4937C /* Media Attechments */ = {
+		AAD4E29918DC4C9E00B4937C /* Media Attachments */ = {
 			isa = PBXGroup;
 			children = (
 				AA4CD82518F3289400CB09A3 /* AudioRecordingViewController.h */,
@@ -448,7 +448,7 @@
 				AAD4E29618DBB90900B4937C /* ResultsCollectionViewController.h */,
 				AAD4E29718DBB90900B4937C /* ResultsCollectionViewController.m */,
 			);
-			name = "Media Attechments";
+			name = "Media Attachments";
 			sourceTree = "<group>";
 		};
 		AAD6369218F0C9A100F20D01 /* Cells */ = {
