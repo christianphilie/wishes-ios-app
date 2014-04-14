@@ -4226,6 +4226,9 @@
                                                             <state key="highlighted">
                                                                 <color key="titleShadowColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="1" colorSpace="calibratedRGB"/>
                                                             </state>
+                                                            <connections>
+                                                                <action selector="requestImagePicker:" destination="CDK-JP-qW8" eventType="touchUpInside" id="Gw2-Zu-QGO"/>
+                                                            </connections>
                                                         </button>
                                                         <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="L1w-Kt-BpW">
                                                             <rect key="frame" x="130" y="30" width="61" height="61"/>
@@ -4446,8 +4449,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="f02-sL-Nb6"/>
-        <segue reference="HQd-Rx-BWM"/>
+        <segue reference="4KV-iU-EGS"/>
+        <segue reference="WE4-Pi-Rw0"/>
         <segue reference="l4P-1G-c4D"/>
     </inferredMetricsTieBreakers>
 </document>
