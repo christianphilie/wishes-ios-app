@@ -12,6 +12,7 @@
 #import "SelectListViewController.h"
 
 #import "WishCollectionViewCell.h"
+#import "WishWithoutImageCollectionViewCell.h"
 #import "WishCollectionViewHeader.h"
 
 #import "Wish.h"
@@ -179,48 +180,45 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 
 - (UICollectionViewCell *)collectionView:(UICollectionView *)collectionView cellForItemAtIndexPath:(NSIndexPath *)indexPath
 {
-	WishCollectionViewCell *cell = (WishCollectionViewCell *)[self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionViewCell" forIndexPath:indexPath];
-	
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
 	
-	UIView *view;
-	
-	if (wish.thumbnail) {
-		cell.altView.hidden = YES;
-		cell.imageView.hidden = NO;
+	if (wish.thumbnail)
+	{
+		WishCollectionViewCell *cell = [self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionViewCell" forIndexPath:indexPath];
 		
-		view = cell.imageView;
+		cell.imageView.image = [UIImage imageWithData:wish.thumbnail];
 		
-		((UIImageView *)view).image = [UIImage imageWithData:wish.thumbnail];
+		cell.deleteButton.alpha = 0.0;
+		cell.completedOverlay.hidden = ![wish.completed boolValue];
+		
+		[cell.imageView.layer setShadowOffset:CGSizeMake(0, 0)];
+		[cell.imageView.layer setShadowRadius:1.0];
+		[cell.imageView.layer setShadowOpacity:0.25];
+		
+		return cell;
 	}
 	else
 	{
-		cell.imageView.hidden = YES;
-		cell.imageView.alpha = 0.0;
-		cell.altView.hidden = NO;
+		WishWithoutImageCollectionViewCell *cell = [self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishWithoutImageCollectionViewCell" forIndexPath:indexPath];
 		
-		view = cell.altView;
-		view.layer.borderWidth = 1.0;
-		view.layer.borderColor = [wishesHandler.categories[wish.category][@"color"] CGColor];
+		cell.containerView.layer.borderWidth = 1.0;
+		cell.containerView.layer.borderColor = [wishesHandler.categories[wish.category][@"color"] CGColor];
 		
-		cell.altImageView.image = [UIImage imageNamed:wish.category];
+		cell.iconView.image = [UIImage imageNamed:wish.category];
 		
-		cell.altLabel.text = wish.label;
-		cell.altLabel.textColor = wishesHandler.categories[wish.category][@"color"];
+		cell.label.text = wish.label;
+		cell.label.textColor = wishesHandler.categories[wish.category][@"color"];
+		
+		cell.deleteButton.alpha = 0.0;
+		cell.completedOverlay.hidden = ![wish.completed boolValue];
+		
+		[cell.containerView.layer setShadowOffset:CGSizeMake(0, 0)];
+		[cell.containerView.layer setShadowRadius:1.0];
+		[cell.containerView.layer setShadowOpacity:0.25];
+		
+		return cell;
 	}
 	
-	cell.deleteButton.alpha = 0.0;
-	
-	[view.layer setShadowOffset:CGSizeMake(0, 0)];
-	[view.layer setShadowRadius:1.0];
-	[view.layer setShadowOpacity:0.25];
-	
-	if ([wish.completed boolValue])
-		cell.completedOverlay.hidden = NO;
-	else
-		cell.completedOverlay.hidden = YES;
-	
-	return cell;
 }
 
 
