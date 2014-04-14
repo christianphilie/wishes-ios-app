@@ -16,7 +16,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" showsSelectionImmediatelyOnTouchBegin="NO" rowHeight="36" sectionHeaderHeight="1" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="Zvh-89-Gxs">
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="none" allowsSelection="NO" showsSelectionImmediatelyOnTouchBegin="NO" rowHeight="36" sectionHeaderHeight="1" sectionFooterHeight="22" translatesAutoresizingMaskIntoConstraints="NO" id="Zvh-89-Gxs">
                                 <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                 <color key="backgroundColor" white="1" alpha="0.0" colorSpace="calibratedWhite"/>
@@ -30,16 +30,31 @@
                                             <rect key="frame" x="0.0" y="0.0" width="320" height="370"/>
                                             <autoresizingMask key="autoresizingMask"/>
                                             <subviews>
-                                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ql7-6X-IlC">
+                                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="ql7-6X-IlC">
                                                     <rect key="frame" x="36" y="20" width="248" height="330"/>
                                                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                                 </imageView>
-                                                <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="7Os-Pw-fJQ">
+                                                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7Os-Pw-fJQ">
                                                     <rect key="frame" x="36" y="369" width="248" height="1"/>
                                                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                                     <color key="backgroundColor" red="1" green="0.25882352939999997" blue="0.32156862749999998" alpha="0.5" colorSpace="calibratedRGB"/>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="1" id="PgD-0l-cJc"/>
+                                                        <constraint firstAttribute="width" constant="248" id="uXl-cQ-grF"/>
+                                                    </constraints>
                                                 </view>
                                             </subviews>
+                                            <constraints>
+                                                <constraint firstItem="ql7-6X-IlC" firstAttribute="leading" secondItem="dZr-bm-sEz" secondAttribute="leading" constant="36" id="KbD-gx-QP6"/>
+                                                <constraint firstItem="ql7-6X-IlC" firstAttribute="top" secondItem="dZr-bm-sEz" secondAttribute="top" constant="20" id="M3t-bC-KaT"/>
+                                                <constraint firstAttribute="centerX" secondItem="ql7-6X-IlC" secondAttribute="centerX" id="U1R-wG-xQC"/>
+                                                <constraint firstAttribute="trailing" secondItem="ql7-6X-IlC" secondAttribute="trailing" constant="36" id="Vbe-5v-cc2"/>
+                                                <constraint firstAttribute="trailing" secondItem="7Os-Pw-fJQ" secondAttribute="trailing" constant="36" id="YUl-eu-iaG"/>
+                                                <constraint firstItem="7Os-Pw-fJQ" firstAttribute="leading" secondItem="dZr-bm-sEz" secondAttribute="leading" constant="36" id="beL-0J-nhJ"/>
+                                                <constraint firstAttribute="centerY" secondItem="ql7-6X-IlC" secondAttribute="centerY" id="i5d-ce-rlW"/>
+                                                <constraint firstAttribute="bottom" secondItem="7Os-Pw-fJQ" secondAttribute="bottom" id="qvz-Vi-4Bz"/>
+                                                <constraint firstItem="7Os-Pw-fJQ" firstAttribute="top" secondItem="ql7-6X-IlC" secondAttribute="bottom" constant="19" id="tpz-dz-rMc"/>
+                                            </constraints>
                                         </tableViewCellContentView>
                                         <connections>
                                             <outlet property="image" destination="ql7-6X-IlC" id="uDP-Dc-QhV"/>
@@ -272,7 +287,11 @@
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                         <constraints>
                             <constraint firstAttribute="trailing" secondItem="c6g-yn-srU" secondAttribute="trailing" id="5HK-wb-K17"/>
+                            <constraint firstItem="PDV-Mx-jcw" firstAttribute="top" secondItem="Zvh-89-Gxs" secondAttribute="bottom" id="Vkd-cl-7v2"/>
                             <constraint firstItem="PDV-Mx-jcw" firstAttribute="top" secondItem="c6g-yn-srU" secondAttribute="bottom" id="iOW-d5-lvP"/>
+                            <constraint firstItem="Zvh-89-Gxs" firstAttribute="leading" secondItem="sxZ-eC-3NR" secondAttribute="leading" id="iVN-bD-Zo1"/>
+                            <constraint firstItem="Zvh-89-Gxs" firstAttribute="top" secondItem="sxZ-eC-3NR" secondAttribute="top" id="qOb-Sh-E1Z"/>
+                            <constraint firstAttribute="trailing" secondItem="Zvh-89-Gxs" secondAttribute="trailing" id="uje-cM-9Oe"/>
                             <constraint firstItem="c6g-yn-srU" firstAttribute="leading" secondItem="sxZ-eC-3NR" secondAttribute="leading" id="wQg-yS-Ok0"/>
                         </constraints>
                     </view>
