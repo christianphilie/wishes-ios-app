@@ -394,9 +394,12 @@
 			WishImageCell *cell = (WishImageCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishImageCell" forIndexPath:indexPath];
 			
 			cell.image.image = [self imageWithWhiteBorderFromImage:self.image];
-			[cell.image.layer setShadowOffset:CGSizeMake(0, 0)];
-			[cell.image.layer setShadowRadius:1.0];
-			[cell.image.layer setShadowOpacity:0.25];
+			
+			cell.image.layer.shadowOffset = CGSizeMake(0, 0);
+			cell.image.layer.shadowRadius = 1.0;
+			cell.image.layer.shadowOpacity = 0.25;
+			cell.image.layer.rasterizationScale = 2.0;
+			cell.image.layer.shouldRasterize = YES;
 			
 			cell.seperator.backgroundColor = [wishesHandler.categories[self.wish.category][@"color"] colorWithAlphaComponent:0.5];
 			
