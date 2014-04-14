@@ -12,6 +12,7 @@
 #import "SelectListViewController.h"
 
 #import "WishesTableViewCell.h"
+#import "WishWithoutImageTableViewCell.h"
 #import "DTCustomColoredAccessory.h"
 
 #import "Wish.h"
@@ -186,59 +187,65 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	WishesTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
-	
 	Wish *wish = [self.fetchedResultsController objectAtIndexPath:indexPath];
-	
-	cell.titleLabel.text = wish.label;
-	
-	NSMutableString *ratingString = [[NSMutableString alloc] initWithCapacity:7];
-	for (int i = 0; i < [wish.rating intValue]; i++) {
-		[ratingString appendString:@"★"];
-	}
-	if ([wish.rating intValue] == 6) {
-		[ratingString insertString:@" " atIndex:5];
-	}
-	cell.detailLabel.text = ratingString;
-	cell.detailLabel.textColor = wishesHandler.categories[wish.category][@"color"];
-	
-	UIView *view;
-	
-	if (wish.thumbnail) {
-		cell.altView.hidden = YES;
-		cell.imageView.hidden = NO;
-		
-		view = cell.cellImageView;
-		
-		cell.cellImageView.image = [UIImage imageWithData:wish.thumbnail];
-	}
-	else
-	{
-		cell.imageView.hidden = YES;
-		cell.altView.hidden = NO;
-		
-		view = cell.altView;
-		view.layer.borderWidth = 1.0;
-		view.layer.borderColor = [wishesHandler.categories[wish.category][@"color"] CGColor];
-		
-		cell.altImageView.image = [UIImage imageNamed:wish.category];
-	}
-	
-//	[view.layer setShadowOffset:CGSizeMake(0, 0)];
-//	[view.layer setShadowRadius:1.0];
-//	[view.layer setShadowOpacity:0.25];
-	
-	if ([wish.completed boolValue])
-		cell.completedOverlay.hidden = NO;
-	else
-		cell.completedOverlay.hidden = YES;
 	
 	id <NSFetchedResultsSectionInfo> sectionInfo = [self.fetchedResultsController sections][indexPath.section];
 	UIColor *accessoryColor = [wishesHandler.categories[sectionInfo.name][@"color"] colorWithAlphaComponent:0.85];
 	DTCustomColoredAccessory *accessory = [DTCustomColoredAccessory accessoryWithColor:accessoryColor];
-	cell.accessoryView = accessory;
-	
-	return cell;
+
+	if (wish.thumbnail)
+	{
+		WishesTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
+		
+		cell.cellImageView.image = [UIImage imageWithData:wish.thumbnail];
+		
+		cell.titleLabel.text = wish.label;
+		
+		NSMutableString *ratingString = [[NSMutableString alloc] initWithCapacity:7];
+		for (int i = 0; i < [wish.rating intValue]; i++) {
+			[ratingString appendString:@"★"];
+		}
+		if ([wish.rating intValue] == 6) {
+			[ratingString insertString:@" " atIndex:5];
+		}
+		cell.detailLabel.text = ratingString;
+		cell.detailLabel.textColor = wishesHandler.categories[wish.category][@"color"];
+		
+		[WishesHandler addShadow:cell.cellImageView];
+		
+		cell.completedOverlay.hidden = ![wish.completed boolValue];
+		cell.accessoryView = accessory;
+		
+		return cell;
+	}
+	else
+	{
+		WishWithoutImageTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishWithoutImageTableViewCell" forIndexPath:indexPath];
+		
+		cell.iconView.image = [UIImage imageNamed:wish.category];
+		
+		cell.titleLabel.text = wish.label;
+		
+		NSMutableString *ratingString = [[NSMutableString alloc] initWithCapacity:7];
+		for (int i = 0; i < [wish.rating intValue]; i++) {
+			[ratingString appendString:@"★"];
+		}
+		if ([wish.rating intValue] == 6) {
+			[ratingString insertString:@" " atIndex:5];
+		}
+		cell.detailLabel.text = ratingString;
+		cell.detailLabel.textColor = wishesHandler.categories[wish.category][@"color"];
+		
+		cell.containerView.layer.borderWidth = 1.0;
+		cell.containerView.layer.borderColor = [wishesHandler.categories[wish.category][@"color"] CGColor];
+		
+		[WishesHandler addShadow:cell.containerView];
+		
+		cell.completedOverlay.hidden = ![wish.completed boolValue];
+		cell.accessoryView = accessory;
+		
+		return cell;
+	}
 }
 
 

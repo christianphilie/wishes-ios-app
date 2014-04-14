@@ -191,9 +191,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		cell.deleteButton.alpha = 0.0;
 		cell.completedOverlay.hidden = ![wish.completed boolValue];
 		
-		[cell.imageView.layer setShadowOffset:CGSizeMake(0, 0)];
-		[cell.imageView.layer setShadowRadius:1.0];
-		[cell.imageView.layer setShadowOpacity:0.25];
+		[WishesHandler addShadow:cell.imageView];
 		
 		return cell;
 	}
@@ -212,9 +210,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		cell.deleteButton.alpha = 0.0;
 		cell.completedOverlay.hidden = ![wish.completed boolValue];
 		
-		[cell.containerView.layer setShadowOffset:CGSizeMake(0, 0)];
-		[cell.containerView.layer setShadowRadius:1.0];
-		[cell.containerView.layer setShadowOpacity:0.25];
+		[WishesHandler addShadow:cell.containerView];
 		
 		return cell;
 	}

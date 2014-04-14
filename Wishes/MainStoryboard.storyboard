@@ -1816,17 +1816,6 @@
                                             <rect key="frame" x="8" y="4" width="57" height="57"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         </imageView>
-                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="XGC-YF-4tU">
-                                            <rect key="frame" x="9" y="5" width="55" height="55"/>
-                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                            <subviews>
-                                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="QrM-Pm-EM0">
-                                                    <rect key="frame" x="15" y="16" width="24" height="24"/>
-                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                                                </imageView>
-                                            </subviews>
-                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-                                        </view>
                                         <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rKH-ce-yE6">
                                             <rect key="frame" x="76" y="15" width="210" height="21"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -1848,13 +1837,57 @@
                                     </subviews>
                                 </tableViewCellContentView>
                                 <connections>
-                                    <outlet property="altImageView" destination="QrM-Pm-EM0" id="RPI-Gt-arG"/>
-                                    <outlet property="altView" destination="XGC-YF-4tU" id="AYd-ZP-gqb"/>
                                     <outlet property="cellImageView" destination="hs9-9A-r1l" id="WNZ-pq-AAP"/>
                                     <outlet property="completedOverlay" destination="b54-bH-G0n" id="vzq-5c-oAF"/>
                                     <outlet property="detailLabel" destination="A2a-zA-SiP" id="x0f-xZ-KiA"/>
                                     <outlet property="titleLabel" destination="rKH-ce-yE6" id="ujL-yn-ZmU"/>
                                     <segue destination="a89-FY-OFG" kind="push" id="l4P-1G-c4D"/>
+                                </connections>
+                            </tableViewCell>
+                            <tableViewCell contentMode="scaleToFill" selectionStyle="default" accessoryType="disclosureIndicator" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="WishWithoutImageTableViewCell" id="o19-eD-jGB" customClass="WishWithoutImageTableViewCell">
+                                <rect key="frame" x="0.0" y="152" width="320" height="66"/>
+                                <autoresizingMask key="autoresizingMask"/>
+                                <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="o19-eD-jGB" id="VaU-Ok-af3">
+                                    <rect key="frame" x="0.0" y="0.0" width="287" height="65"/>
+                                    <autoresizingMask key="autoresizingMask"/>
+                                    <subviews>
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="o3Y-AU-aTn">
+                                            <rect key="frame" x="9" y="5" width="55" height="55"/>
+                                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                            <subviews>
+                                                <imageView userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="c3J-0D-ffO">
+                                                    <rect key="frame" x="15" y="16" width="24" height="24"/>
+                                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                                </imageView>
+                                            </subviews>
+                                            <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
+                                        </view>
+                                        <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Label" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zo8-DT-Vjp">
+                                            <rect key="frame" x="76" y="15" width="210" height="21"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            <color key="textColor" cocoaTouchSystemColor="darkTextColor"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Detail" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="deO-9x-sbR">
+                                            <rect key="frame" x="76" y="35" width="210" height="21"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
+                                            <nil key="highlightedColor"/>
+                                        </label>
+                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CCb-J7-tpr">
+                                            <rect key="frame" x="0.0" y="0.0" width="287" height="65"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                            <color key="backgroundColor" white="1" alpha="0.75" colorSpace="calibratedWhite"/>
+                                        </view>
+                                    </subviews>
+                                </tableViewCellContentView>
+                                <connections>
+                                    <outlet property="completedOverlay" destination="CCb-J7-tpr" id="Bga-Xf-2n9"/>
+                                    <outlet property="containerView" destination="o3Y-AU-aTn" id="ATm-5o-fMw"/>
+                                    <outlet property="detailLabel" destination="deO-9x-sbR" id="adS-qO-i0W"/>
+                                    <outlet property="iconView" destination="c3J-0D-ffO" id="PP4-q2-Spc"/>
+                                    <outlet property="titleLabel" destination="Zo8-DT-Vjp" id="TvJ-GI-UIZ"/>
                                 </connections>
                             </tableViewCell>
                         </prototypes>
@@ -4413,8 +4446,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="HQd-Rx-BWM"/>
         <segue reference="f02-sL-Nb6"/>
-        <segue reference="Xjo-FR-AQR"/>
+        <segue reference="HQd-Rx-BWM"/>
+        <segue reference="l4P-1G-c4D"/>
     </inferredMetricsTieBreakers>
 </document>

@@ -18,6 +18,7 @@
 		AA55489518C54FB500939DE7 /* AddWatchWishViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AA55489418C54FB500939DE7 /* AddWatchWishViewController.m */; };
 		AA6CE16B18F9773C002E73BD /* Wish.m in Sources */ = {isa = PBXBuildFile; fileRef = AA6CE16A18F9773C002E73BD /* Wish.m */; };
 		AA6CE17118FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AA6CE17018FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.m */; };
+		AA6CE17418FC2561002E73BD /* WishWithoutImageTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AA6CE17318FC2561002E73BD /* WishWithoutImageTableViewCell.m */; };
 		AA76C1E518F3579F0049F294 /* WishMapCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AA76C1E418F3579F0049F294 /* WishMapCell.m */; };
 		AA76C1E818F357B30049F294 /* WishAudioSampleCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AA76C1E718F357B30049F294 /* WishAudioSampleCell.m */; };
 		AA89860918A7C33200F788D1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AA89860818A7C33200F788D1 /* Foundation.framework */; };
@@ -107,6 +108,8 @@
 		AA6CE16A18F9773C002E73BD /* Wish.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Wish.m; sourceTree = "<group>"; };
 		AA6CE16F18FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishWithoutImageCollectionViewCell.h; sourceTree = "<group>"; };
 		AA6CE17018FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishWithoutImageCollectionViewCell.m; sourceTree = "<group>"; };
+		AA6CE17218FC2561002E73BD /* WishWithoutImageTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishWithoutImageTableViewCell.h; sourceTree = "<group>"; };
+		AA6CE17318FC2561002E73BD /* WishWithoutImageTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishWithoutImageTableViewCell.m; sourceTree = "<group>"; };
 		AA76C1E318F3579F0049F294 /* WishMapCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishMapCell.h; sourceTree = "<group>"; };
 		AA76C1E418F3579F0049F294 /* WishMapCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishMapCell.m; sourceTree = "<group>"; };
 		AA76C1E618F357B30049F294 /* WishAudioSampleCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishAudioSampleCell.h; sourceTree = "<group>"; };
@@ -426,6 +429,8 @@
 				AACD1ED018EC314A00F710CA /* WishesTableViewCell.m */,
 				AA6CE16F18FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.h */,
 				AA6CE17018FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.m */,
+				AA6CE17218FC2561002E73BD /* WishWithoutImageTableViewCell.h */,
+				AA6CE17318FC2561002E73BD /* WishWithoutImageTableViewCell.m */,
 			);
 			name = Cells;
 			sourceTree = "<group>";
@@ -611,6 +616,7 @@
 				AAB5DB9318F1F58C0088CD7A /* AddLearnWishViewController.m in Sources */,
 				AAC55B4C18C525E7009B0B0A /* WishCollectionViewCell.m in Sources */,
 				AA235B6718A855630056F8D3 /* AddWishCategorySelectionViewController.m in Sources */,
+				AA6CE17418FC2561002E73BD /* WishWithoutImageTableViewCell.m in Sources */,
 				AACD1ED418EC44C800F710CA /* DTCustomColoredAccessory.m in Sources */,
 				AA76C1E518F3579F0049F294 /* WishMapCell.m in Sources */,
 				AAE7B01918D9CD0200181AEF /* ListenWish.m in Sources */,

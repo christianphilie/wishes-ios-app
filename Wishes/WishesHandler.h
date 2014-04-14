@@ -50,5 +50,6 @@ typedef NSUInteger Category;
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size;
 + (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
 + (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth;
++ (void)addShadow:(UIView *)view;
 
 @end

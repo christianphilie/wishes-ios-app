@@ -110,5 +110,14 @@
 	return resizedImage;
 }
 
++ (void)addShadow:(UIView *)view
+{
+	view.layer.shadowOffset = CGSizeMake(0,0);
+	view.layer.shadowRadius = 1.0;
+	view.layer.shadowOpacity = 0.25;
+	view.layer.shouldRasterize = YES;
+	view.layer.rasterizationScale = 2.0;
+}
+
 
 @end
