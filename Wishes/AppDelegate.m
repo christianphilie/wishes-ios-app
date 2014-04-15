@@ -27,14 +27,15 @@ WishesHandler * wishesHandler = nil;
 	appDelegate = self;
 	wishesHandler = [[WishesHandler alloc] initWithManagedObjectContext:self.managedObjectContext managedObjectModel:self.managedObjectModel];
 	
+	wishesHandler.currentCategory = @"All";
+	
 	//TODO: Set iTunes Store Country on first launch
 	// NSString *localeIdentifier = [[NSLocale currentLocale] localeIdentifier];
 
-	wishesHandler.currentCategory = @"All";
-	
-	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
-	self.window.rootViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateInitialViewController];
-	[self.window makeKeyAndVisible];
+	// Storyboard is now set as main interface in the project's settings
+//	self.window = [[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]];
+//	self.window.rootViewController = [[UIStoryboard storyboardWithName:@"MainStoryboard" bundle:nil] instantiateInitialViewController];
+//	[self.window makeKeyAndVisible];
 
     return YES;
 }
