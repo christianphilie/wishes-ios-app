@@ -8,13 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface ResultsCollectionViewController : UICollectionViewController <UIGestureRecognizerDelegate> {
-	
-	#pragma mark - Helper variables
-	
-	float imgWidth, imgHeight;
-	
-}
+@interface ResultsCollectionViewController : UICollectionViewController <UIGestureRecognizerDelegate>
 
 @property (strong, nonatomic) NSString *category;
 @property (strong, nonatomic) NSString *searchQuery;

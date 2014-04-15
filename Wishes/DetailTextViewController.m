@@ -56,4 +56,19 @@
 	textView.frame = frame;
 }
 
+
+#pragma mark - Clear
+
+- (IBAction)clearPressed:(id)sender
+{
+	UIAlertView *alert = [[UIAlertView alloc] initWithTitle:[NSString stringWithFormat:@"Clear %@", self.titleText] message:@"Do you want to clear this?" delegate:self cancelButtonTitle:@"Cancel" otherButtonTitles:@"Clear", nil];
+	[alert show];
+}
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 1)
+		self.detailTextView.text = @""; //TODO: crashes on undo
+}
+
 @end

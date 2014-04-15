@@ -12,12 +12,9 @@
 
 - (void)addSubview:(UIView *)view
 {
-    // The separator has a height of 0.5pt on a retina display and 1pt on non-retina.
-    // Prevent subviews with this height from being added.
-    if (CGRectGetHeight(view.frame)*[UIScreen mainScreen].scale == 1)
-    {
+    // prevent seperators from being added
+    if ([UIScreen mainScreen].scale * CGRectGetHeight(view.frame)  == 1)
         return;
-    }
 	
     [super addSubview:view];
 }

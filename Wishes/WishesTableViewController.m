@@ -23,6 +23,8 @@
 	float floatingButtonYPosition;
 }
 
+@property (strong, nonatomic) UISearchBar *searchBar;
+
 @end
 
 @implementation WishesTableViewController

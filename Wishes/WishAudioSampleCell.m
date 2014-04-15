@@ -16,6 +16,7 @@
 
 @implementation WishAudioSampleCell
 {
+	AVAudioPlayer *audioPlayer;
 	float timerInterval, audioDuration;
 	NSTimeInterval startingTime;
 }

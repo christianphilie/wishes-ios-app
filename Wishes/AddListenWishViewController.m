@@ -147,6 +147,7 @@
 	
 	if (self.tempAudioFileURL)
 	{
+		//TODO: do not save audio file into Core Data since this significantly slows down the overview!
 		self.wish.audio = [NSData dataWithContentsOfURL:self.tempAudioFileURL];
 		
 		NSError *error;

@@ -14,7 +14,6 @@
 @interface WishMapCell : UITableViewCell
 
 @property (weak, nonatomic) IBOutlet MKMapView *mapView;
-
 @property (strong, nonatomic) MKPointAnnotation *pointAnnotation;
 
 @property (weak, nonatomic) IBOutlet UIView *seperator;

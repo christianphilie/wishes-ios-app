@@ -13,8 +13,6 @@
 @interface AddWishViewController : UITableViewController <UINavigationControllerDelegate, UIImagePickerControllerDelegate, UIActionSheetDelegate, UIAlertViewDelegate, UITextViewDelegate, UITextFieldDelegate> {
 	
 	#pragma mark - Helper variables
-	
-	float imgWidth, imageRepresentationQuality, thumbnailRepresentationQuality;
 	BOOL imageInserted, detailsShown, buttonsViewShown, saveWithoutLabel, allowImageEditing, editing, imageChanged;
 }
 

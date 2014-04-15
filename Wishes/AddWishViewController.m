@@ -23,11 +23,7 @@
 {
     [super viewDidLoad];
 	
-	//TODO: create constants for settings!
-	
 	// Helper variables
-	imgWidth = 320.0;
-	imageRepresentationQuality = thumbnailRepresentationQuality = 0.75;
 	imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = editing = imageChanged = NO;
 	
 	[[NSUserDefaults standardUserDefaults] synchronize];
@@ -222,7 +218,7 @@
 		[self.imageView removeFromSuperview];
 	}
 	
-	self.image = [WishesHandler resizeImage:pickedImage toWidth:imgWidth];
+	self.image = [WishesHandler resizeImage:pickedImage toWidth:IMAGE_WIDTH];
 	imageChanged = YES;
 	
 	// Create ImageView in mediaContentView
@@ -346,8 +342,8 @@
 		self.wish.rating = self.rating;
 	
 	if (imageChanged) {
-		self.wish.image = UIImageJPEGRepresentation(self.image, imageRepresentationQuality);
-		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:184], thumbnailRepresentationQuality);
+		self.wish.image = UIImageJPEGRepresentation(self.image, IMAGE_JPEG_QUALITY);
+		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:184], THUMBNAIL_JPEG_QUALITY);
 	}
 	
 	self.wish.recommendedBy = self.recommendedField.text;

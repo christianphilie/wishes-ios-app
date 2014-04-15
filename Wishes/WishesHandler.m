@@ -31,16 +31,27 @@
         return _categories;
     }
     
-    _categories = @{@"All": @{@"title": @"Wishes", @"entity": @"Wish", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
+    _categories = @{
+					@"All": @{@"title": @"Wishes", @"entity": @"Wish", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
+					
 					@"Biggest": @{@"title": @"Biggest", @"entity": @"Wish", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
+					
 					@"Achieve": @{@"title": @"Achieve", @"entity": @"AchieveWish", @"string": @"achieve this", @"color": [UIColor colorWithRed:1 green:0.831 blue:0.153 alpha:1.0]},
+					
 					@"Do": @{@"title": @"Do", @"entity": @"DoWish", @"string": @"do this", @"color": [UIColor colorWithRed:0.227 green:0.227 blue:0.227 alpha:1.0]},
+					
 					@"Eat": @{@"title": @"Eat", @"entity": @"EatWish", @"string": @"eat this", @"color": [UIColor colorWithRed:0.557 green:0.302 blue:0.91 alpha:1.0]},
+					
 					@"Learn": @{@"title": @"Learn", @"entity": @"LearnWish", @"string": @"learn this", @"color": [UIColor colorWithRed:0.855 green:0.282 blue:0.855 alpha:1.0]},
+					
 					@"Listen": @{@"title": @"Listen", @"entity": @"ListenWish", @"string": @"listen to this", @"color": [UIColor colorWithRed:1.0 green:0.259 blue:0.322 alpha:1.0]},
+					
 					@"Purchase": @{@"title": @"Purchase", @"entity": @"PurchaseWish", @"string": @"purchase this", @"color": [UIColor colorWithRed:0.337 green:0.859 blue:0.882 alpha:1.0]},
+					
 					@"Read": @{@"title": @"Read", @"entity": @"ReadWish", @"string": @"read this", @"color": [UIColor colorWithRed:1 green:0.478 blue:0.114 alpha:1.0]},
+					
 					@"Travel": @{@"title": @"Travel", @"entity": @"TravelWish", @"string": @"travel there", @"color": [UIColor colorWithRed:0.278 green:0.906 blue:0.263 alpha:1.0]},
+					
 					@"Watch": @{@"title": @"Watch", @"entity": @"WatchWish", @"string": @"watch this", @"color": [UIColor colorWithRed:0.11 green:0.62 blue:0.969 alpha:1.0]},
 					};
 	

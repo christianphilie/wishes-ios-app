@@ -62,27 +62,27 @@ NSString *navigationTitle;
 	if ([self.category isEqualToString:@"Listen"])
 	{
 		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
-		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"music", @"album", maxResultsToLoad ];
+		searchString = [NSString stringWithFormat:ITUNES_SEARCH_FORMAT_STRING, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"music", @"album", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else if ([self.category isEqualToString:@"Watch"])
 	{
 		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
-		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"movie", @"movie", maxResultsToLoad ];
+		searchString = [NSString stringWithFormat:ITUNES_SEARCH_FORMAT_STRING, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"movie", @"movie", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else if ([self.category isEqualToString:@"Read"])
 	{
 		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
-		searchString = [NSString stringWithFormat:iTunesSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"ebook", @"ebook", maxResultsToLoad ];
+		searchString = [NSString stringWithFormat:ITUNES_SEARCH_FORMAT_STRING, [[NSUserDefaults standardUserDefaults] stringForKey:@"itunes_store_country"], searchTerm, @"ebook", @"ebook", maxResultsToLoad ];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"iTunes"];
 	}
 	else 
 	{
-		searchString = [NSString stringWithFormat:wikimediaSearchString, [[NSUserDefaults standardUserDefaults] stringForKey:@"wikimedia_language"], self.searchQuery];
+		searchString = [NSString stringWithFormat:WIKIMEDIA_SEARCH_FORMAT_STRING, [[NSUserDefaults standardUserDefaults] stringForKey:@"wikimedia_language"], self.searchQuery];
 		
 		[self loadSearchResultsWithString:searchString fromSource:@"Wikimedia"];
 	}
@@ -141,7 +141,7 @@ NSString *navigationTitle;
 				for (int i = 0; i < [jsonData[@"query"][@"pages"] count] && i < maxResultsToLoad; i++)
 				{
 					NSString *imgTitle = jsonData[@"query"][@"pages"][allKeys[i]][@"title"];
-					NSURL *imgQueryURL = [NSURL URLWithString:[[NSString stringWithFormat:wikimediaImageQueryString, @"en", imgTitle] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+					NSURL *imgQueryURL = [NSURL URLWithString:[[NSString stringWithFormat:WIKIMEDIA_IMAGE_QUERY_FORMAT_STRING, @"en", imgTitle] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
 									 //TODO: replace with selected wikipedia country from userDefaults
 					
 					NSData *imgQueryData = [NSData dataWithContentsOfURL:imgQueryURL];

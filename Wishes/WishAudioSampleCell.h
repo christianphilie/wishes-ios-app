@@ -11,9 +11,6 @@
 #import "ListenWish.h"
 
 @interface WishAudioSampleCell : UITableViewCell <AVAudioPlayerDelegate>
-{
-	AVAudioPlayer *audioPlayer;
-}
 
 @property (strong, nonatomic) ListenWish *wish;
 

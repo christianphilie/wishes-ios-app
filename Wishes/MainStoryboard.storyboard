@@ -1685,7 +1685,7 @@
                                             <rect key="frame" x="6" y="6" width="94" height="94"/>
                                             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                                         </imageView>
-                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JyK-DY-cC8">
+                                        <view hidden="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="JyK-DY-cC8">
                                             <rect key="frame" x="0.0" y="0.0" width="106" height="106"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <color key="backgroundColor" white="1" alpha="0.75" colorSpace="calibratedWhite"/>
@@ -1731,7 +1731,7 @@
                                             </subviews>
                                             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                                         </view>
-                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="IeC-0C-kcG">
+                                        <view hidden="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="IeC-0C-kcG">
                                             <rect key="frame" x="0.0" y="0.0" width="106" height="106"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <color key="backgroundColor" white="1" alpha="0.75" colorSpace="calibratedWhite"/>
@@ -1830,7 +1830,7 @@
                                             <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
                                             <nil key="highlightedColor"/>
                                         </label>
-                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="b54-bH-G0n">
+                                        <view hidden="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="b54-bH-G0n">
                                             <rect key="frame" x="0.0" y="0.0" width="287" height="65"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <color key="backgroundColor" white="1" alpha="0.75" colorSpace="calibratedWhite"/>
@@ -1876,7 +1876,7 @@
                                             <fontDescription key="fontDescription" style="UICTFontTextStyleFootnote"/>
                                             <nil key="highlightedColor"/>
                                         </label>
-                                        <view contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CCb-J7-tpr">
+                                        <view hidden="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="CCb-J7-tpr">
                                             <rect key="frame" x="0.0" y="0.0" width="287" height="65"/>
                                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <color key="backgroundColor" white="1" alpha="0.75" colorSpace="calibratedWhite"/>
@@ -2659,7 +2659,13 @@
                         </subviews>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
-                    <navigationItem key="navigationItem" title="Detail" id="SHB-rm-uTC"/>
+                    <navigationItem key="navigationItem" title="Detail" id="SHB-rm-uTC">
+                        <barButtonItem key="rightBarButtonItem" title="Clear" id="YRe-8C-xLW">
+                            <connections>
+                                <action selector="clearPressed:" destination="dVY-Vz-qM0" id="emg-4S-aO9"/>
+                            </connections>
+                        </barButtonItem>
+                    </navigationItem>
                     <connections>
                         <outlet property="detailTextView" destination="O5R-ka-Rp3" id="GIt-9u-A3V"/>
                     </connections>
@@ -2742,7 +2748,7 @@
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     </view>
                     <navigationItem key="navigationItem" title="Set Location" id="zei-AX-Ugz">
-                        <barButtonItem key="rightBarButtonItem" title="Set Area" id="hYn-g8-ttv">
+                        <barButtonItem key="rightBarButtonItem" enabled="NO" title="Set Area" id="hYn-g8-ttv">
                             <connections>
                                 <action selector="setArea:" destination="AI9-3j-Xew" id="Nir-PB-sV1"/>
                             </connections>
@@ -4451,8 +4457,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
-        <segue reference="4KV-iU-EGS"/>
-        <segue reference="WE4-Pi-Rw0"/>
-        <segue reference="l4P-1G-c4D"/>
+        <segue reference="Xjo-FR-AQR"/>
+        <segue reference="EXF-fG-lZ9"/>
+        <segue reference="ZjF-Yk-lvW"/>
     </inferredMetricsTieBreakers>
 </document>

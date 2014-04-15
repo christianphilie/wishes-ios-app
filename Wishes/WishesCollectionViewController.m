@@ -23,6 +23,11 @@
 	float floatingButtonYPosition;
 }
 
+@property (strong, nonatomic) UISearchBar *searchBar;
+
+@property (strong, nonatomic) UIButton *currentDeleteButton;
+@property (strong, nonatomic) NSIndexPath *indexPathToDelete;
+
 @end
 
 @implementation WishesCollectionViewController

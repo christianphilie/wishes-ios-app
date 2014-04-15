@@ -19,6 +19,7 @@
 @implementation AudioRecordingViewController
 {
 	int time;
+	AVAudioRecorder *audioRecorder;
 }
 
 - (void)viewDidLoad

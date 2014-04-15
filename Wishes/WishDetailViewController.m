@@ -573,7 +573,7 @@
 
 - (IBAction)actionPressed:(id)sender
 {
-	NSString *shareString = [NSString stringWithFormat:@"I wish to %@: %@ (http://wishesapp.net)", wishesHandler.categories[self.wish.category][@"string"], self.wish.label];
+	NSString *shareString = [NSString stringWithFormat:SHARE_TEXT_FORMAT_STRING, wishesHandler.categories[self.wish.category][@"string"], self.wish.label];
 	
 	UIActivityViewController *activityViewController = [[UIActivityViewController alloc] initWithActivityItems:@[shareString, self.image] applicationActivities:nil];
 	[activityViewController setExcludedActivityTypes:@[UIActivityTypeAssignToContact, UIActivityTypePostToFlickr, UIActivityTypeAddToReadingList]];
@@ -598,7 +598,7 @@
 	}
 	else
 	{
-		link = [NSMutableString stringWithFormat:@"http://www.google.com/search?&q=%@+%@", self.wish.category, self.wish.label];
+		link = [NSMutableString stringWithFormat:GOOGLE_SEARCH_FORMAT_STRING, self.wish.category, self.wish.label];
 	}
 	
 	[[UIApplication sharedApplication] openURL:[NSURL URLWithString:[link stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]]];

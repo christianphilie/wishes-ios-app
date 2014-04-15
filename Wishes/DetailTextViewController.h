@@ -15,4 +15,6 @@
 @property (strong, nonatomic) NSString *detailText, *titleText;
 @property (strong, nonatomic) UILabel *sourceLabel;
 
+- (IBAction)clearPressed:(id)sender;
+
 @end

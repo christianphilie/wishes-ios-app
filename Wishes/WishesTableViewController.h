@@ -14,6 +14,5 @@
 @property (strong, nonatomic) NSFetchedResultsController *fetchedResultsController;
 
 - (IBAction)showSearch:(id)sender;
-@property (strong, nonatomic) UISearchBar *searchBar;
 
 @end

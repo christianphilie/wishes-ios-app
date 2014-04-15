@@ -10,13 +10,10 @@
 #import <AVFoundation/AVFoundation.h>
 
 @interface AudioRecordingViewController : UIViewController <AVAudioRecorderDelegate>
-{
-	AVAudioRecorder *audioRecorder;
-}
 
 @property (strong, nonatomic) NSNumber *shouldShowWarning;
+@property (weak, nonatomic) IBOutlet UILabel *timerLabel;
 
 - (IBAction)stopButtonPressed:(id)sender;
-@property (weak, nonatomic) IBOutlet UILabel *timerLabel;
 
 @end
