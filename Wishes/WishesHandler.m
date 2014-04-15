@@ -119,5 +119,27 @@
 	view.layer.rasterizationScale = 2.0;
 }
 
++ (UIImage*)imageWithWhiteBorderFromImage:(UIImage*)image andBorderWidth:(NSInteger)width
+{
+    CGSize imageSize = [image size];
+	
+    UIGraphicsBeginImageContext(imageSize);
+	
+    CGRect rect = CGRectMake(0, 0, imageSize.width, imageSize.height);
+    [image drawInRect:rect blendMode:kCGBlendModeNormal alpha:1.0];
+	
+    CGContextRef context = UIGraphicsGetCurrentContext();
+	
+    CGContextSetRGBStrokeColor(context, 1.0, 1.0, 1.0, 1.0);
+	CGContextSetLineWidth(context, (float)width);
+    CGContextStrokeRect(context, rect);
+	
+    UIImage *imageWithBorder =  UIGraphicsGetImageFromCurrentImageContext();
+	
+    UIGraphicsEndImageContext();
+    
+	return imageWithBorder;
+}
+
 
 @end

@@ -393,7 +393,7 @@
 		if (self.image) {
 			WishImageCell *cell = (WishImageCell *)[self.tableView dequeueReusableCellWithIdentifier:@"WishImageCell" forIndexPath:indexPath];
 			
-			cell.image.image = [self imageWithWhiteBorderFromImage:self.image];
+			cell.image.image = [WishesHandler imageWithWhiteBorderFromImage:self.image andBorderWidth:4];
 			
 			cell.image.layer.shadowOffset = CGSizeMake(0, 0);
 			cell.image.layer.shadowRadius = 1.0;
@@ -621,31 +621,6 @@
 	
 	[appDelegate saveContext];
 	
-}
-
-
-#pragma mark - Helper functions
-
-- (UIImage*)imageWithWhiteBorderFromImage:(UIImage*)image
-{
-    CGSize imageSize = [image size];
-	
-    UIGraphicsBeginImageContext(imageSize);
-	
-    CGRect rect = CGRectMake(0, 0, imageSize.width, imageSize.height);
-    [image drawInRect:rect blendMode:kCGBlendModeNormal alpha:1.0];
-	
-    CGContextRef context = UIGraphicsGetCurrentContext();
-	
-    CGContextSetRGBStrokeColor(context, 1.0, 1.0, 1.0, 1.0);
-	CGContextSetLineWidth(context, 4.0);
-    CGContextStrokeRect(context, rect);
-	
-    UIImage *imageWithBorder =  UIGraphicsGetImageFromCurrentImageContext();
-	
-    UIGraphicsEndImageContext();
-    
-	return imageWithBorder;
 }
 
 @end

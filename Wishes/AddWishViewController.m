@@ -347,7 +347,7 @@
 	
 	if (imageChanged) {
 		self.wish.image = UIImageJPEGRepresentation(self.image, imageRepresentationQuality);
-		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:92], thumbnailRepresentationQuality);
+		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:184], thumbnailRepresentationQuality);
 	}
 	
 	self.wish.recommendedBy = self.recommendedField.text;

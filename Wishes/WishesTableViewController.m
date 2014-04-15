@@ -16,6 +16,7 @@
 #import "DTCustomColoredAccessory.h"
 
 #import "Wish.h"
+#import "MediaWish.h"
 
 @interface WishesTableViewController () {
 	
@@ -197,7 +198,10 @@
 	{
 		WishTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
 		
-		cell.cellImageView.image = [UIImage imageWithData:wish.thumbnail];
+		if ([wish isKindOfClass:[MediaWish class]])
+			cell.cellImageView.image = [UIImage imageWithData:wish.thumbnail];
+		else
+			cell.cellImageView.image = [WishesHandler imageWithWhiteBorderFromImage:[UIImage imageWithData:wish.thumbnail] andBorderWidth:8.0];
 		
 		cell.titleLabel.text = wish.label;
 		

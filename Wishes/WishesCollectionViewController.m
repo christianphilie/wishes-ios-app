@@ -16,6 +16,7 @@
 #import "WishCollectionViewHeader.h"
 
 #import "Wish.h"
+#import "MediaWish.h"
 
 @interface WishesCollectionViewController () {
 	
@@ -186,7 +187,10 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 	{
 		WishCollectionViewCell *cell = [self.collectionView dequeueReusableCellWithReuseIdentifier:@"WishCollectionViewCell" forIndexPath:indexPath];
 		
-		cell.imageView.image = [UIImage imageWithData:wish.thumbnail];
+		if ([wish isKindOfClass:[MediaWish class]])
+			cell.imageView.image = [UIImage imageWithData:wish.thumbnail];
+		else
+			cell.imageView.image = [WishesHandler imageWithWhiteBorderFromImage:[UIImage imageWithData:wish.thumbnail] andBorderWidth:12.0];
 		
 		cell.deleteButton.alpha = 0.0;
 		cell.completedOverlay.hidden = ![wish.completed boolValue];

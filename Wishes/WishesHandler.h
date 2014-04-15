@@ -51,5 +51,6 @@ typedef NSUInteger Category;
 + (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
 + (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth;
 + (void)addShadow:(UIView *)view;
++ (UIImage*)imageWithWhiteBorderFromImage:(UIImage*)image andBorderWidth:(NSInteger)width;
 
 @end
