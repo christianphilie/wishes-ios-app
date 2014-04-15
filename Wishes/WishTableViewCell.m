@@ -1,13 +1,13 @@
 //
-//  WishesTableViewCell.m
+//  WishTableViewCell.m
 //  Wishes
 //
 //  Created by Christian Hoffmann on 02.04.14.
 //  Copyright (c) 2014 Christian Hoffmann. All rights reserved.
 //
 
-#import "WishesTableViewCell.h"
+#import "WishTableViewCell.h"
 
-@implementation WishesTableViewCell
+@implementation WishTableViewCell
 
 @end

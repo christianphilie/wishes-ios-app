@@ -11,7 +11,7 @@
 #import "WishDetailViewController.h"
 #import "SelectListViewController.h"
 
-#import "WishesTableViewCell.h"
+#import "WishTableViewCell.h"
 #import "WishWithoutImageTableViewCell.h"
 #import "DTCustomColoredAccessory.h"
 
@@ -195,7 +195,7 @@
 
 	if (wish.thumbnail)
 	{
-		WishesTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
+		WishTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:@"WishTableViewCell" forIndexPath:indexPath];
 		
 		cell.cellImageView.image = [UIImage imageWithData:wish.thumbnail];
 		

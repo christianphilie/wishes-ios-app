@@ -1,5 +1,5 @@
 //
-//  WishesTableViewCell.h
+//  WishTableViewCell.h
 //  Wishes
 //
 //  Created by Christian Hoffmann on 02.04.14.
@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@interface WishesTableViewCell : UITableViewCell
+@interface WishTableViewCell : UITableViewCell
 
 @property (weak, nonatomic) IBOutlet UIImageView *cellImageView;
 

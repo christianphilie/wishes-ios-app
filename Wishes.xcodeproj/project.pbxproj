@@ -56,7 +56,7 @@
 		AACD1ECA18EB740600F710CA /* MapSelectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AACD1EC918EB740600F710CA /* MapSelectionViewController.m */; };
 		AACD1ECC18EB746B00F710CA /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AACD1ECB18EB746B00F710CA /* MapKit.framework */; };
 		AACD1ECE18EB747300F710CA /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AACD1ECD18EB747300F710CA /* CoreLocation.framework */; };
-		AACD1ED118EC314A00F710CA /* WishesTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AACD1ED018EC314A00F710CA /* WishesTableViewCell.m */; };
+		AACD1ED118EC314A00F710CA /* WishTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AACD1ED018EC314A00F710CA /* WishTableViewCell.m */; };
 		AACD1ED418EC44C800F710CA /* DTCustomColoredAccessory.m in Sources */ = {isa = PBXBuildFile; fileRef = AACD1ED318EC44C800F710CA /* DTCustomColoredAccessory.m */; };
 		AAD4E29518DB4A6100B4937C /* HiddenTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD4E29418DB4A6100B4937C /* HiddenTableViewCell.m */; };
 		AAD4E29818DBB90900B4937C /* ResultsCollectionViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AAD4E29718DBB90900B4937C /* ResultsCollectionViewController.m */; };
@@ -140,8 +140,8 @@
 		AA8BAF1818BD3FD400D8FE23 /* WishDetailViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishDetailViewController.m; sourceTree = "<group>"; };
 		AAA98E6918DA458700186C6F /* AddReadWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddReadWishViewController.h; sourceTree = "<group>"; };
 		AAA98E6A18DA458700186C6F /* AddReadWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddReadWishViewController.m; sourceTree = "<group>"; };
-		AAB5DB8518F19A8D0088CD7A /* WishRatingCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = WishRatingCell.h; path = ../../WishRatingCell.h; sourceTree = "<group>"; };
-		AAB5DB8618F19A8D0088CD7A /* WishRatingCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = WishRatingCell.m; path = ../../WishRatingCell.m; sourceTree = "<group>"; };
+		AAB5DB8518F19A8D0088CD7A /* WishRatingCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishRatingCell.h; sourceTree = "<group>"; };
+		AAB5DB8618F19A8D0088CD7A /* WishRatingCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishRatingCell.m; sourceTree = "<group>"; };
 		AAB5DB8B18F1F56C0088CD7A /* AddAchieveWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddAchieveWishViewController.h; sourceTree = "<group>"; };
 		AAB5DB8C18F1F56C0088CD7A /* AddAchieveWishViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddAchieveWishViewController.m; sourceTree = "<group>"; };
 		AAB5DB8E18F1F57C0088CD7A /* AddDoWishViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddDoWishViewController.h; sourceTree = "<group>"; };
@@ -170,8 +170,8 @@
 		AACD1EC918EB740600F710CA /* MapSelectionViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MapSelectionViewController.m; sourceTree = "<group>"; };
 		AACD1ECB18EB746B00F710CA /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		AACD1ECD18EB747300F710CA /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
-		AACD1ECF18EC314A00F710CA /* WishesTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishesTableViewCell.h; sourceTree = "<group>"; };
-		AACD1ED018EC314A00F710CA /* WishesTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishesTableViewCell.m; sourceTree = "<group>"; };
+		AACD1ECF18EC314A00F710CA /* WishTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = WishTableViewCell.h; sourceTree = "<group>"; };
+		AACD1ED018EC314A00F710CA /* WishTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = WishTableViewCell.m; sourceTree = "<group>"; };
 		AACD1ED218EC44C800F710CA /* DTCustomColoredAccessory.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DTCustomColoredAccessory.h; sourceTree = "<group>"; };
 		AACD1ED318EC44C800F710CA /* DTCustomColoredAccessory.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DTCustomColoredAccessory.m; sourceTree = "<group>"; };
 		AAD4E29318DB4A6100B4937C /* HiddenTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = HiddenTableViewCell.h; sourceTree = "<group>"; };
@@ -425,8 +425,8 @@
 				AAC55B4B18C525E7009B0B0A /* WishCollectionViewCell.m */,
 				AAC3367318D8683F00C3214A /* WishCollectionViewHeader.h */,
 				AAC3367418D8683F00C3214A /* WishCollectionViewHeader.m */,
-				AACD1ECF18EC314A00F710CA /* WishesTableViewCell.h */,
-				AACD1ED018EC314A00F710CA /* WishesTableViewCell.m */,
+				AACD1ECF18EC314A00F710CA /* WishTableViewCell.h */,
+				AACD1ED018EC314A00F710CA /* WishTableViewCell.m */,
 				AA6CE16F18FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.h */,
 				AA6CE17018FC1EBF002E73BD /* WishWithoutImageCollectionViewCell.m */,
 				AA6CE17218FC2561002E73BD /* WishWithoutImageTableViewCell.h */,
@@ -607,7 +607,7 @@
 				AACD1EC118EB620600F710CA /* AddPurchaseWishViewController.m in Sources */,
 				AAB5DB9018F1F57C0088CD7A /* AddDoWishViewController.m in Sources */,
 				AAD6368218EE380B00F20D01 /* WishDetailCell.m in Sources */,
-				AACD1ED118EC314A00F710CA /* WishesTableViewCell.m in Sources */,
+				AACD1ED118EC314A00F710CA /* WishTableViewCell.m in Sources */,
 				AACD1EC418EB717E00F710CA /* AddTravelWishViewController.m in Sources */,
 				AACD1EBD18EB26B900F710CA /* DetailTextViewController.m in Sources */,
 				AAB5DB9C18F1F9730088CD7A /* AchieveWish.m in Sources */,

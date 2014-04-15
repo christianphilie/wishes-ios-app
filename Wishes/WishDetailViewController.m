@@ -626,21 +626,26 @@
 
 #pragma mark - Helper functions
 
-- (UIImage*)imageWithWhiteBorderFromImage:(UIImage*)source
+- (UIImage*)imageWithWhiteBorderFromImage:(UIImage*)image
 {
-    CGSize size = [source size];
+    CGSize imageSize = [image size];
 	
-    UIGraphicsBeginImageContext(size);
-    CGRect rect = CGRectMake(0, 0, size.width, size.height);
-    [source drawInRect:rect blendMode:kCGBlendModeNormal alpha:1.0];
+    UIGraphicsBeginImageContext(imageSize);
+	
+    CGRect rect = CGRectMake(0, 0, imageSize.width, imageSize.height);
+    [image drawInRect:rect blendMode:kCGBlendModeNormal alpha:1.0];
 	
     CGContextRef context = UIGraphicsGetCurrentContext();
-    CGContextSetRGBStrokeColor(context,(255/255.f),(255/255.f),(255/255.f), 1.0);
+	
+    CGContextSetRGBStrokeColor(context, 1.0, 1.0, 1.0, 1.0);
 	CGContextSetLineWidth(context, 4.0);
     CGContextStrokeRect(context, rect);
-    UIImage *img =  UIGraphicsGetImageFromCurrentImageContext();
+	
+    UIImage *imageWithBorder =  UIGraphicsGetImageFromCurrentImageContext();
+	
     UIGraphicsEndImageContext();
-    return img;
+    
+	return imageWithBorder;
 }
 
 @end
