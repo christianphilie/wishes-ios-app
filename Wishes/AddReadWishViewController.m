@@ -47,33 +47,6 @@
 
 #pragma mark - Editing
 
-- (IBAction)labelEditChanged:(id)sender
-{
-	
-	if (!detailsShown)
-	{
-		self.label = self.mainField.text;
-	}
-	else
-	{
-		NSArray *fields = @[self.authorField.text, self.titleField.text];
-		NSString *seperator = @"";
-		if (![fields[0] isEqualToString:@""] && ![fields[1] isEqualToString:@""]) {
-			seperator = @" - ";
-		}
-		
-		self.label = [NSString stringWithFormat:@"%@%@%@", self.authorField.text, seperator, self.titleField.text];
-	}
-}
-
-- (IBAction)labelEditEnded:(id)sender
-{
-	if ( ![self.authorField.text isEqualToString:@""] && ![self.titleField.text isEqualToString:@""] )
-	{
-		// [self setInfoFromiTunesAPI];
-	}
-}
-
 - (IBAction)starPressed:(id)sender
 {
 	[super starPressed:sender];

@@ -559,8 +559,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="search"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="N66-E5-fdf" eventType="editingChanged" id="JuA-fN-7GU"/>
-                                                        <action selector="labelEditEnded:" destination="N66-E5-fdf" eventType="editingDidEnd" id="AnB-v0-eqY"/>
                                                         <outlet property="delegate" destination="N66-E5-fdf" id="Ihf-zm-GgL"/>
                                                     </connections>
                                                 </textField>
@@ -956,8 +954,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="search"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="qBw-31-ear" eventType="editingChanged" id="unK-li-yF8"/>
-                                                        <action selector="labelEditEnded:" destination="qBw-31-ear" eventType="editingDidEnd" id="t21-JX-TyV"/>
                                                         <outlet property="delegate" destination="qBw-31-ear" id="P1h-ax-ViT"/>
                                                     </connections>
                                                 </textField>
@@ -1154,8 +1150,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="qBw-31-ear" eventType="editingChanged" id="CCn-5d-sJx"/>
-                                                        <action selector="labelEditEnded:" destination="qBw-31-ear" eventType="editingDidEnd" id="jEd-7h-Hfn"/>
                                                         <outlet property="delegate" destination="qBw-31-ear" id="L0o-PR-6AN"/>
                                                     </connections>
                                                 </textField>
@@ -1176,8 +1170,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="qBw-31-ear" eventType="editingChanged" id="lk5-Xf-Vew"/>
-                                                        <action selector="labelEditEnded:" destination="qBw-31-ear" eventType="editingDidEnd" id="E2z-87-c3D"/>
                                                         <outlet property="delegate" destination="qBw-31-ear" id="3t8-kW-4q4"/>
                                                     </connections>
                                                 </textField>
@@ -1198,8 +1190,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="qBw-31-ear" eventType="editingChanged" id="AAV-mI-eHf"/>
-                                                        <action selector="labelEditEnded:" destination="qBw-31-ear" eventType="editingDidEnd" id="4tB-UF-Sif"/>
                                                         <outlet property="delegate" destination="qBw-31-ear" id="sdn-5J-T37"/>
                                                     </connections>
                                                 </textField>
@@ -2286,8 +2276,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="search"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="RxW-EB-8Mw" eventType="editingChanged" id="dkQ-3R-Ww3"/>
-                                                        <action selector="labelEditEnded:" destination="RxW-EB-8Mw" eventType="editingDidEnd" id="mrH-d5-8aT"/>
                                                         <outlet property="delegate" destination="RxW-EB-8Mw" id="tyf-Kl-lSf"/>
                                                     </connections>
                                                 </textField>
@@ -2464,8 +2452,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="RxW-EB-8Mw" eventType="editingChanged" id="wHR-0m-RBi"/>
-                                                        <action selector="labelEditEnded:" destination="RxW-EB-8Mw" eventType="editingDidEnd" id="nwf-y6-xSl"/>
                                                         <outlet property="delegate" destination="RxW-EB-8Mw" id="EkS-xH-5zx"/>
                                                     </connections>
                                                 </textField>
@@ -2486,8 +2472,6 @@
                                                     <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                                     <textInputTraits key="textInputTraits" autocapitalizationType="words" autocorrectionType="no" returnKeyType="done"/>
                                                     <connections>
-                                                        <action selector="labelEditChanged:" destination="RxW-EB-8Mw" eventType="editingChanged" id="Cks-KU-fuh"/>
-                                                        <action selector="labelEditEnded:" destination="RxW-EB-8Mw" eventType="editingDidEnd" id="Vou-J9-c9t"/>
                                                         <outlet property="delegate" destination="RxW-EB-8Mw" id="nk0-u7-GEz"/>
                                                     </connections>
                                                 </textField>
@@ -2740,6 +2724,7 @@
                             <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" mapType="standard" showsUserLocation="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2U3-Bg-VXH">
                                 <rect key="frame" x="0.0" y="0.0" width="320" height="480"/>
                                 <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                <color key="tintColor" red="0.27843138579999999" green="0.9215686917" blue="0.30980393290000002" alpha="1" colorSpace="deviceRGB"/>
                                 <connections>
                                     <outlet property="delegate" destination="AI9-3j-Xew" id="1ll-0L-yb9"/>
                                 </connections>
@@ -4457,8 +4442,8 @@
         <simulatedScreenMetrics key="destination"/>
     </simulatedMetricsContainer>
     <inferredMetricsTieBreakers>
+        <segue reference="4KV-iU-EGS"/>
+        <segue reference="WE4-Pi-Rw0"/>
         <segue reference="Xjo-FR-AQR"/>
-        <segue reference="EXF-fG-lZ9"/>
-        <segue reference="ZjF-Yk-lvW"/>
     </inferredMetricsTieBreakers>
 </document>

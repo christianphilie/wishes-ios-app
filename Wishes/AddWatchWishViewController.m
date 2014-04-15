@@ -49,26 +49,6 @@
 
 #pragma mark - Editing
 
-- (IBAction)labelEditChanged:(id)sender
-{
-	if (!detailsShown)
-	{
-		self.label = self.mainField.text;
-	}
-	else
-	{
-		self.label = self.titleField.text;
-	}
-}
-
-- (IBAction)labelEditEnded:(id)sender
-{
-	if ( ![self.titleField.text isEqualToString:@""] )
-	{
-		// [self setInfoFromiTunesAPI];
-	}
-}
-
 - (IBAction)starPressed:(id)sender
 {
 	[super starPressed:sender];

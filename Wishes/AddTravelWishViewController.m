@@ -77,6 +77,8 @@
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
+	[super prepareForSegue:segue sender:sender];
+	
 	if (self.pointAnnotation && [segue.destinationViewController isKindOfClass:[MapSelectionViewController class]])
 	{
 		MapSelectionViewController *mapSelectionViewController = (MapSelectionViewController *)segue.destinationViewController;

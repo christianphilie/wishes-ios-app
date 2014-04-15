@@ -49,6 +49,8 @@
 
 - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender
 {
+	[super prepareForSegue:segue sender:sender];
+	
 	if ((self.tempAudioFileURL || self.wish.audio) && [segue.destinationViewController isKindOfClass:[AudioRecordingViewController class]])
 	{
 		AudioRecordingViewController *audioRecordingViewController = (AudioRecordingViewController *)segue.destinationViewController;
@@ -72,37 +74,6 @@
 
 
 #pragma mark - Editing
-
-- (IBAction)labelEditChanged:(id)sender
-{
-	if (!detailsShown)
-	{
-		self.label = self.mainField.text;
-	}
-	else
-	{
-		NSArray *fields = @[self.artistField.text, self.albumField.text, self.trackField.text];
-		NSString *seperatorOne, *seperatorTwo;
-		seperatorOne = seperatorTwo = @"";
-		if (![fields[0] isEqualToString:@""] && (![fields[1] isEqualToString:@""] || ![fields[2] isEqualToString:@""])) {
-			seperatorOne = @" - ";
-		}
-		if (![fields[1] isEqualToString:@""] && ![fields[2] isEqualToString:@""]) {
-			seperatorTwo = @" - ";
-		}
-		
-		self.label = [NSString stringWithFormat:@"%@%@%@%@%@", self.artistField.text, seperatorOne, self.albumField.text, seperatorTwo, self.trackField.text];
-	}
-}
-
-- (IBAction)labelEditEnded:(id)sender
-{
-	if ( ![self.artistField.text isEqualToString:@""] &&
-		 (![self.albumField.text isEqualToString:@""] || ![self.trackField.text isEqualToString:@""]) )
-	{
-		// [self setInfoFromiTunesAPI];
-	}
-}
 
 - (IBAction)starPressed:(id)sender
 {

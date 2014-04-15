@@ -33,8 +33,6 @@
 
 #pragma mark - IBActions
 
-- (IBAction)labelEditChanged:(id)sender;
-- (IBAction)labelEditEnded:(id)sender;
 - (IBAction)starPressed:(id)sender;
 
 - (IBAction)savePressed:(id)sender;
