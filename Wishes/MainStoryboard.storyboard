@@ -1752,6 +1752,7 @@
                                     <outlet property="deleteButton" destination="9d5-mM-RV3" id="kKW-Pl-mGI"/>
                                     <outlet property="iconView" destination="6Yk-yN-CER" id="ZUC-dO-HTe"/>
                                     <outlet property="label" destination="xJl-BA-FBS" id="rct-vE-SoU"/>
+                                    <segue destination="a89-FY-OFG" kind="push" id="CL2-60-V7G"/>
                                 </connections>
                             </collectionViewCell>
                         </cells>
@@ -1888,6 +1889,7 @@
                                     <outlet property="detailLabel" destination="deO-9x-sbR" id="adS-qO-i0W"/>
                                     <outlet property="iconView" destination="c3J-0D-ffO" id="PP4-q2-Spc"/>
                                     <outlet property="titleLabel" destination="Zo8-DT-Vjp" id="TvJ-GI-UIZ"/>
+                                    <segue destination="a89-FY-OFG" kind="push" id="6jh-Q1-RlX"/>
                                 </connections>
                             </tableViewCell>
                         </prototypes>

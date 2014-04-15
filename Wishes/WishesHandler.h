@@ -17,7 +17,6 @@
 // Designated initializer
 - (instancetype)initWithManagedObjectContext:(NSManagedObjectContext *)context managedObjectModel:(NSManagedObjectModel *)model;
 
-//TODO: switch to enum everywhere to avoid too many NSString comparisons
 enum {
 	All = 0,
 	Biggest = 1,

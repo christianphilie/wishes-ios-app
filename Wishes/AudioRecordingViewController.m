@@ -84,7 +84,10 @@
 - (void)increaseTimerCount
 {
 	time++;
-	[self.timerLabel setText:[NSString stringWithFormat:@"00:0%d", time]]; //TODO: correctly display time
+	
+	int seconds = time % 60;
+	int minutes = (time - seconds) / 60;
+	[self.timerLabel setText:[NSString stringWithFormat:@"%.2d:%.2d", minutes, seconds]];
 }
 
 - (void)viewWillDisappear:(BOOL)animated

@@ -143,7 +143,7 @@
 	self.wish.album = self.albumField.text;
 	self.wish.title = self.trackField.text;
 	
-	self.wish.link = self.iTunesResult[@"collectionViewUrl"]; //TODO: use affiliate link
+	self.wish.link = self.iTunesResult[@"collectionViewUrl"];
 	
 	if (self.tempAudioFileURL)
 	{

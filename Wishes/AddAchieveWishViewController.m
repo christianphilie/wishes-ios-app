@@ -62,8 +62,6 @@
 - (void)fillFieldsWithSelectedResultData
 {
 	[super fillFieldsWithSelectedResultData];
-	
-	//TODO: [self.mainField setText:self.wikimediaResult[@"artistName"]];
 }
 
 

@@ -59,7 +59,6 @@ NSString *navigationTitle;
 {
 	NSString *searchTerm, *searchString;
 	
-	//TODO: use enum instead
 	if ([self.category isEqualToString:@"Listen"])
 	{
 		searchTerm = [NSString stringWithFormat:@"%@", self.searchQuery];
@@ -101,7 +100,7 @@ NSString *navigationTitle;
 	NSDictionary *jsonData, *imgJsonData;
 	
 	if (searchData) {
-		if ([source isEqualToString:@"iTunes"]) { //TODO: use enum instead of strings
+		if ([source isEqualToString:@"iTunes"]) {
 
 			// Parse received JSON data
 			if ((jsonData = [NSJSONSerialization JSONObjectWithData:searchData options:NSJSONReadingMutableLeaves error:&error]) &&
@@ -143,7 +142,7 @@ NSString *navigationTitle;
 				{
 					NSString *imgTitle = jsonData[@"query"][@"pages"][allKeys[i]][@"title"];
 					NSURL *imgQueryURL = [NSURL URLWithString:[[NSString stringWithFormat:wikimediaImageQueryString, @"en", imgTitle] stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
-									 //TODO: replace with designated wikipedia country in userDefaults
+									 //TODO: replace with selected wikipedia country from userDefaults
 					
 					NSData *imgQueryData = [NSData dataWithContentsOfURL:imgQueryURL];
 					

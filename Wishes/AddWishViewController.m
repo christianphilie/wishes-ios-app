@@ -27,12 +27,12 @@
 	
 	// Helper variables
 	imgWidth = 320.0;
-	imageRepresentationQuality = thumbnailRepresentationQuality = 0.75; //TODO: find perfect value
+	imageRepresentationQuality = thumbnailRepresentationQuality = 0.75;
 	imageInserted = buttonsViewShown = saveWithoutLabel = detailsShown = editing = imageChanged = NO;
 	
 	[[NSUserDefaults standardUserDefaults] synchronize];
 	if (![[NSUserDefaults standardUserDefaults] stringForKey:@"wikimedia_language"]) {
-		[[NSUserDefaults standardUserDefaults] setValue:@"en" forKey:@"wikimedia_language"]; //TODO: change this default assignment
+		[[NSUserDefaults standardUserDefaults] setValue:@"en" forKey:@"wikimedia_language"]; //TODO: remove this default assignment
 	}
 	
 	if (!self.wishToEdit)
@@ -408,7 +408,7 @@
 	NSString *mediaType = [info objectForKey: UIImagePickerControllerMediaType];
 	UIImage *editedImage;
 	
-    // Handle a still image capture
+    // Handle an image capture
     if ([mediaType isEqualToString:(NSString *)kUTTypeImage]) {
         if ((editedImage = (UIImage *)[info objectForKey:UIImagePickerControllerEditedImage])) {
 			[self insertImage:editedImage animated:YES];
@@ -417,20 +417,6 @@
 		}
 		
     }
-	
-	/*
-	 //TODO: Handle a movie capture
-	 if (mediaType isEqualToString:(NSString *)kUTTypeMovie) {
-	 
-	 NSString *moviePath = [[info objectForKey:
-	 UIImagePickerControllerMediaURL] path];
-	 
-	 if (UIVideoAtPathIsCompatibleWithSavedPhotosAlbum (moviePath)) {
-	 UISaveVideoAtPathToSavedPhotosAlbum (
-	 moviePath, nil, nil, nil);
-	 }
-	 }
-	 */
 	
 	[self dismissViewControllerAnimated:YES completion:nil];
 }

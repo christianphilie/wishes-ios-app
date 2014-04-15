@@ -16,7 +16,8 @@
 
 @implementation WishAudioSampleCell
 {
-	float progress, timerInterval, audioDuration;
+	float timerInterval, audioDuration;
+	NSTimeInterval startingTime;
 }
 
 - (IBAction)playAudio:(id)sender
@@ -38,14 +39,13 @@
 	}
 	
 	timerInterval = 0.01;
+	startingTime = [NSDate timeIntervalSinceReferenceDate];
 	self.timer = [NSTimer scheduledTimerWithTimeInterval:timerInterval target:self selector:@selector(updateProgress) userInfo:nil repeats:YES];
-	progress = 0.0;
 }
 
 - (void)updateProgress
 {
-	//TODO: does not update while scrolling. use another thread?
-	progress += timerInterval / audioDuration;
+	float progress = ([NSDate timeIntervalSinceReferenceDate] - startingTime) / audioDuration;
 	self.progressView.progress = progress;
 }
 

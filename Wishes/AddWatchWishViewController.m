@@ -109,7 +109,7 @@
 	self.wish.producer = self.producerField.text;
 	self.wish.actors = self.actorField.text;
 	
-	self.wish.link = self.iTunesResult[@"trackViewUrl"]; //TODO: use affiliate link
+	self.wish.link = self.iTunesResult[@"trackViewUrl"];
 }
 
 

@@ -218,7 +218,6 @@
         return _parameters;
     }
 	
-	//TODO: use enum instead
 	if ([self.wish.category isEqualToString:@"Listen"])
 	{
 		ListenWish *wish = (ListenWish *)self.wish;
@@ -591,7 +590,6 @@
 		link = [NSMutableString stringWithString:self.wish.link];
 		if ([self.wish.category isEqualToString:@"Listen"] || [self.wish.category isEqualToString:@"Watch"] || [self.wish.category isEqualToString:@"Read"])
 		{
-			//TODO: Use affiliate link
 			[link replaceOccurrencesOfString:@"https"
 								  withString:@"itms"
 									 options:NSLiteralSearch
