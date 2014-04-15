@@ -195,7 +195,7 @@ NSMutableArray *_objectChanges, *_sectionChanges;
 		if ([wish isKindOfClass:[MediaWish class]])
 			cell.imageView.image = [UIImage imageWithData:wish.thumbnail];
 		else
-			cell.imageView.image = [WishesHandler imageWithWhiteBorderFromImage:[UIImage imageWithData:wish.thumbnail] andBorderWidth:12.0];
+			cell.imageView.image = [WishesHandler imageWithWhiteBorderFromImage:[UIImage imageWithData:wish.thumbnail] andBorderWidth:COLLECTION_VIEW_BORDER_WIDTH];
 		
 		cell.deleteButton.alpha = 0.0;
 		cell.completedOverlay.hidden = ![wish.completed boolValue];

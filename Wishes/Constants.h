@@ -17,8 +17,12 @@
 
 #define SHARE_TEXT_FORMAT_STRING @"I wish to %@: %@ (http://wishesapp.net)"
 
-#define IMAGE_WIDTH 320.0
+#define IMAGE_MAX_SIZE 320
+#define THUMBNAIL_MAX_SIZE 184
 #define IMAGE_JPEG_QUALITY 0.75
 #define THUMBNAIL_JPEG_QUALITY 0.75
+
+#define COLLECTION_VIEW_BORDER_WIDTH 16.0
+#define TABLE_VIEW_BORDER_WIDTH 12.0
 
 #endif

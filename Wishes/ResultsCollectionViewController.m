@@ -92,6 +92,7 @@ NSString *navigationTitle;
 {
 	// Build search string
 	NSURL *searchURL = [NSURL URLWithString:[searchString stringByAddingPercentEscapesUsingEncoding:NSUTF8StringEncoding]];
+	NSLog(@"searchURL: %@", searchURL);
 	
 	// Load JSON data from API
 	NSData *searchData = [NSData dataWithContentsOfURL:searchURL];
@@ -155,7 +156,7 @@ NSString *navigationTitle;
 						[WishesHandler downloadImageWithURL:imgURL completionBlock:^(BOOL succeeded, UIImage *img) {
 							if (succeeded) {
 								if (img){
-									[self.wikimediaImages addObject:[WishesHandler resizeImage:img toWidth:400]];
+									[self.wikimediaImages addObject:[WishesHandler resizeImage:img toMaxSize:300]];
 									
 									[self.collectionView reloadData];
 									

@@ -218,7 +218,7 @@
 		[self.imageView removeFromSuperview];
 	}
 	
-	self.image = [WishesHandler resizeImage:pickedImage toWidth:IMAGE_WIDTH];
+	self.image = [WishesHandler resizeImage:pickedImage toMaxSize:IMAGE_MAX_SIZE];
 	imageChanged = YES;
 	
 	// Create ImageView in mediaContentView
@@ -343,7 +343,7 @@
 	
 	if (imageChanged) {
 		self.wish.image = UIImageJPEGRepresentation(self.image, IMAGE_JPEG_QUALITY);
-		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toWidth:184], THUMBNAIL_JPEG_QUALITY);
+		self.wish.thumbnail = UIImageJPEGRepresentation([WishesHandler resizeImage:self.image toMaxSize:THUMBNAIL_MAX_SIZE], THUMBNAIL_JPEG_QUALITY);
 	}
 	
 	self.wish.recommendedBy = self.recommendedField.text;

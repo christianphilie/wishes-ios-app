@@ -107,11 +107,23 @@
 	}];
 }
 
-+ (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth
++ (UIImage *)resizeImage:(UIImage *)imageToResize toMaxSize:(int)maxSize
 {
-	int imgHeight = ((imgWidth / imageToResize.size.width) * imageToResize.size.height);
-	CGSize newSize = CGSizeMake(imgWidth *2, imgHeight *2);
-	CGRect newRectangle = CGRectMake(0, 0, imgWidth *2, imgHeight *2);
+	CGSize newSize;
+	CGRect newRectangle;
+	
+	if (imageToResize.size.width > imageToResize.size.height)
+	{
+		int imgWidth = ((maxSize / imageToResize.size.height) * imageToResize.size.width);
+		newSize = CGSizeMake(imgWidth *2, maxSize *2);
+		newRectangle = CGRectMake(0, 0, imgWidth *2, maxSize *2);
+	}
+	else
+	{
+		int imgHeight = ((maxSize / imageToResize.size.width) * imageToResize.size.height);
+		newSize = CGSizeMake(maxSize *2, imgHeight *2);
+		newRectangle = CGRectMake(0, 0, maxSize *2, imgHeight *2);
+	}	
 	
 	UIGraphicsBeginImageContext(newSize);
 	[imageToResize drawInRect:newRectangle];

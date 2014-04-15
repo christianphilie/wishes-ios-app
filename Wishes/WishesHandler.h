@@ -48,7 +48,7 @@ typedef NSUInteger Category;
 
 + (NSURL *)iTunesArtworkURLFromLocation:(NSString *)location withSize:(int)size;
 + (void)downloadImageWithURL:(NSURL *)url completionBlock:(void (^)(BOOL succeeded, UIImage *image))completionBlock;
-+ (UIImage *)resizeImage:(UIImage *)imageToResize toWidth:(int)imgWidth;
++ (UIImage *)resizeImage:(UIImage *)imageToResize toMaxSize:(int)maxSize;
 + (void)addShadow:(UIView *)view;
 + (UIImage*)imageWithWhiteBorderFromImage:(UIImage*)image andBorderWidth:(NSInteger)width;
 

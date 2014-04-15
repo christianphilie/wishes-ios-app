@@ -203,7 +203,7 @@
 		if ([wish isKindOfClass:[MediaWish class]])
 			cell.cellImageView.image = [UIImage imageWithData:wish.thumbnail];
 		else
-			cell.cellImageView.image = [WishesHandler imageWithWhiteBorderFromImage:[UIImage imageWithData:wish.thumbnail] andBorderWidth:8.0];
+			cell.cellImageView.image = [WishesHandler imageWithWhiteBorderFromImage:[UIImage imageWithData:wish.thumbnail] andBorderWidth:TABLE_VIEW_BORDER_WIDTH];
 		
 		cell.titleLabel.text = wish.label;
 		
