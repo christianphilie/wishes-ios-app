@@ -46,12 +46,6 @@ NSString *navigationTitle;
     [self.collectionView addGestureRecognizer:tapGestureRecognizer];
 }
 
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
-}
-
 
 #pragma mark - Search APIs
 

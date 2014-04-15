@@ -36,12 +36,6 @@
 	self.navigationController.navigationBar.tintColor = [UIColor blackColor];
 }
 
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
-}
-
 
 #pragma mark - IBActions
 

@@ -37,12 +37,6 @@
 	[self.mapView addGestureRecognizer:self.longPressGestureRecognizer];
 }
 
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
-}
-
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[super viewWillDisappear:animated];
@@ -53,7 +47,6 @@
 		addWishViewController.pointAnnotation = self.pointAnnotation;
 	}
 }
-
 
 - (void)mapViewTapped:(UIGestureRecognizer *)gestureRecognizer
 {
@@ -70,10 +63,9 @@
 	}
 }
 
-
-
-
-- (IBAction)setArea:(id)sender {
+- (IBAction)setArea:(id)sender
+{
+	//TODO: allow area selections
 }
 
 @end

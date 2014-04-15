@@ -57,12 +57,6 @@
 		[self.checkButton setImage:[UIImage imageNamed:@"ButtonUncheck"]];
 }
 
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
-}
-
 
 #pragma mark - Blurred scrolling background & Layout
 

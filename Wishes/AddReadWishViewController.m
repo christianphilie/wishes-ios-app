@@ -25,12 +25,6 @@
 	allowImageEditing = NO;
 }
 
-- (void)didReceiveMemoryWarning
-{
-    [super didReceiveMemoryWarning];
-    // Dispose of any resources that can be recreated.
-}
-
 
 #pragma mark - Editing of already stored with
 
